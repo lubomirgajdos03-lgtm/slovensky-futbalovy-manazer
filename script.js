@@ -47,9 +47,9 @@ const secondLeagueClubData = [
   { name: "Petržalka", colors: ["#202328", "#f4f4f2"], colorNames: "Čierna · Biela", medallion: true, emblem: '<path d="M26 13 L30 23 L41 23 L32 30 L35 42 L26 35 L17 42 L20 30 L11 23 L22 23 Z" fill="currentColor"/>' },
   { name: "Pohronie", colors: ["#f4f4f2", "#2864a5"], colorNames: "Biela · Modrá", emblem: '<path d="M10 39 Q18 28 26 39 T42 39 M10 45 Q18 34 26 45 T42 45" fill="none" stroke="currentColor" stroke-width="3"/>' },
   { name: "Považská Bystrica", colors: ["#e34a32", "#2864a5"], colorNames: "Červeno-oranžová · Modrá", emblem: '<path d="M26 12 L41 21 L36 40 L26 47 L16 40 L11 21 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 29 H35 M26 19 V39" stroke="currentColor" stroke-width="3"/>' },
-  { name: "Prešov", colors: ["#9bdc72", "#f4f4f2"], colorNames: "Svetlozelená · Biela", emblem: '<path d="M26 12 L40 25 L34 43 H18 L12 25 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 30 L26 22 L33 30 L26 38 Z" fill="currentColor"/>' },
+  { name: "Prešov", colors: ["#83c66f", "#f4f4f2"], colorNames: "Svetlozelená · Biela", emblem: '<path d="M26 12 L40 25 L34 43 H18 L12 25 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 30 L26 22 L33 30 L26 38 Z" fill="currentColor"/>' },
   { name: "S. Bratislava B", colors: ["#70c9ed", "#f4f4f2"], colorNames: "Svetlomodrá · Biela", emblem: '<path d="M12 42 V28 H19 V19 H25 V42 M27 42 V13 H34 V42 M36 42 V24 H43 V42" fill="none" stroke="currentColor" stroke-width="4"/><path d="M9 45 H47" stroke="currentColor" stroke-width="3"/>' },
-  { name: "Šamorín", colors: ["#91cfe8", "#f4f4f2"], colorNames: "Svetlomodrá · Biela", emblem: '<path d="M12 39 L26 14 L40 39 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 39 L26 25 L34 39" fill="none" stroke="currentColor" stroke-width="2.5"/>' },
+  { name: "Šamorín", colors: ["#4c87d0", "#f4f4f2"], colorNames: "Svetlomodrá · Biela", emblem: '<path d="M12 39 L26 14 L40 39 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 39 L26 25 L34 39" fill="none" stroke="currentColor" stroke-width="2.5"/>' },
   { name: "Žilina B", colors: ["#279b55", "#f2d52e"], colorNames: "Zelená · Žltá", emblem: '<path d="M26 12 L12 43 H40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 19 V42 M18 34 H34 M21 27 H31" stroke="currentColor" stroke-width="3"/>' },
   { name: "Zlaté Moravce", colors: ["#d92735", "#17365d"], colorNames: "Červená · Tmavomodrá", emblemColor: "#f4f4f2", emblem: '<path d="M26 12 L40 21 V34 L26 45 L12 34 V21 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 19 V38 M17 28 H35" stroke="currentColor" stroke-width="3"/>' },
   { name: "Zvolen", colors: ["#2864a5", "#d92735"], colorNames: "Modrá · Červená", emblemColor: "#f4f4f2", emblem: '<path d="M12 40 L26 14 L40 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 21 V40 M18 32 H34" stroke="currentColor" stroke-width="3"/>' }
@@ -111,20 +111,30 @@ document.getElementById("new-career").addEventListener("click", () => {
   leagueScreen.hidden = false;
 });
 
-document.getElementById("league-back").addEventListener("click", () => {
-  if (!secondLeagueClubsPanel.hidden) {
-    secondLeagueClubsPanel.hidden = true;
-    leagueMainPanel.hidden = false;
-  } else if (!leagueClubsPanel.hidden) {
-    leagueClubsPanel.hidden = true;
-    leagueMainPanel.hidden = false;
-  } else if (!leagueRegionsPanel.hidden) {
-    leagueRegionsPanel.hidden = true;
-    leagueMainPanel.hidden = false;
-  } else {
-    leagueScreen.hidden = true;
+function navigateBack() {
+  if (!settingsScreen.hidden) {
+    settingsScreen.hidden = true;
+    return;
   }
-});
+  if (!leagueScreen.hidden) {
+    if (!secondLeagueClubsPanel.hidden) {
+      secondLeagueClubsPanel.hidden = true;
+      leagueMainPanel.hidden = false;
+    } else if (!leagueClubsPanel.hidden) {
+      leagueClubsPanel.hidden = true;
+      leagueMainPanel.hidden = false;
+    } else if (!leagueRegionsPanel.hidden) {
+      leagueRegionsPanel.hidden = true;
+      leagueMainPanel.hidden = false;
+    } else {
+      leagueScreen.hidden = true;
+    }
+  }
+}
+
+document.getElementById("league-back").addEventListener("click", navigateBack);
+document.getElementById("settings-back").addEventListener("click", navigateBack);
+window.addEventListener("nativeback", navigateBack);
 
 document.getElementById("third-league").addEventListener("click", () => {
   leagueMainPanel.hidden = true;
@@ -157,10 +167,6 @@ document.getElementById("continue-career").addEventListener("click", () => {
 
 document.getElementById("settings").addEventListener("click", () => {
   settingsScreen.hidden = false;
-});
-
-document.getElementById("settings-back").addEventListener("click", () => {
-  settingsScreen.hidden = true;
 });
 
 const volumeSlider = document.getElementById("volume-slider");
