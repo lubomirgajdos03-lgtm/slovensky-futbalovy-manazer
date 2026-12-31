@@ -7,7 +7,7 @@ if [[ -z "$MAIN_ACTIVITY" ]]; then
   exit 1
 fi
 
-PACKAGE_NAME="$(sed -n 's/^package \(.*\);/\1/p' "$MAIN_ACTIVITY" | head -n 1)"
+PACKAGE_NAME="$(sed -n 's/^package \\(.*\\);/\\1/p' "$MAIN_ACTIVITY" | head -n 1)"
 if [[ -z "$PACKAGE_NAME" ]]; then
   echo "Could not detect the Android package name"
   exit 1
@@ -17,14 +17,24 @@ cat > "$MAIN_ACTIVITY" <<JAVA
 package $PACKAGE_NAME;
 
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.Build;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.view.WindowManager;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    private static final int IMMERSIVE_FLAGS =
+        View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        | View.SYSTEM_UI_FLAG_FULLSCREEN
+        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,13 +50,20 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void enableImmersiveMode() {
-        getWindow().setStatusBarColor(Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        // Use the app's dark background as a fallback for any reserved system inset.
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(16, 24, 32)));
+        getWindow().setStatusBarColor(Color.rgb(16, 24, 32));
+        getWindow().setNavigationBarColor(Color.rgb(16, 24, 32));
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             getWindow().setNavigationBarContrastEnforced(false);
             getWindow().setStatusBarContrastEnforced(false);
             getWindow().setNavigationBarDividerColor(Color.TRANSPARENT);
         }
+
+        // Apply layout-behind-system-bars flags on every Android version.
+        getWindow().getDecorView().setSystemUiVisibility(IMMERSIVE_FLAGS);
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
@@ -56,15 +73,6 @@ public class MainActivity extends BridgeActivity {
                     WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
                 );
             }
-        } else {
-            getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                | View.SYSTEM_UI_FLAG_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-            );
         }
     }
 }
