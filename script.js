@@ -167,7 +167,11 @@ function renderClubList(clubs, container, leagueName, offset) {
     button.addEventListener("click", () => {
       const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem: club.emblem || null, league: leagueName };
       try { localStorage.setItem("sfm-selected-club", JSON.stringify(selectedClub)); } catch (error) {}
-      showNotice(`${club.name} vybraný klub. Výber uložený.`);
+      const language = localStorage.getItem("sfm-language") || "sk";
+      const notice = language === "en" ? `${club.name} is your selected club. Selection saved.`
+        : language === "sh" ? `${club.name} je tvuj vybraný klub. Vyber uloženy.`
+        : `${club.name} vybraný klub. Výber uložený.`;
+      showNotice(notice);
     });
     container.appendChild(button);
   });
@@ -248,7 +252,11 @@ document.querySelectorAll("[data-region]").forEach((button) => {
 });
 
 document.getElementById("continue-career").addEventListener("click", () => {
-  showNotice("Zatiaľ nemáš uloženú žiadnu kariéru.");
+  const language = localStorage.getItem("sfm-language") || "sk";
+  const notice = language === "en" ? "You don’t have a saved career yet."
+    : language === "sh" ? "Ešči nemáš uloženú žadnu kariéru"
+    : "Zatiaľ nemáš uloženú žiadnu kariéru.";
+  showNotice(notice);
 });
 
 document.getElementById("settings").addEventListener("click", () => {
@@ -290,6 +298,8 @@ const menuTranslations = {
     "FUTBALOVÝ MANAŽMENT": "FOOTBALL MANAGEMENT",
     "SLOVENSKÝ FUTBALOVÝ MANAŽÉR · PRE-ALPHA 0.1": "SLOVAK FOOTBALL MANAGER · PRE-ALPHA 0.1",
     "TVOJ KLUB. TVOJE ROZHODNUTIA.": "YOUR CLUB. YOUR DECISIONS.",
+    "Klub je tvoj vybraný klub. Výber uložený.": "Club is your selected club. Selection saved.",
+    "Zatiaľ nemáš uloženú žiadnu kariéru.": "You don’t have a saved career yet.",
     "SLOVENSKÝ": "SLOVAK",
     "FUTBALOVÝ": "FOOTBALL",
     "MANAŽÉR": "MANAGER",
@@ -341,7 +351,13 @@ const menuTranslations = {
   sh: {
     "FUTBALOVÝ MANAŽMENT": "FUTBALOVÝ MANAŽMENT",
     "SLOVENSKÝ FUTBALOVÝ MANAŽÉR · PRE-ALPHA 0.1": "SLOVENSKÝ FUTBALOVÝ MANAŽÉR · PRE-ALPHA 0.1",
-    "TVOJ KLUB. TVOJE ROZHODNUTIA.": "TVUJ KLUB. TVOJE ROZHODNUCA.",
+    "TVOJ KLUB. TVOJE ROZHODNUTIA.": "TVUJ KLUB. TVOJO ROZHODNUCA.",
+    "Šariština": "Šariščina",
+    "Zvuk": "Nastaveňa zvuku",
+    "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.": "Ovládanie hlasitosci je pripraveno, zvuky pridáme neskorši.",
+    "Jazyk rozhrania": "Reč rozhraňa",
+    "Jazyky sú v beta verzii. Preložené sú zatiaľ iba hlavné menu, nastavenia a výber ligy/regiónu.": "Reči sú v beta verzii, preložene sú lem hlavné menu, nastaveňa a výber ligy/regiónu.",
+    "Zatiaľ nemáš uloženú žiadnu kariéru.": "Ešči nemáš uloženú žadnu kariéru.",
     "SLOVENSKÝ": "SLOVENSKÝ",
     "FUTBALOVÝ": "FUTBALOVÝ",
     "MANAŽÉR": "MANAŽÉR",
