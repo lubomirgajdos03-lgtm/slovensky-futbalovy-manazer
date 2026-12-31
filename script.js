@@ -620,9 +620,9 @@ function showCareerIntro(career) {
   const english = localStorage.getItem("sfm-language") === "en";
   const displayedClubName = english && clubName === "Vysoké Tatry" ? "High Tatras" : clubName;
   document.getElementById("press-newspaper-club").textContent = displayedClubName.toUpperCase();
-  document.getElementById("press-club-heading").textContent = english ? displayedClubName + " ENTERS A NEW ERA" : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
+  document.getElementById("press-club-heading").textContent = english ? (displayedClubName + (isPlural ? " ENTER A NEW ERA" : " ENTERS A NEW ERA")).toUpperCase() : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
   document.getElementById("press-quote-text").textContent = english
-    ? displayedClubName + " enters a new era under new leadership. \"" + displayedClubName + " doesn’t deserve anything less than the top of Slovak football.\"" + (career.managerName ? " says the new manager " + career.managerName + "." : " says the new manager ___.")
+    ? displayedClubName + (isPlural ? " enter a new era under new leadership. \"" : " enters a new era under new leadership. \"") + displayedClubName + (isPlural ? " don’t deserve anything less than the top of Slovak football.\"" : " doesn’t deserve anything less than the top of Slovak football.\"") + (career.managerName ? " says the new manager " + career.managerName + "." : " says the new manager ___.")
     : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
   managerNameInput.value = career.managerName || "";
 
