@@ -666,27 +666,11 @@ h1 span { color: var(--accent); }
 }
 .regional-map {
   display: block;
-  width: 100px;
-  height: 46px;
-  flex: 0 0 100px;
+  width: 116px;
+  height: 66px;
+  flex: 0 0 116px;
   overflow: visible;
-}
-.regional-map .map-base {
-  fill: #263a42;
-}
-.regional-map .map-outline {
-  fill: none;
-  stroke: #dce8e7;
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-}
-.regional-map .map-region-boundary {
-  fill: none;
-  stroke: #14232b;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1.2 1.2;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.24));
 }
 .regional-map .map-base {
   fill: #263a42;
