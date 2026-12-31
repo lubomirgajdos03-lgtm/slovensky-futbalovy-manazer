@@ -19,6 +19,9 @@ const leagueClubsPanel = document.getElementById("league-clubs-panel");
 const firstLeagueClubs = document.getElementById("first-league-clubs");
 const secondLeagueClubs = document.getElementById("second-league-clubs");
 const secondLeagueClubsPanel = document.getElementById("second-league-clubs-panel");
+const thirdLeagueEastPanel = document.getElementById("third-league-east-panel");
+const thirdLeagueCentralPanel = document.getElementById("third-league-central-panel");
+const thirdLeagueWestPanel = document.getElementById("third-league-west-panel");
 
 const firstLeagueClubData = [
   { name: "Banská Bystrica", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela", emblem: '<path d="M10 39 L21 19 L29 29 L36 15 L47 39 Z" fill="currentColor"/><path d="M13 43 H44" stroke="currentColor" stroke-width="3"/>' },
@@ -53,6 +56,59 @@ const secondLeagueClubData = [
   { name: "Žilina B", colors: ["#279b55", "#f2d52e"], colorNames: "Zelená · Žltá", emblem: '<path d="M26 12 L12 43 H40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 19 V42 M18 34 H34 M21 27 H31" stroke="currentColor" stroke-width="3"/>' },
   { name: "Zlaté Moravce", colors: ["#d92735", "#17365d"], colorNames: "Červená · Tmavomodrá", emblemColor: "#f4f4f2", emblem: '<path d="M26 12 L40 21 V34 L26 45 L12 34 V21 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 19 V38 M17 28 H35" stroke="currentColor" stroke-width="3"/>' },
   { name: "Zvolen", colors: ["#2864a5", "#d92735"], colorNames: "Modrá · Červená", emblemColor: "#f4f4f2", emblem: '<path d="M12 40 L26 14 L40 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 21 V40 M18 32 H34" stroke="currentColor" stroke-width="3"/>' }
+];
+
+
+const thirdLeagueEastData = [
+  { name: "Bardejov", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Kežmarok", colors: ["#f2d52e", "#17365d"], colorNames: "Žltá · Tmavomodrá" },
+  { name: "L. Košice", colors: ["#a91f2b", "#d5a52b"], colorNames: "Tmavšia červená · Zlatá" },
+  { name: "Lipany", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Medzev", colors: ["#45406f", "#f4f4f2"], colorNames: "Tmavomodrá-fialová · Biela" },
+  { name: "Poprad", colors: ["#171d2b", "#d5a52b"], colorNames: "Tmavomodrá až čierna · Zlatá" },
+  { name: "Raslavice", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "S. Košice", colors: ["#d92735", "#2864c5"], colorNames: "Červená · Modrá" },
+  { name: "Sabinov", colors: ["#f4f4f2", "#d92735"], colorNames: "Biela · Červená" },
+  { name: "Snina", colors: ["#202328", "#f4f4f2"], colorNames: "Čierna · Biela" },
+  { name: "Stará Ľubovňa", colors: ["#72283d", "#f4f4f2"], colorNames: "Bordová · Biela" },
+  { name: "Stropkov", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Vranov", colors: ["#8bcf78", "#f4f4f2"], colorNames: "Svetlejšia zelená · Biela" }
+];
+
+const thirdLeagueCentralData = [
+  { ...firstLeagueClubData[0], name: "Banská Bystrica B" },
+  { name: "Čadca", colors: ["#2864c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Dolný Kubín", colors: ["#70c9ed", "#202328"], colorNames: "Svetlomodrá · Čierna" },
+  { name: "Fiľakovo", colors: ["#f4f4f2", "#279b55"], colorNames: "Biela · Zelená" },
+  { name: "Kalinovo", colors: ["#202328", "#279b55"], colorNames: "Čierna · Zelená" },
+  { name: "Kysucké Nové Mesto", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Lučenec", colors: ["#ed8a24", "#92999f"], colorNames: "Oranžová · Sivá" },
+  { name: "Martin", colors: ["#2864c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Medzibrod", colors: ["#2864c5", "#f2d52e"], colorNames: "Modrá · Žltá" },
+  { name: "Námestovo", colors: ["#f4f4f2", "#f2d52e"], colorNames: "Biela · Žltá" },
+  { name: "Oravské Veselé", colors: ["#279b55", "#f2d52e"], colorNames: "Zelená · Žltá" },
+  { name: "Podkonice", colors: ["#2864c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Rimavská Sobota", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { ...firstLeagueClubData[6], name: "Ružomberok B" }
+];
+
+const thirdLeagueWestData = [
+  { name: "Beluša", colors: ["#17365d", "#f4f4f2"], colorNames: "Tmavomodrá · Biela" },
+  { name: "Častkovce", colors: ["#d92735", "#17365d"], colorNames: "Červená · Tmavomodrá" },
+  { name: "Dunajská Lužná", colors: ["#2864c5", "#f2d52e"], colorNames: "Modrá · Žltá" },
+  { ...firstLeagueClubData[1], name: "Dunajská Streda B" },
+  { name: "Gabčíkovo", colors: ["#2864c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { ...firstLeagueClubData[2], name: "Komárno B" },
+  { name: "Myjava", colors: ["#202328", "#f4f4f2"], colorNames: "Čierna · Biela" },
+  { name: "Nitra", colors: ["#2864c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Nové Zámky", colors: ["#176b3a", "#f4f4f2"], colorNames: "Tmavozelená · Biela" },
+  { name: "Prievidza", colors: ["#f4f4f2", "#f2d52e"], colorNames: "Biela · Žltá" },
+  { name: "Púchov", colors: ["#d92735", "#202328"], colorNames: "Červená · Čierna" },
+  { name: "Rača", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá" },
+  { name: "Šaľa", colors: ["#2864c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Senec", colors: ["#2864c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { ...firstLeagueClubData[9], name: "Trenčín B" },
+  { name: "Veľké Ludince", colors: ["#b6ed18", "#f2d52e"], colorNames: "Krikľavá zelená · Žltá" }
 ];
 
 function colorLuminance(hex) {
@@ -104,6 +160,9 @@ function renderClubList(clubs, container, leagueName, offset) {
 
 renderClubList(firstLeagueClubData, firstLeagueClubs, "1. Liga", 0);
 renderClubList(secondLeagueClubData, secondLeagueClubs, "2. Liga", 12);
+renderClubList(thirdLeagueEastData, document.getElementById("third-league-east-clubs"), "3. Liga Východ", 28);
+renderClubList(thirdLeagueCentralData, document.getElementById("third-league-central-clubs"), "3. Liga Stred", 41);
+renderClubList(thirdLeagueWestData, document.getElementById("third-league-west-clubs"), "3. Liga Západ", 55);
 
 document.getElementById("new-career").addEventListener("click", () => {
   leagueMainPanel.hidden = false;
@@ -117,7 +176,12 @@ function navigateBack() {
     return;
   }
   if (!leagueScreen.hidden) {
-    if (!secondLeagueClubsPanel.hidden) {
+    if (!thirdLeagueEastPanel.hidden || !thirdLeagueCentralPanel.hidden || !thirdLeagueWestPanel.hidden) {
+      thirdLeagueEastPanel.hidden = true;
+      thirdLeagueCentralPanel.hidden = true;
+      thirdLeagueWestPanel.hidden = true;
+      leagueRegionsPanel.hidden = false;
+    } else if (!secondLeagueClubsPanel.hidden) {
       secondLeagueClubsPanel.hidden = true;
       leagueMainPanel.hidden = false;
     } else if (!leagueClubsPanel.hidden) {
@@ -155,9 +219,16 @@ document.querySelectorAll("[data-league]").forEach((button) => {
   });
 });
 
+const thirdLeaguePanels = {
+  "3. Liga Východ": thirdLeagueEastPanel,
+  "3. Liga Stred": thirdLeagueCentralPanel,
+  "3. Liga Západ": thirdLeagueWestPanel
+};
+
 document.querySelectorAll("[data-region]").forEach((button) => {
   button.addEventListener("click", () => {
-    showNotice(`${button.dataset.region} vybraná. Výber klubov pripravujeme.`);
+    leagueRegionsPanel.hidden = true;
+    thirdLeaguePanels[button.dataset.region].hidden = false;
   });
 });
 
