@@ -316,6 +316,7 @@ const menuTranslations = {
     "Hlasitosť hry": "Volume",
     "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.": "Volume control is ready. Sounds will be added later.",
     "Jazyk": "Language",
+    "Šariština": "Šariščina",
     "Jazyk rozhrania": "Interface language",
     "Aktívny": "Active",
     "Beta": "Beta",
