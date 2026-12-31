@@ -534,18 +534,34 @@ let careerReturnPanel = null;
 
 function showCareerEmail(career) {
   setCareerAccent(career);
-  const assistantName = career.assistantName || "Asistent";
+  const english = localStorage.getItem("sfm-language") === "en";
+  const assistantName = english ? (career.assistantNameEn || "John Smith") : (career.assistantName || "Asistent");
+  const clubName = english && career.club.name === "Vysoké Tatry" ? "High Tatras" : career.club.name;
   document.getElementById("career-email-manager").textContent = career.managerName;
-  document.getElementById("career-email-club").textContent = career.club.name;
-  document.getElementById("career-email-club-repeat").textContent = career.club.name;
+  document.getElementById("career-email-club").textContent = clubName;
+  document.getElementById("career-email-club-repeat").textContent = clubName;
   document.getElementById("career-email-assistant").textContent = assistantName;
   document.getElementById("career-email-signature").textContent = assistantName;
-  document.getElementById("career-email-club-cheer").textContent = career.club.name.toUpperCase();
+  document.getElementById("career-email-club-cheer").textContent = clubName.toUpperCase();
+  const message = document.querySelector(".career-email-message");
+  const safe = value => String(value).replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"' : "&quot;" }[character]));
+  if (english) {
+    message.innerHTML = "<p>Greetings, <strong>" + safe(career.managerName) + "</strong>!</p>" +
+      "<p>I\'d like to welcome you to the club <strong>" + safe(clubName) + "</strong>.</p>" +
+      "<p>Myself, the players and the entire club management of <strong>" + safe(clubName) + "</strong> are extremely happy to have the opportunity to work with you. The start of a new season means only one thing for the club — a fresh start and new ambitions for years to come. Our ambitions? To reach the top of Slovak football and win The Jewel of the Danube. We believe that under your leadership, it\'s more than possible.</p>" +
+      "<p class=\"career-email-cheer\">LET\'S GO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
+      "<p>With regards,<br>Assistant Head Coach<br><strong>" + safe(assistantName) + "</strong></p>";
+  } else {
+    message.innerHTML = "<p>Zdravím, <strong>" + safe(career.managerName) + "</strong>!</p>" +
+      "<p>Rád vás vítam v klube <strong>" + safe(clubName) + "</strong>.</p>" +
+      "<p>Ja, hráči a celé vedenie klubu <strong>" + safe(clubName) + "</strong> sme nesmierne radi, že s vami máme možnosť pracovať. Začiatok novej sezóny pre celý klub znamená jedno – reštart a nové ambície do nadchádzajúcich rokov. Tie naše? Dostať sa na vrchol slovenského futbalu a vyhrať Drahokam Dunaja. Veríme, že pod vaším vedením je to viac než možné.</p>" +
+      "<p class=\"career-email-cheer\">DO TOHO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
+      "<p>S pozdravom,<br>Asistent trénera<br><strong>" + safe(assistantName) + "</strong></p>";
+  }
   careerIntroScreen.hidden = true;
   document.getElementById("career-email-screen").hidden = false;
   document.body.classList.add("career-mode");
 }
-
 function setCareerAccent(career) {
   const clubColors = Array.isArray(career.club.colors) ? career.club.colors : [];
   const isNearWhite = (hex) => {
@@ -655,11 +671,15 @@ document.getElementById("career-start-button").addEventListener("click", () => {
   const surnames = ["Gajdoš", "Horváth", "Dugas", "Miller", "Varga", "Tóth", "Baláž", "Nagy", "Balog"];
   const assistantName = firstNames[Math.floor(Math.random() * firstNames.length)] + " " +
     surnames[Math.floor(Math.random() * surnames.length)];
+  const englishFirstNames = ["John", "Joe", "Donald", "Chris", "Richard", "Bob", "James", "Harry", "Patrick"];
+  const englishSurnames = ["Smith", "Kane", "Lewis", "Brady", "Nelson", "Potter"];
+  const assistantNameEn = englishFirstNames[Math.floor(Math.random() * englishFirstNames.length)] + " " + englishSurnames[Math.floor(Math.random() * englishSurnames.length)];
   const career = {
     version: 1,
     club,
     managerName,
     assistantName,
+    assistantNameEn,
     startedAt: new Date().toISOString()
   };
   try {
