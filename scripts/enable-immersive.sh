@@ -63,6 +63,15 @@ public class MainActivity extends BridgeActivity {
         getWindow().getDecorView().post(this::enableImmersiveMode);
     }
 
+    @Override
+    public void onBackPressed() {
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            getBridge().getWebView().evaluateJavascript(
+                "window.dispatchEvent(new Event('nativeback'))", null
+            );
+        }
+    }
+
     private void enableImmersiveMode() {
         // Use the app's dark background as a fallback for any reserved system inset.
         getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(16, 24, 32)));
