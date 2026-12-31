@@ -65,13 +65,19 @@ const regionalLeagueData = {
 let regionalMapCounter = 0;
 function regionalMapMarkup(region) {
   const clipId = "slovakia-map-clip-" + regionalMapCounter++;
-  const silhouette = "M8 43 L17 35 L25 37 L32 28 L42 31 L51 24 L61 29 L72 25 L82 31 L91 27 L103 33 L112 30 L124 37 L136 35 L146 42 L158 40 L169 47 L180 45 L191 53 L184 62 L171 63 L160 70 L147 68 L137 75 L124 72 L113 78 L101 73 L89 77 L78 70 L66 72 L55 65 L44 67 L33 59 L22 61 L15 53 Z";
-  const highlight = region === "Východ"
-    ? "M116 0 H205 V100 H116 Z"
-    : region === "Stred"
-      ? "M55 0 H137 V100 H55 Z"
-      : "M0 0 H82 V100 H0 Z";
-  return '<svg class="regional-map" viewBox="0 0 205 100" role="img" aria-label="Mapa Slovenska – ' + region + '" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="' + clipId + '"><path d="' + silhouette + '"/></clipPath></defs><path class="map-base" d="' + silhouette + '"/><g clip-path="url(#' + clipId + ')"><path class="map-highlight" d="' + highlight + '"/></g><path class="map-outline" d="' + silhouette + '"/></svg>';
+  // Upravená vektorová silueta podľa skutočnej mapy krajov Slovenska.
+  const outline = "M5 38 L12 33 L18 34 L23 27 L31 28 L37 22 L46 24 L52 19 L61 22 L68 18 L77 20 L84 16 L94 19 L103 17 L111 21 L120 19 L128 24 L137 22 L146 26 L154 25 L162 30 L171 29 L180 34 L190 33 L198 39 L207 42 L213 48 L208 54 L199 55 L194 61 L184 60 L177 67 L166 65 L158 72 L147 69 L139 75 L127 72 L118 78 L106 73 L96 77 L85 72 L75 76 L65 70 L55 73 L46 66 L36 68 L29 61 L20 62 L14 55 L8 53 Z";
+  const westBoundary = "M69 18 C65 27 75 32 68 41 C63 50 75 57 68 66 C64 72 69 76 67 73";
+  const eastBoundary = "M137 22 C132 30 143 36 135 45 C129 54 142 61 135 70 C132 74 136 77 137 75";
+  const fills = {
+    "Západ": { west: "#c8f169", central: "#344750", east: "#344750" },
+    "Stred": { west: "#344750", central: "#c8f169", east: "#344750" },
+    "Východ": { west: "#344750", central: "#344750", east: "#c8f169" }
+  }[region] || { west: "#344750", central: "#344750", east: "#344750" };
+  const west = "M0 0 H70 C65 27 75 32 68 41 C63 50 75 57 68 66 C64 72 69 76 67 100 H0 Z";
+  const central = "M70 0 H140 C132 30 143 36 135 45 C129 54 142 61 135 70 C132 74 136 77 137 100 H67 C69 76 64 72 68 66 C75 57 63 50 68 41 C75 32 65 27 70 0 Z";
+  const east = "M140 0 H220 V100 H137 C136 77 132 74 135 70 C142 61 129 54 135 45 C143 36 132 30 140 0 Z";
+  return '<svg class="regional-map" viewBox="0 0 220 100" role="img" aria-label="Mapa Slovenska rozdelená na západ, stred a východ; zvýraznený región: ' + region + '" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="' + clipId + '"><path d="' + outline + '"/></clipPath></defs><path class="map-base" d="' + outline + '"/><g clip-path="url(#' + clipId + ')"><path d="' + west + '" fill="' + fills.west + '"/><path d="' + central + '" fill="' + fills.central + '"/><path d="' + east + '" fill="' + fills.east + '"/><path d="' + westBoundary + '" class="map-region-boundary"/><path d="' + eastBoundary + '" class="map-region-boundary"/></g><path class="map-outline" d="' + outline + '"/></svg>';
 }
 
 function showRegionalLeague(leagueName) {
