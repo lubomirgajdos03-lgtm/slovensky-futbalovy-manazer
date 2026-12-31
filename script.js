@@ -448,11 +448,23 @@ let careerReturnPanel = null;
 
 function showCareerIntro(career) {
   const clubName = career.club.name;
+  const pluralClubs = new Set([
+    "Košice", "Michalovce", "Malženice", "Zlaté Moravce",
+    "L. Košice", "Lipany", "Raslavice", "S. Košice",
+    "Podkonice", "Častkovce", "Nové Zámky", "Veľké Ludince",
+    "Dvorníky", "Kendice", "Ľubotice", "Medzilaborce",
+    "Rudňany", "Sobrance", "Stráňavy", "Malacky", "Rusovce",
+    "Gbely", "Jaslovské Bohunice", "Levice", "Malženice B",
+    "Piešťany", "Topoľčany", "Trebatice", "Trenčianske Stankovce"
+  ]);
+  const isPlural = pluralClubs.has(clubName);
+  const enters = isPlural ? "VSTUPUJÚ" : "VSTUPUJE";
+  const deserve = isPlural ? "si nezaslúžia" : "si nezaslúži";
   document.getElementById("press-newspaper-club").textContent = clubName.toUpperCase();
-  document.getElementById("press-club-heading").textContent = clubName.toUpperCase() + " VSTUPUJE DO NOVEJ ÉRY";
+  document.getElementById("press-club-heading").textContent = clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
   document.getElementById("press-quote-text").textContent =
-    clubName + " vstupuje do novej éry pod novým vedením. „" + clubName +
-    " si nezaslúži nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" +
+    clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName +
+    " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" +
     (career.managerName ? " " + career.managerName + "." : " ___.");
   managerNameInput.value = career.managerName || "";
   careerIntroScreen.hidden = false;
