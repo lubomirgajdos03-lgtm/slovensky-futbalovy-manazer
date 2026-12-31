@@ -23,6 +23,8 @@ import android.os.Build;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -37,6 +39,12 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                () -> dispatchNativeBack()
+            );
+        }
         enableImmersiveMode();
     }
 
@@ -65,6 +73,10 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onBackPressed() {
+        dispatchNativeBack();
+    }
+
+    private void dispatchNativeBack() {
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().evaluateJavascript(
                 "window.dispatchEvent(new Event('nativeback'))", null
