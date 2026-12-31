@@ -23,6 +23,7 @@ import android.os.Build;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.view.WindowManager;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 import com.getcapacitor.BridgeActivity;
@@ -85,10 +86,18 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void enableImmersiveMode() {
-        // Use the app's dark background as a fallback for any reserved system inset.
-        getWindow().setBackgroundDrawable(new ColorDrawable(Color.BLACK));
-        getWindow().setStatusBarColor(Color.BLACK);
-        getWindow().setNavigationBarColor(Color.BLACK);
+        // Draw the app behind the camera/display cutout on the short edge.
+        // Match the app background instead of exposing a black system-window strip.
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(16, 24, 32)));
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams windowAttributes = getWindow().getAttributes();
+            windowAttributes.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(windowAttributes);
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             getWindow().setNavigationBarContrastEnforced(false);
