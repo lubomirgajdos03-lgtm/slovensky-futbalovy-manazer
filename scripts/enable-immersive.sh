@@ -7,7 +7,7 @@ if [[ -z "$MAIN_ACTIVITY" ]]; then
   exit 1
 fi
 
-PACKAGE_NAME="$(sed -n 's/^package \\(.*\\);/\\1/p' "$MAIN_ACTIVITY" | head -n 1)"
+PACKAGE_NAME="$(awk '/^package / { gsub(";", "", $2); print $2; exit }' "$MAIN_ACTIVITY")"
 if [[ -z "$PACKAGE_NAME" ]]; then
   echo "Could not detect the Android package name"
   exit 1
