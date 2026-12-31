@@ -62,14 +62,16 @@ const regionalLeagueData = {
   ]
 };
 
+let regionalMapCounter = 0;
 function regionalMapMarkup(region) {
+  const clipId = "slovakia-map-clip-" + regionalMapCounter++;
   const silhouette = "M8 43 L17 35 L25 37 L32 28 L42 31 L51 24 L61 29 L72 25 L82 31 L91 27 L103 33 L112 30 L124 37 L136 35 L146 42 L158 40 L169 47 L180 45 L191 53 L184 62 L171 63 L160 70 L147 68 L137 75 L124 72 L113 78 L101 73 L89 77 L78 70 L66 72 L55 65 L44 67 L33 59 L22 61 L15 53 Z";
   const highlight = region === "Východ"
     ? "M116 0 H205 V100 H116 Z"
     : region === "Stred"
       ? "M55 0 H137 V100 H55 Z"
       : "M0 0 H82 V100 H0 Z";
-  return '<svg class="regional-map" viewBox="0 0 205 100" role="img" aria-label="Mapa Slovenska – ' + region + '" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="slovakia-map-clip"><path d="' + silhouette + '"/></clipPath></defs><path class="map-base" d="' + silhouette + '"/><g clip-path="url(#slovakia-map-clip)"><path class="map-highlight" d="' + highlight + '"/></g><path class="map-outline" d="' + silhouette + '"/></svg>';
+  return '<svg class="regional-map" viewBox="0 0 205 100" role="img" aria-label="Mapa Slovenska – ' + region + '" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="' + clipId + '"><path d="' + silhouette + '"/></clipPath></defs><path class="map-base" d="' + silhouette + '"/><g clip-path="url(#' + clipId + ')"><path class="map-highlight" d="' + highlight + '"/></g><path class="map-outline" d="' + silhouette + '"/></svg>';
 }
 
 function showRegionalLeague(leagueName) {
