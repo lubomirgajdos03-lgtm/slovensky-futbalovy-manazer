@@ -86,9 +86,12 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void enableImmersiveMode() {
-        // Draw the app behind the camera/display cutout on the short edge.
-        // Match the app background instead of exposing a black system-window strip.
-        getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(16, 24, 32)));
+        // Keep the native window transparent: the active web screen supplies
+        // the pixels behind the display cutout (menu, press-room photo, email, etc.).
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            getBridge().getWebView().setBackgroundColor(Color.TRANSPARENT);
+        }
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
 
