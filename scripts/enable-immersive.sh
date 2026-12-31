@@ -86,14 +86,11 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void enableImmersiveMode() {
-        // Let the WebView itself occupy the cutout area so each screen's
-        // own background (including the press-room photo) continues behind it.
+        // Keep the native window transparent: the active web screen supplies
+        // the pixels behind the display cutout (menu, press-room photo, email, etc.).
         getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        getWindow().getDecorView().setBackgroundColor(Color.TRANSPARENT);
-        getWindow().getDecorView().setFitsSystemWindows(false);
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().setBackgroundColor(Color.TRANSPARENT);
-            getBridge().getWebView().setFitsSystemWindows(false);
         }
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
@@ -101,9 +98,7 @@ public class MainActivity extends BridgeActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             WindowManager.LayoutParams windowAttributes = getWindow().getAttributes();
             windowAttributes.layoutInDisplayCutoutMode =
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-                    ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-                    : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(windowAttributes);
         }
 
@@ -114,12 +109,10 @@ public class MainActivity extends BridgeActivity {
         }
 
         // Apply layout-behind-system-bars flags on every Android version.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            getWindow().setDecorFitsSystemWindows(false);
-        }
         getWindow().getDecorView().setSystemUiVisibility(IMMERSIVE_FLAGS);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
             if (controller != null) {
                 controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
