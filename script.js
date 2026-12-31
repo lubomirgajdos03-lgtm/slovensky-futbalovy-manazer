@@ -165,7 +165,7 @@ function renderClubList(clubs, container, leagueName, offset) {
     button.className = "club-option";
     button.innerHTML = `${crestMarkup(club, index + offset)}<span class="club-name">${club.name}</span><span class="club-colors">${club.colorNames}</span><span class="league-arrow">›</span>`;
     button.addEventListener("click", () => {
-      const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem, league: leagueName };
+      const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem: club.emblem || null, league: leagueName };
       try { localStorage.setItem("sfm-selected-club", JSON.stringify(selectedClub)); } catch (error) {}
       showNotice(`${club.name} vybraný klub. Výber uložený.`);
     });
@@ -282,3 +282,154 @@ volumeSlider.addEventListener("input", () => {
     // Keep the current value in the interface if storage is unavailable.
   }
 });
+
+
+// Experimental menu translations (beta): only the main menu, settings and league selection.
+const menuTranslations = {
+  en: {
+    "FUTBALOVÝ MANAŽMENT": "FOOTBALL MANAGEMENT",
+    "TVOJ KLUB. TVOJE ROZHODNUTIA.": "YOUR CLUB. YOUR DECISIONS.",
+    "SLOVENSKÝ": "SLOVAK",
+    "FUTBALOVÝ": "FOOTBALL",
+    "MANAŽÉR": "MANAGER",
+    "Vybuduj klub. Píš vlastnú históriu.": "Build a club. Write your own history.",
+    "Nová kariéra": "New career",
+    "Pokračovať": "Continue",
+    "Nastavenia": "Settings",
+    "NEOFICIÁLNY FANÚŠIKOVSKÝ PROJEKT": "UNOFFICIAL FAN PROJECT",
+    "Späť": "Back",
+    "PREFERENCIE HRY": "GAME PREFERENCES",
+    "PRISPÔSOB SI HRU": "CUSTOMIZE YOUR GAME",
+    "NASTAVENIA": "SETTINGS",
+    "Zvuk": "Game audio",
+    "Hlasitosť hry": "Volume",
+    "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.": "Volume control is ready. Sounds will be added later.",
+    "Jazyk": "Language",
+    "Jazyk rozhrania": "Interface language",
+    "Aktívny": "Active",
+    "Beta": "Beta",
+    "Jazyky sú v beta verzii. Preložené sú zatiaľ iba hlavné menu, nastavenia a výber ligy/regiónu.": "Languages are in beta. Only the main menu, settings and league/region selection are translated for now.",
+    "NOVÁ KARIÉRA": "NEW CAREER",
+    "ZAČNI SVOJU CESTU": "BEGIN YOUR JOURNEY",
+    "VYBER SI LIGU": "SELECT A LEAGUE",
+    "1. Liga": "1st league",
+    "2. Liga": "2nd league",
+    "3. Liga": "3rd league",
+    "VYBER REGIÓNU": "SELECT A REGION",
+    "3. LIGA": "3rd LEAGUE",
+    "3. Liga Východ": "3rd league East",
+    "3. Liga Stred": "3rd league Central",
+    "3. Liga Západ": "3rd league West",
+    "VYBER SVOJ KLUB": "SELECT YOUR CLUB",
+    "1. LIGA": "1st LEAGUE",
+    "2. LIGA": "2nd LEAGUE",
+    "3. LIGA VÝCHOD": "3rd LEAGUE EAST",
+    "3. LIGA STRED": "3rd LEAGUE CENTRAL",
+    "3. LIGA ZÁPAD": "3rd LEAGUE WEST",
+    "Červená": "Red", "Biela": "White", "Žltá": "Yellow", "Modrá": "Blue",
+    "Fialová": "Purple", "Svetlomodrá": "Light blue", "Čierna": "Black",
+    "Zelená": "Green", "Modrofialová": "Blue-purple", "Červeno-oranžová": "Red-orange",
+    "Svetlozelená": "Light green", "Tmavomodrá": "Dark blue",
+    "Tmavšia červená": "Darker red", "Zlatá": "Gold",
+    "Tmavomodrá-fialová": "Dark blue-purple", "Tmavomodrá až čierna": "Dark blue-black",
+    "Bordová": "Maroon", "Svetlejšia zelená": "Lighter green",
+    "Krikľavá zelená": "Bright green", "Sivá": "Grey", "Oranžová": "Orange",
+    "Tmavozelená": "Dark green", "Červená · Čierna": "Red · Black",
+    "Žltá · Tmavomodrá": "Yellow · Dark blue", "Biela · Čierna": "White · Black"
+  },
+  sh: {
+    "FUTBALOVÝ MANAŽMENT": "FUTBALOVÝ MANAŽMENT",
+    "TVOJ KLUB. TVOJE ROZHODNUTIA.": "TVUJ KLUB. TVOJE ROZHODNUCA.",
+    "SLOVENSKÝ": "SLOVENSKÝ",
+    "FUTBALOVÝ": "FUTBALOVÝ",
+    "MANAŽÉR": "MANAŽÉR",
+    "Vybuduj klub. Píš vlastnú históriu.": "Vybuduj manšaft. Píš vlastnú históriu.",
+    "Nová kariéra": "Nová kariéra",
+    "Pokračovať": "Pokračovac",
+    "Nastavenia": "Nastaveňa",
+    "NEOFICIÁLNY FANÚŠIKOVSKÝ PROJEKT": "NEOFICIÁLNT FANÚŠIKOVSKÝ PROJEKT",
+    "Späť": "Nazad",
+    "PREFERENCIE HRY": "PREFERENCIE BAVKY",
+    "PRISPÔSOB SI HRU": "PRISPÔSOB SI BAVKU",
+    "NASTAVENIA": "NASTAVEŇA",
+    "Zvuk": "Zvuk",
+    "Hlasitosť hry": "Hlasitosc hry",
+    "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.": "Ovládanie hlasitosti je pripravene. Zvuky pridame neskôr.",
+    "Jazyk": "Reč",
+    "Jazyk rozhrania": "Reč rozhrania",
+    "Aktívny": "Aktívny",
+    "Beta": "Beta",
+    "Jazyky sú v beta verzii. Preložené sú zatiaľ iba hlavné menu, nastavenia a výber ligy/regiónu.": "Reči su v beta verzii. Preložene su zatiaľ iba hlavne menu, nastaveňa a vyber ligy/regiónu.",
+    "NOVÁ KARIÉRA": "NOVÁ KARIÉRA",
+    "ZAČNI SVOJU CESTU": "DAJ ŠE NA DRAHU",
+    "VYBER SI LIGU": "VYBER SEBE LIGU",
+    "1. Liga": "1. Liga",
+    "2. Liga": "2. Liga",
+    "3. Liga": "3. Liga",
+    "VYBER REGIÓNU": "VÝBER REGIÓNU",
+    "3. LIGA": "3. LIGA",
+    "3. Liga Východ": "3. Liga Východ",
+    "3. Liga Stred": "3. Liga Stred",
+    "3. Liga Západ": "3. Liga Západ",
+    "VYBER SVOJ KLUB": "VYBER SVOJ KLUB",
+    "1. LIGA": "1. LIGA",
+    "2. LIGA": "2. LIGA",
+    "3. LIGA VÝCHOD": "3. LIGA VÝCHOD",
+    "3. LIGA STRED": "3. LIGA STRED",
+    "3. LIGA ZÁPAD": "3. LIGA ZÁPAD",
+    "Červená": "Červena", "Biela": "Bíla", "Žltá": "Žulta", "Modrá": "Modrá",
+    "Fialová": "Fialová", "Svetlomodrá": "Švetlomodrá", "Čierna": "Čarna",
+    "Zelená": "Želena", "Modrofialová": "Modrofialová", "Červeno-oranžová": "Oranžovočervená",
+    "Svetlozelená": "Švetloželená", "Tmavomodrá": "Cmavomodrá",
+    "Tmavšia červená": "Cmavejša červená", "Zlatá": "Zlatá",
+    "Tmavomodrá-fialová": "Cmavomodrá až fialová", "Tmavomodrá až čierna": "Cmavomodrá až čarna",
+    "Bordová": "Bordová", "Svetlejšia zelená": "Švetlejša želená",
+    "Krikľavá zelená": "Krikľavá želená", "Sivá": "Šivá", "Oranžová": "Oranžová",
+    "Tmavozelená": "Cmavoželená", "Červená · Čierna": "Červena · Čarna",
+    "Žltá · Tmavomodrá": "Žulta · Cmavomodrá", "Biela · Čierna": "Bíla · Čarna"
+  }
+};
+
+const originalMenuText = new WeakMap();
+function translateMenu(language) {
+  const dictionary = menuTranslations[language] || {};
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!originalMenuText.has(node)) originalMenuText.set(node, node.nodeValue);
+    const original = originalMenuText.get(node);
+    const trimmed = original.trim();
+    if (!trimmed) continue;
+    const translated = dictionary[trimmed] || (language === "en" || language === "sh"
+      ? trimmed.split(" · ").map(part => dictionary[part] || part).join(" · ")
+      : trimmed);
+    node.nodeValue = original.replace(trimmed, translated);
+  }
+  document.documentElement.lang = language === "en" ? "en" : "sk";
+  document.querySelectorAll(".language-option").forEach(option => {
+    const active = option.dataset.language === language;
+    option.classList.toggle("selected", active);
+    option.setAttribute("aria-pressed", String(active));
+    const status = option.querySelector(".language-status");
+    status.textContent = active ? (language === "sk" ? "Aktívny" : dictionary["Aktívny"] || "Active") : "Beta";
+  });
+  try { localStorage.setItem("sfm-language", language); } catch (error) {}
+}
+
+document.querySelectorAll(".language-option").forEach(option => {
+  option.addEventListener("click", () => {
+    const language = option.dataset.language;
+    const names = { sk: "Slovenčina", en: "English", sh: "Šariština" };
+    const accepted = language === "sk" || window.confirm(
+      names[language] + " je zatiaľ v beta verzii. Preložené budú iba hlavné menu, nastavenia a výber ligy/regiónu. Chceš jazyk zapnúť?"
+    );
+    if (accepted) translateMenu(language);
+  });
+});
+
+let initialMenuLanguage = "sk";
+try {
+  const storedLanguage = localStorage.getItem("sfm-language");
+  if (["sk", "en", "sh"].includes(storedLanguage)) initialMenuLanguage = storedLanguage;
+} catch (error) {}
+translateMenu(initialMenuLanguage);
