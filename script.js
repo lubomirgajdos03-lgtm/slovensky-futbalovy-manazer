@@ -57,7 +57,7 @@ const regionalLeagueData = {
   ],
   "9. Liga": [
     { group: "Východ", regions: ["Prešov"] },
-    { group: "Stred", regions: ["Liptov", "Žilina", "9. Liga"] },
+    { group: "Stred", regions: ["9. Liga", "Liptov", "Žilina"] },
     { group: "Západ", regions: ["Prievidza A", "Senica", "Trenčín", "Trnava"] }
   ]
 };
