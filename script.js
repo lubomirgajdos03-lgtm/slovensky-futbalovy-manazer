@@ -23,6 +23,78 @@ const thirdLeagueEastPanel = document.getElementById("third-league-east-panel");
 const thirdLeagueCentralPanel = document.getElementById("third-league-central-panel");
 const thirdLeagueWestPanel = document.getElementById("third-league-west-panel");
 
+const regionalLeaguePanel = document.getElementById("regional-league-panel");
+const regionalLeagueTitle = document.getElementById("regional-league-title");
+const regionalLeagueOptions = document.getElementById("regional-league-options");
+const regionalClubPlaceholder = document.getElementById("regional-club-placeholder");
+const regionalClubTitle = document.getElementById("regional-club-title");
+
+const regionalLeagueData = {
+  "4. Liga": [
+    { group: "Východ", regions: ["Východ"] },
+    { group: "Stred", regions: ["Stred"] },
+    { group: "Západ", regions: ["Bratislava", "Západ"] }
+  ],
+  "5. Liga": [
+    { group: "Východ", regions: ["Juh", "Sever"] },
+    { group: "Stred", regions: ["Stred"] },
+    { group: "Západ", regions: ["Bratislava", "Juhovýchod", "Severozápad"] }
+  ],
+  "6. Liga": [
+    { group: "Východ", regions: ["Košice-Gemer", "Šariš", "Tatry", "Vihorlat-Dukla", "Zemplín"] },
+    { group: "Stred", regions: ["Stred"] },
+    { group: "Západ", regions: ["Bratislava-Mesto", "Bratislava-Vidiek", "Juh", "Sever", "Severovýchod", "Stred", "Východ", "Západ"] }
+  ],
+  "7. Liga": [
+    { group: "Východ", regions: ["Bardejov", "Humenné", "Košice-Okolie", "Michalovce A", "Michalovce B", "Prešov", "Rožňava", "Spiš", "Stará Ľubovňa", "Svidník", "Tatry", "Trebišov", "Vranov nad Topľou"] },
+    { group: "Stred", regions: ["Banská Bystrica", "Kysuce", "Liptov", "Lučenec", "Orava", "Rimavská Sobota", "Veľký Krtiš", "Žiar nad Hronom", "Žilina", "Zvolen"] },
+    { group: "Západ", regions: ["Bratislava-Mesto", "Bratislava-Vidiek", "Dunajská Streda", "Galanta", "Komárno", "Levice", "Nitra", "Nové Zámky", "Považská Bystrica", "Prievidza", "Senica", "Topoľčany", "Trenčín", "Trnava"] }
+  ],
+  "8. Liga": [
+    { group: "Východ", regions: ["Bardejov", "Humenné", "Košice-Okolie", "Prešov", "Tatry"] },
+    { group: "Stred", regions: ["Banská Bystrica", "Liptov", "Martin", "Orava", "Žiar nad Hronom", "Žilina", "Zvolen"] },
+    { group: "Západ", regions: ["Dunajská Streda", "Levice", "Nitra A", "Nitra B", "Nové Zámky", "Piešťany-Hlohovec", "Považská Bystrica", "Prievidza A", "Prievidza B", "Senica", "Topoľčany", "Trenčín Juh", "Trenčín Sever", "Trnava"] }
+  ],
+  "9. Liga": [
+    { group: "Východ", regions: ["Prešov"] },
+    { group: "Stred", regions: ["Liptov", "Žilina", "9. Liga"] },
+    { group: "Západ", regions: ["Prievidza A", "Senica", "Trenčín", "Trnava"] }
+  ]
+};
+
+function showRegionalLeague(leagueName) {
+  regionalLeagueTitle.textContent = leagueName.toUpperCase();
+  regionalLeagueOptions.replaceChildren();
+  regionalLeagueData[leagueName].forEach(section => {
+    const group = document.createElement("section");
+    group.className = "regional-group";
+    const heading = document.createElement("h3");
+    heading.className = "regional-group-title";
+    heading.textContent = section.group;
+    const options = document.createElement("div");
+    options.className = "league-options";
+    section.regions.forEach(region => {
+      const fullName = leagueName + " " + region;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "league-option";
+      button.innerHTML = '<span class="league-number">' + section.group.charAt(0) + '</span><span></span><span class="league-arrow">›</span>';
+      button.querySelector("span:nth-child(2)").textContent = fullName;
+      button.addEventListener("click", () => {
+        regionalLeaguePanel.hidden = true;
+        regionalClubPlaceholder.hidden = false;
+        regionalClubTitle.textContent = fullName.toUpperCase();
+      });
+      options.appendChild(button);
+    });
+    group.append(heading, options);
+    regionalLeagueOptions.appendChild(group);
+  });
+  leagueMainPanel.hidden = true;
+  regionalLeaguePanel.hidden = false;
+}
+
+
 const firstLeagueClubData = [
   { name: "Banská Bystrica", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela", emblem: '<path d="M10 39 L21 19 L29 29 L36 15 L47 39 Z" fill="currentColor"/><path d="M13 43 H44" stroke="currentColor" stroke-width="3"/>' },
   { name: "Dunajská Streda", colors: ["#f4d21f", "#2464c5"], colorNames: "Žltá · Modrá", emblem: '<path d="M10 35 Q18 27 26 35 T42 35 M10 43 Q18 35 26 43 T42 43" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="36" cy="17" r="7" fill="currentColor"/>' },
@@ -195,7 +267,13 @@ function navigateBack() {
     return;
   }
   if (!leagueScreen.hidden) {
-    if (!thirdLeagueEastPanel.hidden || !thirdLeagueCentralPanel.hidden || !thirdLeagueWestPanel.hidden) {
+    if (!regionalClubPlaceholder.hidden) {
+      regionalClubPlaceholder.hidden = true;
+      regionalLeaguePanel.hidden = false;
+    } else if (!regionalLeaguePanel.hidden) {
+      regionalLeaguePanel.hidden = true;
+      leagueMainPanel.hidden = false;
+    } else if (!thirdLeagueEastPanel.hidden || !thirdLeagueCentralPanel.hidden || !thirdLeagueWestPanel.hidden) {
       thirdLeagueEastPanel.hidden = true;
       thirdLeagueCentralPanel.hidden = true;
       thirdLeagueWestPanel.hidden = true;
@@ -232,8 +310,8 @@ document.querySelectorAll("[data-league]").forEach((button) => {
     } else if (button.dataset.league === "2. Liga") {
       leagueMainPanel.hidden = true;
       secondLeagueClubsPanel.hidden = false;
-    } else {
-      showNotice(`${button.dataset.league} – výber klubov pripravujeme.`);
+    } else if (regionalLeagueData[button.dataset.league]) {
+      showRegionalLeague(button.dataset.league);
     }
   });
 });
@@ -316,7 +394,7 @@ const menuTranslations = {
     "Hlasitosť hry": "Volume",
     "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.": "Volume control is ready. Sounds will be added later.",
     "Jazyk": "Language",
-    "Šariština": "Šariščina",
+    "Šariščina": "Šariščina",
     "Jazyk rozhrania": "Interface language",
     "Aktívny": "Active",
     "Beta": "Beta",
@@ -353,7 +431,7 @@ const menuTranslations = {
     "FUTBALOVÝ MANAŽMENT": "FUTBALOVÝ MANAŽMENT",
     "SLOVENSKÝ FUTBALOVÝ MANAŽÉR · PRE-ALPHA 0.1": "SLOVENSKÝ FUTBALOVÝ MANAŽÉR · PRE-ALPHA 0.1",
     "TVOJ KLUB. TVOJE ROZHODNUTIA.": "TVUJ KLUB. TVOJO ROZHODNUCA.",
-    "Šariština": "Šariščina",
+    "Šariščina": "Šariščina",
     "Zvuk": "Nastaveňa zvuku",
     "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.": "Ovládanie hlasitosci je pripraveno, zvuky pridáme neskorši.",
     "Jazyk rozhrania": "Reč rozhraňa",
@@ -425,7 +503,7 @@ function translateMenu(language) {
     node.nodeValue = original.replace(trimmed, translated);
   }
   const settingsCopy = {
-    sk: { sound: "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.", interface: "Jazyk rozhrania", beta: "Jazyky sú v beta verzii. Preložené sú zatiaľ iba hlavné menu, nastavenia a výber ligy/regiónu.", shName: "Šariština" },
+    sk: { sound: "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.", interface: "Jazyk rozhrania", beta: "Jazyky sú v beta verzii. Preložené sú zatiaľ iba hlavné menu, nastavenia a výber ligy/regiónu.", shName: "Šariščina" },
     en: { sound: "Volume control is ready. Sounds will be added later.", interface: "Interface language", beta: "Languages are in beta. Only the main menu, settings and league/region selection are translated for now.", shName: "Šariščina" },
     sh: { sound: "Ovládanie hlasitosci je pripraveno, zvuky pridáme neskorši.", interface: "Reč rozhraňa", beta: "Reči sú v beta verzii, preložene sú lem hlavné menu, nastaveňa a výber ligy/regiónu.", shName: "Šariščina" }
   }[language];
@@ -451,7 +529,7 @@ function translateMenu(language) {
 document.querySelectorAll(".language-option").forEach(option => {
   option.addEventListener("click", () => {
     const language = option.dataset.language;
-    const names = { sk: "Slovenčina", en: "English", sh: "Šariština" };
+    const names = { sk: "Slovenčina", en: "English", sh: "Šariščina" };
     const accepted = language === "sk" || window.confirm(
       names[language] + " je zatiaľ v beta verzii. Preložené budú iba hlavné menu, nastavenia a výber ligy/regiónu. Chceš jazyk zapnúť?"
     );
