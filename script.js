@@ -435,10 +435,10 @@ document.getElementById("continue-career").addEventListener("click", () => {
     return;
   }
   const language = localStorage.getItem("sfm-language") || "sk";
-  const notice = language === "en" ? "You don’t have a saved career yet."
+  const noticeMessage = language === "en" ? "You don’t have a saved career yet."
     : language === "sh" ? "Ešči nemáš uloženú žadnu kariéru"
     : "Zatiaľ nemáš uloženú žiadnu kariéru.";
-  showNotice(notice);
+  showNotice(noticeMessage);
 });
 
 const notice = document.getElementById("notice");
