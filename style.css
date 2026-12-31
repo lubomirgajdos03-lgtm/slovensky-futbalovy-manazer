@@ -1075,3 +1075,21 @@ h1 span { color: var(--accent); }
   #career-intro-screen .manager-input { min-height:44px; }
   #career-intro-screen .career-start-button { min-height:46px; }
 }
+
+
+/* Remove the old menu's decorative panels behind the fullscreen press room */
+#career-intro-screen::before,
+#career-intro-screen::after {
+  display:none !important;
+  content:none !important;
+}
+#career-intro-screen {
+  isolation:isolate;
+  background:#101820 !important;
+}
+#career-intro-screen .press-room {
+  z-index:1;
+}
+#career-intro-screen .press-room::before {
+  z-index:-1;
+}
