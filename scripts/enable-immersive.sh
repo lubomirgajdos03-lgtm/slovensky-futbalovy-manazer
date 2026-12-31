@@ -86,9 +86,9 @@ public class MainActivity extends BridgeActivity {
 
     private void enableImmersiveMode() {
         // Use the app's dark background as a fallback for any reserved system inset.
-        getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(16, 24, 32)));
-        getWindow().setStatusBarColor(Color.rgb(16, 24, 32));
-        getWindow().setNavigationBarColor(Color.rgb(16, 24, 32));
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.BLACK));
+        getWindow().setStatusBarColor(Color.BLACK);
+        getWindow().setNavigationBarColor(Color.BLACK);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             getWindow().setNavigationBarContrastEnforced(false);
