@@ -1201,3 +1201,36 @@ body.career-mode #career-intro-screen .career-start-button:hover {
 body.career-mode #career-intro-screen .career-start-button .button-arrow {
   color:inherit;
 }
+
+
+/* First inbox message that opens the saved career. */
+.career-email-screen {
+  position:fixed; inset:0; z-index:100001; overflow-y:auto;
+  padding:clamp(16px,3vw,34px);
+  color:var(--text); background:linear-gradient(145deg,#101b25,#080e14 72%);
+}
+.career-email-screen[hidden] { display:none !important; }
+.career-email-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.career-email-layout { width:min(920px,100%); margin:clamp(24px,7vh,72px) auto 30px; }
+.career-email-window {
+  overflow:hidden; border:1px solid rgba(255,255,255,.13); border-radius:12px;
+  background:#121d27; box-shadow:0 24px 70px rgba(0,0,0,.4);
+}
+.career-email-heading { display:flex; align-items:center; gap:17px; padding:24px 28px; border-bottom:1px solid var(--line); }
+.career-email-icon { display:grid; place-items:center; width:52px; height:52px; flex:0 0 52px; border-radius:12px; background:var(--club-accent); color:var(--club-accent-text); font-size:26px; }
+.career-email-heading .eyebrow { margin:0 0 4px; color:var(--club-accent); }
+.career-email-heading h2 { margin:0; font:900 clamp(28px,5vw,42px)/1 "Barlow Condensed",Impact,sans-serif; }
+.career-email-meta { display:grid; gap:12px; padding:20px 28px; border-bottom:1px solid var(--line); }
+.career-email-meta div { display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; }
+.career-email-meta span { width:82px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:1px; }
+.career-email-meta strong { font-size:14px; }
+.career-email-message { padding:clamp(22px,4vw,38px) clamp(22px,5vw,46px); font-size:clamp(14px,1.8vw,17px); line-height:1.75; }
+.career-email-message p { margin:0 0 19px; }
+.career-email-message strong { color:#f4f7f8; }
+.career-email-message .career-email-cheer { margin:28px 0; color:var(--club-accent); font-size:clamp(20px,3vw,28px); font-weight:900; letter-spacing:.04em; }
+@media (max-width:600px) {
+  .career-email-layout { margin:28px auto 20px; }
+  .career-email-heading,.career-email-meta { padding:18px; }
+  .career-email-message { padding:20px 18px; }
+  .career-email-meta span { width:65px; }
+}
