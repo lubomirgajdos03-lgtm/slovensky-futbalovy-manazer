@@ -118,6 +118,21 @@ function colorLuminance(hex) {
 }
 
 function crestMarkup(club, index) {
+  const fallbackEmblems = [
+    '<path d="M26 12 L30 23 L42 23 L33 31 L36 44 L26 36 L16 44 L19 31 L10 23 L22 23 Z" fill="currentColor"/>',
+    '<circle cx="26" cy="29" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 15 V43 M12 29 H40" stroke="currentColor" stroke-width="3"/>',
+    '<path d="M10 40 L26 14 L42 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 22 V40" stroke="currentColor" stroke-width="3"/>',
+    '<path d="M13 42 V23 L26 14 L39 23 V42 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 42 V30 H32 V42" fill="currentColor"/>',
+    '<path d="M12 38 Q26 12 40 38 Q26 48 12 38 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="31" r="5" fill="currentColor"/>',
+    '<path d="M26 12 L40 21 V36 L26 46 L12 36 V21 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 29 H34 M26 21 V38" stroke="currentColor" stroke-width="3"/>',
+    '<path d="M12 42 L20 18 L26 29 L33 14 L41 42 Z" fill="currentColor"/>',
+    '<path d="M13 18 H39 V40 H13 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 34 L26 22 L34 34" fill="none" stroke="currentColor" stroke-width="3"/>',
+    '<path d="M26 12 C18 23 14 29 14 36 A12 12 0 0 0 38 36 C38 29 34 23 26 12 Z" fill="currentColor"/>',
+    '<path d="M10 39 H42 M14 32 H38 M18 25 H34 M22 18 H30" stroke="currentColor" stroke-width="3"/>',
+    '<path d="M26 13 L40 29 L26 45 L12 29 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="29" r="5" fill="currentColor"/>',
+    '<path d="M12 42 V18 H40 V42 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 36 L26 24 L34 36" fill="none" stroke="currentColor" stroke-width="3"/>'
+  ];
+  const emblem = club.emblem || fallbackEmblems[index % fallbackEmblems.length];
   const shieldShapes = [
     "M4 4 H48 V33 Q44 48 26 57 Q8 48 4 33 Z",
     "M5 4 H47 V36 L26 57 L5 36 Z",
@@ -132,8 +147,8 @@ function crestMarkup(club, index) {
   const medallion = club.medallion || firstIsLight !== secondIsLight;
   const ink = club.emblemColor || (firstIsLight && secondIsLight ? "#17232d" : "#f4f4f2");
   const symbol = medallion
-    ? '<circle cx="26" cy="29" r="15.5" fill="#f4f4f2" stroke="#17232d" stroke-width="1.5"/><g color="#17232d">' + club.emblem + '</g>'
-    : '<g color="' + ink + '">' + club.emblem + '</g>';
+    ? '<circle cx="26" cy="29" r="15.5" fill="#f4f4f2" stroke="#17232d" stroke-width="1.5"/><g color="#17232d">' + emblem + '</g>'
+    : '<g color="' + ink + '">' + emblem + '</g>';
   return '<svg class="club-crest" viewBox="0 0 52 60" aria-hidden="true">' +
     '<defs><clipPath id="crest-' + index + '"><path d="' + shield + '"/></clipPath></defs>' +
     '<g clip-path="url(#crest-' + index + ')"><rect width="52" height="60" fill="' + club.colors[0] + '"/>' +
@@ -150,7 +165,7 @@ function renderClubList(clubs, container, leagueName, offset) {
     button.className = "club-option";
     button.innerHTML = `${crestMarkup(club, index + offset)}<span class="club-name">${club.name}</span><span class="club-colors">${club.colorNames}</span><span class="league-arrow">›</span>`;
     button.addEventListener("click", () => {
-      const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem: club.emblem, league: leagueName };
+      const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem, league: leagueName };
       try { localStorage.setItem("sfm-selected-club", JSON.stringify(selectedClub)); } catch (error) {}
       showNotice(`${club.name} vybraný klub. Výber uložený.`);
     });
