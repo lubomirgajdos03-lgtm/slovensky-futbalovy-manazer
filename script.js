@@ -687,7 +687,8 @@ document.getElementById("career-start-button").addEventListener("click", () => {
     showNotice("Kariéru sa nepodarilo uložiť.");
     return;
   }
-  showNotice("Kariéra uložená. Vitaj v klube " + club.name + "!");
+  window.clearTimeout(noticeTimer);
+  notice.classList.remove("visible");
   showCareerEmail(career);
 });
 
