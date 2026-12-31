@@ -358,6 +358,7 @@ document.getElementById("new-career").addEventListener("click", () => {
 function navigateBack() {
   if (typeof careerIntroScreen !== "undefined" && !careerIntroScreen.hidden) {
     careerIntroScreen.hidden = true;
+    document.body.classList.remove("career-mode");
     return;
   }
   if (!settingsScreen.hidden) {
@@ -486,6 +487,7 @@ function showCareerIntro(career) {
 
 document.getElementById("career-intro-back").addEventListener("click", () => {
   careerIntroScreen.hidden = true;
+  document.body.classList.remove("career-mode");
 });
 
 document.getElementById("career-start-button").addEventListener("click", () => {
