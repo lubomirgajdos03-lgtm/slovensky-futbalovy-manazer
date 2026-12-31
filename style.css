@@ -122,7 +122,7 @@ h1 {
   font-family: "Barlow Condensed", Impact, sans-serif;
   font-size: clamp(48px, 13vw, 68px);
   font-weight: 900;
-  line-height: 1.02;
+  line-height: 1.16;
   letter-spacing: .3px;
 }
 
