@@ -1234,3 +1234,8 @@ body.career-mode #career-intro-screen .career-start-button .button-arrow {
   .career-email-message { padding:20px 18px; }
   .career-email-meta span { width:65px; }
 }
+
+
+/* The email replaces the press conference after the manager confirms the start. */
+body.career-mode #career-intro-screen[hidden] { display:none !important; }
+body.career-mode #career-email-screen:not([hidden]) { display:block !important; }
