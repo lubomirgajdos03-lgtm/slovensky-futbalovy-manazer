@@ -461,6 +461,7 @@ const managerNameInput = document.getElementById("manager-name");
 let careerReturnPanel = null;
 
 function showCareerEmail(career) {
+  setCareerAccent(career);
   const assistantName = career.assistantName || "Asistent";
   document.getElementById("career-email-manager").textContent = career.managerName;
   document.getElementById("career-email-club").textContent = career.club.name;
@@ -473,8 +474,7 @@ function showCareerEmail(career) {
   document.body.classList.add("career-mode");
 }
 
-function showCareerIntro(career) {
-  const clubName = career.club.name;
+function setCareerAccent(career) {
   const clubColors = Array.isArray(career.club.colors) ? career.club.colors : [];
   const isNearWhite = (hex) => {
     const value = String(hex || "").replace("#", "");
@@ -509,6 +509,11 @@ function showCareerIntro(career) {
   const interfaceText = luminance(interfaceColor) > 0.55 ? "#17232d" : "#ffffff";
   document.body.style.setProperty("--club-accent", interfaceColor);
   document.body.style.setProperty("--club-accent-text", interfaceText);
+}
+
+function showCareerIntro(career) {
+  const clubName = career.club.name;
+  setCareerAccent(career);
   const pluralClubs = new Set([
     "Košice", "Michalovce", "Malženice", "Zlaté Moravce",
     "L. Košice", "Lipany", "Raslavice", "S. Košice",
