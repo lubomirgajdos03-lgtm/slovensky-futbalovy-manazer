@@ -12,8 +12,40 @@ function showNotice(message) {
 
 const settingsScreen = document.getElementById("settings-screen");
 
+const leagueScreen = document.getElementById("league-screen");
+const leagueMainPanel = document.getElementById("league-main-panel");
+const leagueRegionsPanel = document.getElementById("league-regions-panel");
+
 document.getElementById("new-career").addEventListener("click", () => {
-  showNotice("Vytváranie novej kariéry pripravujeme.");
+  leagueMainPanel.hidden = false;
+  leagueRegionsPanel.hidden = true;
+  leagueScreen.hidden = false;
+});
+
+document.getElementById("league-back").addEventListener("click", () => {
+  if (!leagueRegionsPanel.hidden) {
+    leagueRegionsPanel.hidden = true;
+    leagueMainPanel.hidden = false;
+  } else {
+    leagueScreen.hidden = true;
+  }
+});
+
+document.getElementById("third-league").addEventListener("click", () => {
+  leagueMainPanel.hidden = true;
+  leagueRegionsPanel.hidden = false;
+});
+
+document.querySelectorAll("[data-league]").forEach((button) => {
+  button.addEventListener("click", () => {
+    showNotice(`${button.dataset.league} – výber klubov pripravujeme.`);
+  });
+});
+
+document.querySelectorAll("[data-region]").forEach((button) => {
+  button.addEventListener("click", () => {
+    showNotice(`${button.dataset.region} vybraná. Výber klubov pripravujeme.`);
+  });
 });
 
 document.getElementById("continue-career").addEventListener("click", () => {
