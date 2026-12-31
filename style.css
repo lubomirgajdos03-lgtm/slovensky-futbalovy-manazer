@@ -666,10 +666,27 @@ h1 span { color: var(--accent); }
 }
 .regional-map {
   display: block;
-  width: 92px;
+  width: 100px;
   height: 46px;
-  flex: 0 0 92px;
+  flex: 0 0 100px;
   overflow: visible;
+}
+.regional-map .map-base {
+  fill: #263a42;
+}
+.regional-map .map-outline {
+  fill: none;
+  stroke: #dce8e7;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.regional-map .map-region-boundary {
+  fill: none;
+  stroke: #14232b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1.2 1.2;
 }
 .regional-map .map-base {
   fill: #263a42;
