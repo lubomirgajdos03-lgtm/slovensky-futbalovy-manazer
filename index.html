@@ -55,6 +55,53 @@
     </footer>
   </main>
 
+  <section class="settings-screen" id="settings-screen" aria-labelledby="settings-title" hidden>
+    <div class="settings-top">
+      <button class="back-button" id="settings-back" type="button" aria-label="Späť do hlavného menu">‹ Späť</button>
+      <span class="settings-kicker">PREFERENCIE HRY</span>
+    </div>
+    <div class="settings-content">
+      <p class="eyebrow">PRISPÔSOB SI HRU</p>
+      <h2 id="settings-title">NASTAVENIA</h2>
+
+      <section class="settings-card" aria-labelledby="sound-title">
+        <div class="settings-card-heading">
+          <span class="settings-icon" aria-hidden="true">♫</span>
+          <div>
+            <h3 id="sound-title">Zvuk</h3>
+            <p>Hlasitosť hry</p>
+          </div>
+          <output id="volume-value" for="volume-slider">70 %</output>
+        </div>
+        <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" step="1" value="70" aria-label="Hlasitosť hry">
+        <div class="range-labels"><span>0 %</span><span>100 %</span></div>
+        <p class="settings-note">Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.</p>
+      </section>
+
+      <section class="settings-card" aria-labelledby="language-title">
+        <div class="settings-card-heading">
+          <span class="settings-icon" aria-hidden="true">文</span>
+          <div>
+            <h3 id="language-title">Jazyk</h3>
+            <p>Jazyk rozhrania</p>
+          </div>
+        </div>
+        <div class="language-list">
+          <button class="language-option selected" type="button" data-language="sk" aria-pressed="true">
+            <span>Slovenčina</span><span class="language-status">Aktívny</span>
+          </button>
+          <button class="language-option unavailable" type="button" disabled>
+            <span>English</span><span class="language-status">Pripravujeme</span>
+          </button>
+          <button class="language-option unavailable" type="button" disabled>
+            <span>Šariština</span><span class="language-status">Pripravujeme</span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <footer class="settings-footer">SLOVENSKÝ FUTBALOVÝ MANAŽÉR · PRE-ALPHA 0.1</footer>
+  </section>
+
   <div class="notice" id="notice" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
