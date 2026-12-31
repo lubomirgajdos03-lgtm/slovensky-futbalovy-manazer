@@ -104,7 +104,7 @@ function showRegionalLeague(leagueName) {
         regionalClubPlaceholder.hidden = false;
         regionalClubTitle.textContent = fullName.toUpperCase();
         regionalClubOptions.replaceChildren();
-        const clubs = leagueName === "4. Liga" && region === "Východ" ? fourthLeagueEastData : leagueName === "4. Liga" && region === "Stred" ? fourthLeagueCentralData : leagueName === "4. Liga" && region === "Bratislava" ? fourthLeagueBratislavaData : leagueName === "4. Liga" && region === "Západ" ? fourthLeagueWestData : null;
+        const clubs = leagueName === "4. Liga" && region === "Východ" ? fourthLeagueEastData : leagueName === "4. Liga" && region === "Stred" ? fourthLeagueCentralData : leagueName === "4. Liga" && region === "Bratislava" ? fourthLeagueBratislavaData : leagueName === "4. Liga" && region === "Západ" ? fourthLeagueWestData : leagueName === "5. Liga" && region === "Juh" ? fifthLeagueEastSouthData : leagueName === "5. Liga" && region === "Sever" ? fifthLeagueEastNorthData : null;
         regionalClubPlaceholderText.hidden = !!clubs;
         if (clubs) renderClubList(clubs, regionalClubOptions, fullName, 100);
       });
@@ -326,6 +326,41 @@ const fourthLeagueWestData = [
   { name: "Trebatice", colors: ["#7cff00", "#f0d52b"], colorNames: "Krikľavá zelená · Žltá" },
   { name: "Trenčianske Stankovce", colors: ["#f0d52b", "#20252b"], colorNames: "Žltá · Čierna" }
 ];
+
+const fifthLeagueEastSouthData = [
+  { name: "Borša", colors: ["#2464c5", "#d92735"], colorNames: "Modrá · Červená" },
+  { name: "Čičarovce", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Gelnica", colors: ["#279b55", "#d92735"], colorNames: "Zelená · Červená" },
+  { name: "Hraň", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Jamník", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Košická Nová Ves", colors: ["#d92735", "#17365d"], colorNames: "Červená · Tmavomodrá" },
+  { name: "Malá Ida", colors: ["#f0d52b", "#17365d"], colorNames: "Žltá · Tmavomodrá" },
+  { name: "Nacina Ves", colors: ["#d92735", "#20252b"], colorNames: "Červená · Čierna" },
+  { name: "Pavlovce nad Uhom", colors: ["#80b9d5", "#f0d52b"], colorNames: "Svetlomodrá · Žltá" },
+  { name: "Seňa", colors: ["#2464c5", "#d92735"], colorNames: "Modrá · Červená" },
+  { name: "Sokoľany", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Topoľany", colors: ["#d92735", "#2464c5"], colorNames: "Červená · Modrá" },
+  { name: "Veľké Kapušany", colors: ["#71334b", "#d6ad42"], colorNames: "Bordová · Zlatá" },
+  { name: "Ťahanovce", colors: ["#f0d52b", "#17365d"], colorNames: "Žltá · Tmavomodrá" }
+];
+
+const fifthLeagueEastNorthData = [
+  { name: "Breznica", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Brezovica", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Bystré", colors: ["#145b3b", "#f0d52b"], colorNames: "Tmavozelená · Žltá" },
+  { name: "Chminianska Nová Ves", colors: ["#f0d52b", "#279b55"], colorNames: "Žltá · Zelená" },
+  { name: "Dulova Ves", colors: ["#20252b", "#f4f4f2"], colorNames: "Čierna · Biela" },
+  { name: "Giraltovce", colors: ["#80b9d5", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" },
+  { name: "Jasenov", colors: ["#145b3b", "#f0d52b"], colorNames: "Tmavozelená · Žltá" },
+  { name: "Kračúnovce", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Levoča", colors: ["#2464c5", "#f0d52b"], colorNames: "Modrá · Žltá" },
+  { name: "Nižný Hrušov", colors: ["#279b55", "#8b5a2b"], colorNames: "Zelená · Hnedá" },
+  { name: "Spišská Belá", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Šarišské Dravce", colors: ["#20252b", "#f4f4f2"], colorNames: "Čierna · Biela" },
+  { name: "Veľký Šariš", colors: ["#17365d", "#d92735"], colorNames: "Tmavomodrá · Červená" },
+  { name: "Vysoké Tatry", colors: ["#80b9d5", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" }
+];
+
 
 
 function renderClubList(clubs, container, leagueName, offset) {
