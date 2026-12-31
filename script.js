@@ -356,6 +356,12 @@ document.getElementById("new-career").addEventListener("click", () => {
 });
 
 function navigateBack() {
+  const careerEmailScreen = document.getElementById("career-email-screen");
+  if (careerEmailScreen && !careerEmailScreen.hidden) {
+    careerEmailScreen.hidden = true;
+    document.body.classList.remove("career-mode");
+    return;
+  }
   if (typeof careerIntroScreen !== "undefined" && !careerIntroScreen.hidden) {
     careerIntroScreen.hidden = true;
     document.body.classList.remove("career-mode");
@@ -432,7 +438,14 @@ document.getElementById("continue-career").addEventListener("click", () => {
   let career = null;
   try { career = JSON.parse(localStorage.getItem("sfm-career-save") || "null"); } catch (error) {}
   if (career && career.club && career.managerName) {
-    showCareerIntro(career);
+    if (!career.assistantName) {
+      const firstNames = ["Milan", "Jozef", "Pavol", "Richard", "Juraj", "Ján", "František", "Stanislav", "Vladimír", "Ľubomír", "Andrej"];
+      const surnames = ["Gajdoš", "Horváth", "Dugas", "Miller", "Varga", "Tóth", "Baláž", "Nagy", "Balog"];
+      career.assistantName = firstNames[Math.floor(Math.random() * firstNames.length)] + " " +
+        surnames[Math.floor(Math.random() * surnames.length)];
+      try { localStorage.setItem("sfm-career-save", JSON.stringify(career)); } catch (error) {}
+    }
+    showCareerEmail(career);
     return;
   }
   const language = localStorage.getItem("sfm-language") || "sk";
@@ -446,6 +459,19 @@ document.getElementById("continue-career").addEventListener("click", () => {
 const careerIntroScreen = document.getElementById("career-intro-screen");
 const managerNameInput = document.getElementById("manager-name");
 let careerReturnPanel = null;
+
+function showCareerEmail(career) {
+  const assistantName = career.assistantName || "Asistent";
+  document.getElementById("career-email-manager").textContent = career.managerName;
+  document.getElementById("career-email-club").textContent = career.club.name;
+  document.getElementById("career-email-club-repeat").textContent = career.club.name;
+  document.getElementById("career-email-assistant").textContent = assistantName;
+  document.getElementById("career-email-signature").textContent = assistantName;
+  document.getElementById("career-email-club-cheer").textContent = career.club.name.toUpperCase();
+  careerIntroScreen.hidden = true;
+  document.getElementById("career-email-screen").hidden = false;
+  document.body.classList.add("career-mode");
+}
 
 function showCareerIntro(career) {
   const clubName = career.club.name;
@@ -519,6 +545,11 @@ function showCareerIntro(career) {
   }, 720);
 }
 
+document.getElementById("career-email-back").addEventListener("click", () => {
+  document.getElementById("career-email-screen").hidden = true;
+  document.body.classList.remove("career-mode");
+});
+
 document.getElementById("career-intro-back").addEventListener("click", () => {
   careerIntroScreen.hidden = true;
   document.body.classList.remove("career-mode");
@@ -538,10 +569,15 @@ document.getElementById("career-start-button").addEventListener("click", () => {
     managerNameInput.focus();
     return;
   }
+  const firstNames = ["Milan", "Jozef", "Pavol", "Richard", "Juraj", "Ján", "František", "Stanislav", "Vladimír", "Ľubomír", "Andrej"];
+  const surnames = ["Gajdoš", "Horváth", "Dugas", "Miller", "Varga", "Tóth", "Baláž", "Nagy", "Balog"];
+  const assistantName = firstNames[Math.floor(Math.random() * firstNames.length)] + " " +
+    surnames[Math.floor(Math.random() * surnames.length)];
   const career = {
     version: 1,
     club,
     managerName,
+    assistantName,
     startedAt: new Date().toISOString()
   };
   try {
@@ -551,7 +587,8 @@ document.getElementById("career-start-button").addEventListener("click", () => {
     return;
   }
   showCareerIntro(career);
-  showNotice("Kariéra uložená. Vitaj v " + club.name + "!");
+  showNotice("Kariéra uložená. Vitaj v klube " + club.name + "!");
+  showCareerEmail(career);
 });
 
 document.getElementById("settings").addEventListener("click", () => {
