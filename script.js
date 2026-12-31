@@ -104,7 +104,7 @@ function showRegionalLeague(leagueName) {
         regionalClubPlaceholder.hidden = false;
         regionalClubTitle.textContent = fullName.toUpperCase();
         regionalClubOptions.replaceChildren();
-        const clubs = leagueName === "4. Liga" && region === "Východ" ? fourthLeagueEastData : leagueName === "4. Liga" && region === "Stred" ? fourthLeagueCentralData : leagueName === "4. Liga" && region === "Bratislava" ? fourthLeagueBratislavaData : null;
+        const clubs = leagueName === "4. Liga" && region === "Východ" ? fourthLeagueEastData : leagueName === "4. Liga" && region === "Stred" ? fourthLeagueCentralData : leagueName === "4. Liga" && region === "Bratislava" ? fourthLeagueBratislavaData : leagueName === "4. Liga" && region === "Západ" ? fourthLeagueWestData : null;
         regionalClubPlaceholderText.hidden = !!clubs;
         if (clubs) renderClubList(clubs, regionalClubOptions, fullName, 100);
       });
@@ -307,6 +307,26 @@ const fourthLeagueBratislavaData = [
   { name: "Rusovce", colors: ["#f4f4f2", "#2464c5"], colorNames: "Biela · Modrá" },
   { name: "Tomášov", colors: ["#145b3b", "#f4f4f2"], colorNames: "Tmavozelená · Biela" }
 ];
+
+const fourthLeagueWestData = [
+  { name: "Boleráz", colors: ["#17365d", "#f4f4f2"], colorNames: "Tmavomodrá · Biela" },
+  { name: "Dubnica", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Gbely", colors: ["#279b55", "#20252b"], colorNames: "Zelená · Čierna" },
+  { name: "Imeľ", colors: ["#d92735", "#f0d52b"], colorNames: "Červená · Žltá" },
+  { name: "Jaslovské Bohunice", colors: ["#f0d52b", "#17365d"], colorNames: "Žltá · Tmavomodrá" },
+  { name: "Kanianka", colors: ["#2464c5", "#d92735"], colorNames: "Modrá · Červená" },
+  { name: "Levice", colors: ["#f0d52b", "#279b55"], colorNames: "Žltá · Zelená" },
+  { name: "Malženice B", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Nitra B", colors: ["#2864c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Nové Mesto nad Váhom", colors: ["#145b3b", "#f4f4f2"], colorNames: "Tmavozelená · Biela" },
+  { name: "Pata", colors: ["#d92735", "#f0d52b"], colorNames: "Červená · Žltá" },
+  { name: "Piešťany", colors: ["#2464c5", "#f0d52b"], colorNames: "Modrá · Žltá" },
+  { name: "Šoporňa", colors: ["#f0d52b", "#17365d"], colorNames: "Žltá · Tmavomodrá" },
+  { name: "Topoľčany", colors: ["#71334b", "#d6ad42"], colorNames: "Bordová · Zlatá" },
+  { name: "Trebatice", colors: ["#7cff00", "#f0d52b"], colorNames: "Krikľavá zelená · Žltá" },
+  { name: "Trenčianske Stankovce", colors: ["#f0d52b", "#20252b"], colorNames: "Žltá · Čierna" }
+];
+
 
 function renderClubList(clubs, container, leagueName, offset) {
   clubs.forEach((club, index) => {
