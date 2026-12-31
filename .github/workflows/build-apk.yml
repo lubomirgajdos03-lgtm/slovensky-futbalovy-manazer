@@ -39,6 +39,13 @@ jobs:
       - name: Prepare Android project
         run: npm run build:android
 
+      - name: Set Android version code
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          sed -i -E "s/versionCode[[:space:]]+[0-9]+/versionCode ${BUILD_NUMBER}/" android/app/build.gradle
+          grep -n "versionCode" android/app/build.gradle
+
       - name: Build APK
         run: cd android && ./gradlew assembleDebug
 
