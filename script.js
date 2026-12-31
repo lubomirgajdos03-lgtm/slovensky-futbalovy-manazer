@@ -367,6 +367,7 @@ const fifthLeagueEastNorthData = [
   { name: "Chminianska Nová Ves", colors: ["#f0d52b", "#279b55"], colorNames: "Žltá · Zelená" },
   { name: "Dulova Ves", colors: ["#20252b", "#f4f4f2"], colorNames: "Čierna · Biela" },
   { name: "Giraltovce", colors: ["#80b9d5", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" },
+  { name: "Vysoké Tatry", colors: ["#80b9d5", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" },
   { name: "Jasenov", colors: ["#145b3b", "#f0d52b"], colorNames: "Tmavozelená · Žltá" },
   { name: "Kračúnovce", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
   { name: "Levoča", colors: ["#2464c5", "#f0d52b"], colorNames: "Modrá · Žltá" },
@@ -374,7 +375,7 @@ const fifthLeagueEastNorthData = [
   { name: "Spišská Belá", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
   { name: "Šarišské Dravce", colors: ["#20252b", "#f4f4f2"], colorNames: "Čierna · Biela" },
   { name: "Veľký Šariš", colors: ["#17365d", "#d92735"], colorNames: "Tmavomodrá · Červená" },
-  { name: "Vysoké Tatry", colors: ["#80b9d5", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" }
+
 ];
 
 const fifthLeagueCentralData = [
@@ -400,7 +401,11 @@ function renderClubList(clubs, container, leagueName, offset) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "club-option";
-    button.innerHTML = `${crestMarkup(club, index + offset)}<span class="club-name">${club.name}</span><span class="club-colors">${club.colorNames}</span><span class="league-arrow">›</span>`;
+    const english = localStorage.getItem("sfm-language") === "en";
+    const displayedClubName = english && club.name === "Vysoké Tatry" ? "High Tatras" : club.name;
+    const colorTranslations = { "Červená":"Red", "Biela":"White", "Žltá":"Yellow", "Modrá":"Blue", "Fialová":"Purple", "Svetlomodrá":"Light blue", "Čierna":"Black", "Zelená":"Green", "Modrofialová":"Blue-purple", "Červeno-oranžová":"Red-orange", "Svetlozelená":"Light green", "Tmavomodrá":"Dark blue", "Tmavšia červená":"Darker red", "Zlatá":"Gold", "Tmavomodrá-fialová":"Dark blue-purple", "Tmavomodrá až čierna":"Dark blue-black", "Bordová":"Maroon", "Svetlejšia zelená":"Lighter green", "Krikľavá zelená":"Bright green", "Sivá":"Grey", "Oranžová":"Orange", "Tmavozelená":"Dark green", "Hnedá":"Brown" };
+    const displayedColors = english ? club.colorNames.split(" · ").map(color => colorTranslations[color] || color).join(" · ") : club.colorNames;
+    button.innerHTML = crestMarkup(club, index + offset) + '<span class="club-name">' + displayedClubName + '</span><span class="club-colors">' + displayedColors + '</span><span class="league-arrow">›</span>';
     button.addEventListener("click", () => {
       const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem: club.emblem || null, league: leagueName };
       try { localStorage.setItem("sfm-selected-club", JSON.stringify(selectedClub)); } catch (error) {}
@@ -596,8 +601,10 @@ function showCareerIntro(career) {
   const isPlural = pluralClubs.has(clubName);
   const enters = isPlural ? "VSTUPUJÚ" : "VSTUPUJE";
   const deserve = isPlural ? "si nezaslúžia" : "si nezaslúži";
-  document.getElementById("press-newspaper-club").textContent = clubName.toUpperCase();
-  document.getElementById("press-club-heading").textContent = clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
+  const english = localStorage.getItem("sfm-language") === "en";
+  const displayedClubName = english && clubName === "Vysoké Tatry" ? "High Tatras" : clubName;
+  document.getElementById("press-newspaper-club").textContent = displayedClubName.toUpperCase();
+  document.getElementById("press-club-heading").textContent = english ? displayedClubName + " ENTERS A NEW ERA" : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
   document.getElementById("press-quote-text").textContent =
     clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName +
     " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" +
@@ -776,9 +783,9 @@ const menuTranslations = {
     "NOVÁ KARIÉRA": "NEW CAREER",
     "ZAČNI SVOJU CESTU": "BEGIN YOUR JOURNEY",
     "VYBER SI LIGU": "SELECT A LEAGUE",
-    "1. Liga": "1st league",
-    "2. Liga": "2nd league",
-    "3. Liga": "3rd league",
+    "1. Liga": "1st League",
+    "2. Liga": "2nd League",
+    "3. Liga": "3rd Leagues",
     "VYBER REGIÓNU": "SELECT A REGION",
     "3. LIGA": "3rd LEAGUE",
     "3. Liga Východ": "3rd league East",
@@ -790,6 +797,18 @@ const menuTranslations = {
     "3. LIGA VÝCHOD": "3rd LEAGUE EAST",
     "3. LIGA STRED": "3rd LEAGUE CENTRAL",
     "3. LIGA ZÁPAD": "3rd LEAGUE WEST",
+    "NOVÁ KAPITOLA SA ZAČÍNA": "A NEW CHAPTER BEGINS",
+    "TLAČOVÁ KONFERENCIA · ZAČIATOK KARIÉRY": "PRESS CONFERENCE · CAREER BEGINS",
+    "MENO NOVÉHO MANAŽÉRA": "NEW MANAGER NAME",
+    "Zadaj svoje meno": "Enter your name",
+    "Začať kariéru": "Begin Career",
+    "Zadaj meno manažéra.": "Enter manager name",
+    "NOVÁ SPRÁVA · KARIÉRA": "NEW MESSAGE · CAREER",
+    "DORUČENÁ POŠTA": "DELIVERED MAIL",
+    "Vitajte v klube": "Welcome to the club",
+    "OD": "FROM",
+    "PREDMET": "SUBJECT",
+    "Vitajte v našom klube": "Welcome to our club",
     "Červená": "Red", "Biela": "White", "Žltá": "Yellow", "Modrá": "Blue",
     "Fialová": "Purple", "Svetlomodrá": "Light blue", "Čierna": "Black",
     "Zelená": "Green", "Modrofialová": "Blue-purple", "Červeno-oranžová": "Red-orange",
