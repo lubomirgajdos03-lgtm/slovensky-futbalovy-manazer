@@ -1,0 +1,16 @@
+{
+  "name": "slovensky-futbalovy-manazer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Slovak football management game",
+  "scripts": {
+    "build:android": "mkdir -p www && cp index.html style.css script.js www/ && npx cap add android && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
