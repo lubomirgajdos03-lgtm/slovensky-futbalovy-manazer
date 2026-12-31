@@ -618,3 +618,10 @@ h1 span { color: var(--accent); }
   .club-name { font-size: 12px; }
   .club-colors { display: none; }
 }
+
+.language-beta-note {
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+.language-option { cursor: pointer; }
+.language-option:active { transform: scale(.99); }
