@@ -356,6 +356,10 @@ document.getElementById("new-career").addEventListener("click", () => {
 });
 
 function navigateBack() {
+  if (typeof careerIntroScreen !== "undefined" && !careerIntroScreen.hidden) {
+    careerIntroScreen.hidden = true;
+    return;
+  }
   if (!settingsScreen.hidden) {
     settingsScreen.hidden = true;
     return;
