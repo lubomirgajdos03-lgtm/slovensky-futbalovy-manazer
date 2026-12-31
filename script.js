@@ -439,7 +439,9 @@ document.getElementById("continue-career").addEventListener("click", () => {
     : language === "sh" ? "Ešči nemáš uloženú žadnu kariéru"
     : "Zatiaľ nemáš uloženú žiadnu kariéru.";
   showNotice(notice);
-});st notice = document.getElementById("notice");
+});
+
+const notice = document.getElementById("notice");
 let noticeTimer;
 
 function showNotice(message) {
