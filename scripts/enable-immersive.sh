@@ -113,4 +113,10 @@ public class MainActivity extends BridgeActivity {
 }
 JAVA
 
+# Explicitly enable Android's predictive system-back callback for gesture navigation.
+MANIFEST="android/app/src/main/AndroidManifest.xml"
+if [[ -f "$MANIFEST" ]] && ! grep -q 'android:enableOnBackInvokedCallback=' "$MANIFEST"; then
+  sed -i 's/<application /<application android:enableOnBackInvokedCallback="true" /' "$MANIFEST"
+fi
+
 echo "Immersive fullscreen mode enabled in $MAIN_ACTIVITY"
