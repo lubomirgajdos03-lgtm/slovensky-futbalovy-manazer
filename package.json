@@ -4,7 +4,7 @@
   "private": true,
   "description": "Slovak football management game",
   "scripts": {
-    "build:android": "mkdir -p www && cp index.html style.css script.js www/ && npx cap add android && npx cap sync android"
+    "build:android": "mkdir -p www && cp index.html style.css script.js www/ && npx cap add android && npx cap sync android && bash scripts/enable-immersive.sh"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
