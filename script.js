@@ -621,10 +621,9 @@ function showCareerIntro(career) {
   const displayedClubName = english && clubName === "Vysoké Tatry" ? "High Tatras" : clubName;
   document.getElementById("press-newspaper-club").textContent = displayedClubName.toUpperCase();
   document.getElementById("press-club-heading").textContent = english ? displayedClubName + " ENTERS A NEW ERA" : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
-  document.getElementById("press-quote-text").textContent =
-    clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName +
-    " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" +
-    (career.managerName ? " " + career.managerName + "." : " ___.");
+  document.getElementById("press-quote-text").textContent = english
+    ? displayedClubName + " enters a new era under new leadership. \"" + displayedClubName + " doesn’t deserve anything less than the top of Slovak football.\"" + (career.managerName ? " says the new manager " + career.managerName + "." : " says the new manager ___.")
+    : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
   managerNameInput.value = career.managerName || "";
 
   // Fade the current club-selection screen fully to black before swapping scenes.
