@@ -882,7 +882,6 @@ function showCareerIntro(career) {
     (career.managerName ? " " + career.managerName + "." : ".");
   managerNameInput.value = career.managerName || "";
   careerIntroScreen.hidden = false;
-  managerNameInput.focus({ preventScroll: true });
 }
 
 document.getElementById("career-intro-back").addEventListener("click", () => {
