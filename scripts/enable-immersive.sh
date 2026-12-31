@@ -18,6 +18,7 @@ package $PACKAGE_NAME;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Build;
 import android.view.View;
 import com.getcapacitor.BridgeActivity;
 
@@ -39,6 +40,11 @@ public class MainActivity extends BridgeActivity {
     private void enableImmersiveMode() {
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            getWindow().setNavigationBarContrastEnforced(false);
+            getWindow().setStatusBarContrastEnforced(false);
+            getWindow().setNavigationBarDividerColor(Color.TRANSPARENT);
+        }
         getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
             | View.SYSTEM_UI_FLAG_FULLSCREEN
