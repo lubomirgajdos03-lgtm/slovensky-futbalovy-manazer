@@ -453,7 +453,7 @@ function showCareerIntro(career) {
   document.getElementById("press-quote-text").textContent =
     clubName + " vstupuje do novej éry pod novým vedením. „" + clubName +
     " si nezaslúži nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" +
-    (career.managerName ? " " + career.managerName + "." : " ___ .");
+    (career.managerName ? " " + career.managerName + "." : " ___.");
   managerNameInput.value = career.managerName || "";
   careerIntroScreen.hidden = false;
   careerIntroScreen.classList.remove("career-entering");
