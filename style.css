@@ -282,7 +282,7 @@ h1 span { color: var(--accent); }
   h1 {
     grid-area: title;
     font-size: clamp(31px, 5.2vw, 47px);
-    line-height: 1.02;
+    line-height: 1.16;
   }
 
   .subtitle {
