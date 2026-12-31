@@ -1177,3 +1177,27 @@ body.career-mode > .screen {
 body.career-mode > #career-intro-screen {
   display:flex !important;
 }
+
+
+/* Career interface accent is selected automatically from the chosen club colours. */
+body.career-mode {
+  --accent:var(--club-accent, #c8f169);
+}
+body.career-mode #career-intro-screen .press-story .eyebrow,
+body.career-mode #career-intro-screen .manager-label {
+  color:var(--club-accent) !important;
+}
+body.career-mode #career-intro-screen .manager-input:focus {
+  border-color:var(--club-accent) !important;
+  box-shadow:0 0 0 2px color-mix(in srgb, var(--club-accent) 24%, transparent);
+}
+body.career-mode #career-intro-screen .career-start-button,
+body.career-mode #career-intro-screen .career-start-button:hover {
+  background:var(--club-accent) !important;
+  border-color:var(--club-accent) !important;
+  color:var(--club-accent-text, #17232d) !important;
+  box-shadow:0 8px 26px color-mix(in srgb, var(--club-accent) 20%, transparent);
+}
+body.career-mode #career-intro-screen .career-start-button .button-arrow {
+  color:inherit;
+}
