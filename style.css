@@ -652,3 +652,35 @@ h1 span { color: var(--accent); }
   font-size: 16px;
   line-height: 1.5;
 }
+
+
+/* Small Slovakia region map beside each league subsection */
+.regional-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+.regional-group-title {
+  margin: 0;
+}
+.regional-map {
+  display: block;
+  width: 92px;
+  height: 46px;
+  flex: 0 0 92px;
+  overflow: visible;
+}
+.regional-map .map-base {
+  fill: #263a42;
+}
+.regional-map .map-highlight {
+  fill: var(--accent, #c8f169);
+  opacity: .95;
+}
+.regional-map .map-outline {
+  fill: none;
+  stroke: #dce8e7;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
