@@ -451,9 +451,9 @@ function showCareerIntro(career) {
   document.getElementById("press-newspaper-club").textContent = clubName.toUpperCase();
   document.getElementById("press-club-heading").textContent = clubName.toUpperCase() + " VSTUPUJE DO NOVEJ ÉRY";
   document.getElementById("press-quote-text").textContent =
-    "„Klub " + clubName + " vstupuje do novej éry pod novým vedením. Klub " + clubName +
-    " si nezaslúži nič menej ako vrchol slovenského futbalu,“ hovorí nový manažér" +
-    (career.managerName ? " " + career.managerName + "." : ".");
+    clubName + " vstupuje do novej éry pod novým vedením. „" + clubName +
+    " si nezaslúži nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" +
+    (career.managerName ? " " + career.managerName + "." : " ___ .");
   managerNameInput.value = career.managerName || "";
   careerIntroScreen.hidden = false;
   careerIntroScreen.classList.remove("career-entering");
