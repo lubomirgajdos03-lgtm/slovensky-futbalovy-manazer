@@ -441,17 +441,6 @@ document.getElementById("continue-career").addEventListener("click", () => {
   showNotice(noticeMessage);
 });
 
-const notice = document.getElementById("notice");
-let noticeTimer;
-
-function showNotice(message) {
-  notice.textContent = message;
-  notice.classList.add("visible");
-  window.clearTimeout(noticeTimer);
-  noticeTimer = window.setTimeout(() => {
-    notice.classList.remove("visible");
-  }, 2600);
-}
 
 const settingsScreen = document.getElementById("settings-screen");
 
