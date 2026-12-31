@@ -79,7 +79,20 @@ function regionalMapMarkup(region) {
 
 function showRegionalLeague(leagueName) {
   const activeLanguage = (() => { try { return localStorage.getItem("sfm-language") || "sk"; } catch (error) { return "sk"; } })();
-  const translateRegional = value => activeLanguage === "en" ? (menuTranslations.en[value] || value) : value;
+  const translateRegional = value => {
+    if (activeLanguage !== "en") return value;
+    if (menuTranslations.en[value]) return menuTranslations.en[value];
+    const match = value.match(/^([4-9])\\. Liga(?: (.*))?$/);
+    if (!match) return value;
+    const ordinal = { "4": "4th", "5": "5th", "6": "6th", "7": "7th", "8": "8th", "9": "9th" }[match[1]];
+    const regions = {
+      "Východ": "East", "Stred": "Central", "Západ": "West", "Juh": "South", "Sever": "North",
+      "Bratislava": "Bratislava", "Juhovýchod": "Southeast", "Severozápad": "Northwest",
+      "Košice-Okolie": "Košice-Area", "Tatry": "Tatras", "Bratislava-Mesto": "Bratislava-City",
+      "Bratislava-Vidiek": "Bratislava-Countryside", "Severovýchod": "Northeast"
+    };
+    return ordinal + " League" + (match[2] ? " " + (regions[match[2]] || match[2]) : "s");
+  };
   regionalLeagueTitle.textContent = translateRegional(leagueName).toUpperCase();
   regionalLeagueOptions.replaceChildren();
   regionalLeagueData[leagueName].forEach(section => {
