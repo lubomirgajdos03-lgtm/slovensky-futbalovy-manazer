@@ -52,10 +52,16 @@ const values = `<?xml version="1.0" encoding="utf-8"?>
     <color name="ic_launcher_background">#101820</color>
 </resources>
 `;
+// Use the generated PNG launcher assets directly. This avoids Android falling
+// back to the generic Capacitor/Android robot when an adaptive layer is not resolved.
 const anydpi = path.join(output, "mipmap-anydpi-v26");
-await fs.mkdir(anydpi, { recursive: true });
-await fs.writeFile(path.join(anydpi, "ic_launcher.xml"), adaptive);
-await fs.writeFile(path.join(anydpi, "ic_launcher_round.xml"), adaptive);
+await fs.rm(anydpi, { recursive: true, force: true });
+
+const manifestPath = path.join(root, "android", "app", "src", "main", "AndroidManifest.xml");
+let manifest = await fs.readFile(manifestPath, "utf8");
+manifest = manifest.replace(/android:icon="[^"]+"/, 'android:icon="@mipmap/ic_launcher"');
+manifest = manifest.replace(/android:roundIcon="[^"]+"/, 'android:roundIcon="@mipmap/ic_launcher_round"');
+await fs.writeFile(manifestPath, manifest);
 await fs.mkdir(path.join(output, "values"), { recursive: true });
 await fs.writeFile(path.join(output, "values", "ic_launcher_background.xml"), values);
 
