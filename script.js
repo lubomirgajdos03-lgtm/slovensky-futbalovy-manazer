@@ -467,10 +467,21 @@ function showCareerIntro(career) {
     " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" +
     (career.managerName ? " " + career.managerName + "." : " ___.");
   managerNameInput.value = career.managerName || "";
-  careerIntroScreen.hidden = false;
-  careerIntroScreen.classList.remove("career-entering");
-  void careerIntroScreen.offsetWidth;
-  careerIntroScreen.classList.add("career-entering");
+
+  // Fade the current club-selection screen fully to black before swapping scenes.
+  const transition = document.createElement("div");
+  transition.className = "cinematic-transition";
+  transition.setAttribute("aria-hidden", "true");
+  document.body.appendChild(transition);
+  requestAnimationFrame(() => transition.classList.add("is-dark"));
+  window.setTimeout(() => {
+    document.body.classList.add("career-mode");
+    careerIntroScreen.hidden = false;
+    careerIntroScreen.classList.remove("career-entering");
+    void careerIntroScreen.offsetWidth;
+    transition.classList.add("is-revealing");
+    window.setTimeout(() => transition.remove(), 1050);
+  }, 720);
 }
 
 document.getElementById("career-intro-back").addEventListener("click", () => {
