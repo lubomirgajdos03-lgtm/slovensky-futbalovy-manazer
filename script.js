@@ -449,6 +449,40 @@ let careerReturnPanel = null;
 
 function showCareerIntro(career) {
   const clubName = career.club.name;
+  const clubColors = Array.isArray(career.club.colors) ? career.club.colors : [];
+  const isNearWhite = (hex) => {
+    const value = String(hex || "").replace("#", "");
+    if (!/^[0-9a-f]{6}$/i.test(value)) return false;
+    const rgb = [0, 2, 4].map(index => parseInt(value.slice(index, index + 2), 16));
+    return Math.min(...rgb) >= 218;
+  };
+  const isNearBlack = (hex) => {
+    const value = String(hex || "").replace("#", "");
+    if (!/^[0-9a-f]{6}$/i.test(value)) return false;
+    const rgb = [0, 2, 4].map(index => parseInt(value.slice(index, index + 2), 16));
+    return Math.max(...rgb) <= 48;
+  };
+  const luminance = (hex) => {
+    const value = String(hex || "").replace("#", "");
+    if (!/^[0-9a-f]{6}$/i.test(value)) return 0.5;
+    const [r, g, b] = [0, 2, 4].map(index => parseInt(value.slice(index, index + 2), 16) / 255);
+    const linear = channel => channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+    return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+  };
+  let interfaceColor = clubColors[0] || "#c8f169";
+  if (clubColors.length > 1) {
+    const [first, second] = clubColors;
+    if (isNearBlack(first) && isNearWhite(second)) interfaceColor = second;
+    else if (isNearBlack(second) && isNearWhite(first)) interfaceColor = first;
+    else if (isNearWhite(first)) interfaceColor = second;
+    else if (isNearWhite(second)) interfaceColor = first;
+    else if (isNearBlack(first)) interfaceColor = second;
+    else if (isNearBlack(second)) interfaceColor = first;
+    else interfaceColor = luminance(first) <= luminance(second) ? first : second;
+  }
+  const interfaceText = luminance(interfaceColor) > 0.55 ? "#17232d" : "#ffffff";
+  document.body.style.setProperty("--club-accent", interfaceColor);
+  document.body.style.setProperty("--club-accent-text", interfaceText);
   const pluralClubs = new Set([
     "Košice", "Michalovce", "Malženice", "Zlaté Moravce",
     "L. Košice", "Lipany", "Raslavice", "S. Košice",
