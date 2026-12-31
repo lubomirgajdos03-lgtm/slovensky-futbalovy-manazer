@@ -1165,3 +1165,15 @@ body.career-mode #career-intro-screen .press-room::before {
   opacity:0;
   transition:opacity 1.05s cubic-bezier(.16,1,.3,1);
 }
+
+
+/* Only the press-conference scene may remain visible during the career intro. */
+body.career-mode > #league-screen,
+body.career-mode > #settings-screen,
+body.career-mode > main.screen,
+body.career-mode > .screen {
+  display:none !important;
+}
+body.career-mode > #career-intro-screen {
+  display:flex !important;
+}
