@@ -55,6 +55,44 @@
     </footer>
   </main>
 
+  <section class="league-screen" id="league-screen" aria-labelledby="league-title" hidden>
+    <div class="league-top">
+      <button class="back-button" id="league-back" type="button">‹ Späť</button>
+      <span class="settings-kicker">NOVÁ KARIÉRA</span>
+    </div>
+    <div class="league-content" id="league-main-panel">
+      <p class="eyebrow">ZAČNI SVOJU CESTU</p>
+      <h2 id="league-title">VYBER SI LIGU</h2>
+      <div class="league-options">
+        <button class="league-option" type="button" data-league="1. Liga">
+          <span class="league-number">01</span><span>1. Liga</span><span class="league-arrow">›</span>
+        </button>
+        <button class="league-option" type="button" data-league="2. Liga">
+          <span class="league-number">02</span><span>2. Liga</span><span class="league-arrow">›</span>
+        </button>
+        <button class="league-option league-option-primary" id="third-league" type="button">
+          <span class="league-number">03</span><span>3. Liga</span><span class="league-arrow">›</span>
+        </button>
+      </div>
+    </div>
+    <div class="league-content" id="league-regions-panel" hidden>
+      <p class="eyebrow">VYBER REGIÓNU</p>
+      <h2>3. LIGA</h2>
+      <div class="league-options">
+        <button class="league-option" type="button" data-region="3. Liga Východ">
+          <span class="league-number">V</span><span>3. Liga Východ</span><span class="league-arrow">›</span>
+        </button>
+        <button class="league-option" type="button" data-region="3. Liga Stred">
+          <span class="league-number">S</span><span>3. Liga Stred</span><span class="league-arrow">›</span>
+        </button>
+        <button class="league-option" type="button" data-region="3. Liga Západ">
+          <span class="league-number">Z</span><span>3. Liga Západ</span><span class="league-arrow">›</span>
+        </button>
+      </div>
+    </div>
+    <footer class="settings-footer">SLOVENSKÝ FUTBALOVÝ MANAŽÉR · PRE-ALPHA 0.1</footer>
+  </section>
+
   <section class="settings-screen" id="settings-screen" aria-labelledby="settings-title" hidden>
     <div class="settings-top">
       <button class="back-button" id="settings-back" type="button" aria-label="Späť do hlavného menu">‹ Späť</button>
