@@ -41,11 +41,26 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        enableImmersiveMode();
+        getWindow().getDecorView().post(this::enableImmersiveMode);
+    }
+
+    @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) {
             enableImmersiveMode();
+            getWindow().getDecorView().post(this::enableImmersiveMode);
         }
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        enableImmersiveMode();
+        getWindow().getDecorView().post(this::enableImmersiveMode);
     }
 
     private void enableImmersiveMode() {
