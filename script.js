@@ -78,14 +78,16 @@ function regionalMapMarkup(region) {
 }
 
 function showRegionalLeague(leagueName) {
-  regionalLeagueTitle.textContent = leagueName.toUpperCase();
+  const activeLanguage = (() => { try { return localStorage.getItem("sfm-language") || "sk"; } catch (error) { return "sk"; } })();
+  const translateRegional = value => activeLanguage === "en" ? (menuTranslations.en[value] || value) : value;
+  regionalLeagueTitle.textContent = translateRegional(leagueName).toUpperCase();
   regionalLeagueOptions.replaceChildren();
   regionalLeagueData[leagueName].forEach(section => {
     const group = document.createElement("section");
     group.className = "regional-group";
     const heading = document.createElement("h3");
     heading.className = "regional-group-title";
-    heading.textContent = section.group;
+    heading.textContent = translateRegional(section.group);
     const headingRow = document.createElement("div");
     headingRow.className = "regional-group-heading";
     headingRow.innerHTML = regionalMapMarkup(section.group);
@@ -94,15 +96,16 @@ function showRegionalLeague(leagueName) {
     options.className = "league-options";
     section.regions.forEach(region => {
       const fullName = leagueName + " " + region;
+      const displayedName = translateRegional(fullName);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "league-option";
       button.innerHTML = '<span class="league-number">' + section.group.charAt(0) + '</span><span></span><span class="league-arrow">›</span>';
-      button.querySelector("span:nth-child(2)").textContent = fullName;
+      button.querySelector("span:nth-child(2)").textContent = displayedName;
       button.addEventListener("click", () => {
         regionalLeaguePanel.hidden = true;
         regionalClubPlaceholder.hidden = false;
-        regionalClubTitle.textContent = fullName.toUpperCase();
+        regionalClubTitle.textContent = displayedName.toUpperCase();
         regionalClubOptions.replaceChildren();
         const clubs = leagueName === "4. Liga" && region === "Východ" ? fourthLeagueEastData : leagueName === "4. Liga" && region === "Stred" ? fourthLeagueCentralData : leagueName === "4. Liga" && region === "Bratislava" ? fourthLeagueBratislavaData : leagueName === "4. Liga" && region === "Západ" ? fourthLeagueWestData : leagueName === "5. Liga" && region === "Juh" ? fifthLeagueEastSouthData : leagueName === "5. Liga" && region === "Sever" ? fifthLeagueEastNorthData : leagueName === "5. Liga" && region === "Stred" ? fifthLeagueCentralData : null;
         regionalClubPlaceholderText.hidden = !!clubs;
@@ -699,6 +702,52 @@ const menuTranslations = {
     "Nastavenia": "Settings",
     "NEOFICIÁLNY FANÚŠIKOVSKÝ PROJEKT": "UNOFFICIAL FAN PROJECT",
     "Späť": "Back",
+    "‹ Späť": "‹ Back",
+    "Späť do hlavného menu": "Back to main menu",
+    "1. Liga": "1st League",
+    "2. Liga": "2nd League",
+    "3. Liga": "3rd Leagues",
+    "4. Liga": "4th Leagues",
+    "5. Liga": "5th Leagues",
+    "6. Liga": "6th Leagues",
+    "7. Liga": "7th Leagues",
+    "8. Liga": "8th Leagues",
+    "9. Liga": "9th Leagues",
+    "3. Liga Východ": "3rd League East",
+    "3. Liga Stred": "3rd League Central",
+    "3. Liga Západ": "3rd League West",
+    "Východ": "East",
+    "Stred": "Central",
+    "Západ": "West",
+    "4. Liga Východ": "4th League East",
+    "4. Liga Stred": "4th League Central",
+    "4. Liga Bratislava": "4th League Bratislava",
+    "4. Liga Západ": "4th League West",
+    "5. Liga Juh": "5th League South",
+    "5. Liga Sever": "5th League North",
+    "5. Liga Stred": "5th League Central",
+    "5. Liga Bratislava": "5th League Bratislava",
+    "5. Liga Juhovýchod": "5th League Southeast",
+    "5. Liga Severozápad": "5th League Northwest",
+    "6. Liga Košice-Gemer": "6th League Košice-Gemer",
+    "6. Liga Šariš": "6th League Šariš",
+    "6. Liga Tatry": "6th League Tatras",
+    "6. Liga Vihorlat-Dukla": "6th League Vihorlat-Dukla",
+    "6. Liga Zemplín": "6th League Zemplín",
+    "6. Liga Stred": "6th League Central",
+    "6. Liga Bratislava-Mesto": "6th League Bratislava-City",
+    "6. Liga Bratislava-Vidiek": "6th League Bratislava-Countryside",
+    "6. Liga Juh": "6th League South",
+    "6. Liga Sever": "6th League North",
+    "6. Liga Severovýchod": "6th League Northeast",
+    "6. Liga Východ": "6th League East",
+    "6. Liga Západ": "6th League West",
+    "7. Liga Košice-Okolie": "7th League Košice-Area",
+    "7. Liga Tatry": "7th League Tatras",
+    "8. Liga Košice-Okolie": "8th League Košice-Area",
+    "8. Liga Tatry": "8th League Tatras",
+    "8. Liga Trenčín Juh": "8th League Trenčín South",
+    "8. Liga Trenčín Sever": "8th League Trenčín North",
     "PREFERENCIE HRY": "GAME PREFERENCES",
     "PRISPÔSOB SI HRU": "CUSTOMIZE YOUR GAME",
     "NASTAVENIA": "SETTINGS",
