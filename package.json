@@ -4,7 +4,7 @@
   "private": true,
   "description": "Slovak football management game",
   "scripts": {
-    "build:android": "mkdir -p www && cp index.html style.css script.js www/ && npx cap add android && npx cap sync android && node scripts/generate-icons.mjs && bash scripts/enable-immersive.sh",
+    "build:android": "mkdir -p www && cp index.html style.css script.js 'images (41).jpeg' 1000188152.png www/ && npx cap add android && npx cap sync android && node scripts/generate-icons.mjs && bash scripts/enable-immersive.sh",
     "diagnose": "node scripts/diagnostics.mjs"
   },
   "dependencies": {
