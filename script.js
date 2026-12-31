@@ -17,6 +17,8 @@ const leagueMainPanel = document.getElementById("league-main-panel");
 const leagueRegionsPanel = document.getElementById("league-regions-panel");
 const leagueClubsPanel = document.getElementById("league-clubs-panel");
 const firstLeagueClubs = document.getElementById("first-league-clubs");
+const secondLeagueClubs = document.getElementById("second-league-clubs");
+const secondLeagueClubsPanel = document.getElementById("second-league-clubs-panel");
 
 const firstLeagueClubData = [
   { name: "Banská Bystrica", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela", emblem: '<path d="M10 39 L21 19 L29 29 L36 15 L47 39 Z" fill="currentColor"/><path d="M13 43 H44" stroke="currentColor" stroke-width="3"/>' },
@@ -29,9 +31,35 @@ const firstLeagueClubData = [
   { name: "S. Bratislava", colors: ["#70c9ed", "#f4f4f2"], colorNames: "Svetlomodrá · Biela", emblem: '<path d="M12 42 V28 H19 V19 H25 V42 M27 42 V13 H34 V42 M36 42 V24 H43 V42" fill="none" stroke="currentColor" stroke-width="4"/><path d="M9 45 H47" stroke="currentColor" stroke-width="3"/>' },
   { name: "Skalica", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela", emblem: '<path d="M26 12 C18 23 14 29 14 36 A12 12 0 0 0 38 36 C38 29 34 23 26 12 Z" fill="currentColor"/><path d="M20 36 Q26 29 32 36" fill="none" stroke="#279b55" stroke-width="2.5"/>' },
   { name: "Trenčín", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela", emblem: '<path d="M11 40 L18 22 L25 31 L33 16 L42 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 43 H44 M21 36 H37" stroke="currentColor" stroke-width="3"/>' },
-  { name: "Trnava", colors: ["#d92735", "#202328"], colorNames: "Červená · Čierna", emblem: '<circle cx="26" cy="29" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 15 L29 25 L40 25 L31 32 L34 43 L26 36 L18 43 L21 32 L12 25 L23 25 Z" fill="currentColor"/>' },
+  { name: "Trnava", colors: ["#d92735", "#202328"], colorNames: "Červená · Čierna", emblemColor: "#f4f4f2", emblem: '<circle cx="26" cy="29" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 15 L29 25 L40 25 L31 32 L34 43 L26 36 L18 43 L21 32 L12 25 L23 25 Z" fill="currentColor"/>' },
   { name: "Žilina", colors: ["#279b55", "#f2d52e"], colorNames: "Zelená · Žltá", emblem: '<path d="M26 12 L12 43 H40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 19 V42 M18 34 H34 M21 27 H31" stroke="currentColor" stroke-width="3"/>' }
 ];
+
+
+const secondLeagueClubData = [
+  { name: "Bytča", colors: ["#7861c9", "#f4f4f2"], colorNames: "Modrofialová · Biela", emblem: '<path d="M26 12 L31 23 L43 23 L34 31 L37 44 L26 36 L15 44 L18 31 L9 23 L21 23 Z" fill="currentColor"/>' },
+  { name: "Galanta", colors: ["#f4f4f2", "#202328"], colorNames: "Biela · Čierna", medallion: true, emblem: '<path d="M26 13 L30 23 L41 23 L32 30 L35 42 L26 35 L17 42 L20 30 L11 23 L22 23 Z" fill="currentColor"/>' },
+  { name: "Humenné", colors: ["#f2d52e", "#2464c5"], colorNames: "Žltá · Modrá", emblem: '<path d="M10 38 L26 13 L42 38 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 21 V39 M18 32 H34" stroke="currentColor" stroke-width="3"/>' },
+  { name: "I. Bratislava", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá", emblem: '<path d="M12 41 L26 15 L40 41 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="31" r="5" fill="currentColor"/>' },
+  { name: "Lehota pod Vtáčnikom", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá", emblem: '<path d="M12 39 H40 L26 15 Z" fill="currentColor"/><path d="M18 35 H34" stroke="#f4f4f2" stroke-width="2"/>' },
+  { name: "Liptovský Mikuláš", colors: ["#f2d52e", "#f4f4f2"], colorNames: "Žltá · Biela", emblem: '<path d="M10 40 L20 21 L27 30 L34 16 L43 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 43 H38" stroke="currentColor" stroke-width="3"/>' },
+  { name: "Malženice", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela", emblem: '<path d="M26 12 C17 24 13 30 13 36 A13 13 0 0 0 39 36 C39 30 35 24 26 12 Z" fill="currentColor"/>' },
+  { name: "Petržalka", colors: ["#202328", "#f4f4f2"], colorNames: "Čierna · Biela", medallion: true, emblem: '<path d="M26 13 L30 23 L41 23 L32 30 L35 42 L26 35 L17 42 L20 30 L11 23 L22 23 Z" fill="currentColor"/>' },
+  { name: "Pohronie", colors: ["#f4f4f2", "#2864a5"], colorNames: "Biela · Modrá", emblem: '<path d="M10 39 Q18 28 26 39 T42 39 M10 45 Q18 34 26 45 T42 45" fill="none" stroke="currentColor" stroke-width="3"/>' },
+  { name: "Považská Bystrica", colors: ["#e34a32", "#2864a5"], colorNames: "Červeno-oranžová · Modrá", emblem: '<path d="M26 12 L41 21 L36 40 L26 47 L16 40 L11 21 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 29 H35 M26 19 V39" stroke="currentColor" stroke-width="3"/>' },
+  { name: "Prešov", colors: ["#9bdc72", "#f4f4f2"], colorNames: "Svetlozelená · Biela", emblem: '<path d="M26 12 L40 25 L34 43 H18 L12 25 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 30 L26 22 L33 30 L26 38 Z" fill="currentColor"/>' },
+  { name: "S. Bratislava B", colors: ["#70c9ed", "#f4f4f2"], colorNames: "Svetlomodrá · Biela", emblem: '<path d="M12 42 V28 H19 V19 H25 V42 M27 42 V13 H34 V42 M36 42 V24 H43 V42" fill="none" stroke="currentColor" stroke-width="4"/><path d="M9 45 H47" stroke="currentColor" stroke-width="3"/>' },
+  { name: "Šamorín", colors: ["#91cfe8", "#f4f4f2"], colorNames: "Svetlomodrá · Biela", emblem: '<path d="M12 39 L26 14 L40 39 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 39 L26 25 L34 39" fill="none" stroke="currentColor" stroke-width="2.5"/>' },
+  { name: "Žilina B", colors: ["#279b55", "#f2d52e"], colorNames: "Zelená · Žltá", emblem: '<path d="M26 12 L12 43 H40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 19 V42 M18 34 H34 M21 27 H31" stroke="currentColor" stroke-width="3"/>' },
+  { name: "Zlaté Moravce", colors: ["#d92735", "#17365d"], colorNames: "Červená · Tmavomodrá", emblemColor: "#f4f4f2", emblem: '<path d="M26 12 L40 21 V34 L26 45 L12 34 V21 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 19 V38 M17 28 H35" stroke="currentColor" stroke-width="3"/>' },
+  { name: "Zvolen", colors: ["#2864a5", "#d92735"], colorNames: "Modrá · Červená", emblemColor: "#f4f4f2", emblem: '<path d="M12 40 L26 14 L40 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 21 V40 M18 32 H34" stroke="currentColor" stroke-width="3"/>' }
+];
+
+function colorLuminance(hex) {
+  const values = hex.replace("#", "").match(/.{2}/g).map(value => parseInt(value, 16) / 255);
+  const linear = values.map(value => value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4));
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
 
 function crestMarkup(club, index) {
   const shieldShapes = [
@@ -43,28 +71,39 @@ function crestMarkup(club, index) {
     "M6 4 H46 V34 Q43 49 26 57 Q9 49 6 34 Z"
   ];
   const shield = shieldShapes[index % shieldShapes.length];
-  const ink = index === 6 || index === 7 ? "#17324a" : "#17232d";
+  const firstIsLight = colorLuminance(club.colors[0]) > 0.48;
+  const secondIsLight = colorLuminance(club.colors[1]) > 0.48;
+  const medallion = club.medallion || firstIsLight !== secondIsLight;
+  const ink = club.emblemColor || (firstIsLight && secondIsLight ? "#17232d" : "#f4f4f2");
+  const symbol = medallion
+    ? '<circle cx="26" cy="29" r="15.5" fill="#f4f4f2" stroke="#17232d" stroke-width="1.5"/><g color="#17232d">' + club.emblem + '</g>'
+    : '<g color="' + ink + '">' + club.emblem + '</g>';
   return '<svg class="club-crest" viewBox="0 0 52 60" aria-hidden="true">' +
     '<defs><clipPath id="crest-' + index + '"><path d="' + shield + '"/></clipPath></defs>' +
     '<g clip-path="url(#crest-' + index + ')"><rect width="52" height="60" fill="' + club.colors[0] + '"/>' +
     '<path d="M26 0 H52 V60 H26 Z" fill="' + club.colors[1] + '"/>' +
-    '<path d="M0 47 L52 17 V60 H0 Z" fill="rgba(0,0,0,.10)"/>' +
-    '<g color="' + ink + '">' + club.emblem + '</g></g>' +
+    '<path d="M0 47 L52 17 V60 H0 Z" fill="rgba(0,0,0,.10)"/>' + symbol + '</g>' +
     '<path d="' + shield + '" fill="none" stroke="#e9eef0" stroke-width="2.2"/>' +
     '<path d="M5 5 H47" stroke="rgba(255,255,255,.55)" stroke-width="1"/></svg>';
 }
-firstLeagueClubData.forEach((club, index) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "club-option";
-  button.innerHTML = `${crestMarkup(club, index)}<span class="club-name">${club.name}</span><span class="club-colors">${club.colorNames}</span><span class="league-arrow">›</span>`;
-  button.addEventListener("click", () => {
-    const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem: club.emblem, league: "1. Liga" };
-    try { localStorage.setItem("sfm-selected-club", JSON.stringify(selectedClub)); } catch (error) {}
-    showNotice(`${club.name} vybraný klub. Výber uložený.`);
+
+function renderClubList(clubs, container, leagueName, offset) {
+  clubs.forEach((club, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "club-option";
+    button.innerHTML = `${crestMarkup(club, index + offset)}<span class="club-name">${club.name}</span><span class="club-colors">${club.colorNames}</span><span class="league-arrow">›</span>`;
+    button.addEventListener("click", () => {
+      const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem: club.emblem, league: leagueName };
+      try { localStorage.setItem("sfm-selected-club", JSON.stringify(selectedClub)); } catch (error) {}
+      showNotice(`${club.name} vybraný klub. Výber uložený.`);
+    });
+    container.appendChild(button);
   });
-  firstLeagueClubs.appendChild(button);
-});
+}
+
+renderClubList(firstLeagueClubData, firstLeagueClubs, "1. Liga", 0);
+renderClubList(secondLeagueClubData, secondLeagueClubs, "2. Liga", 12);
 
 document.getElementById("new-career").addEventListener("click", () => {
   leagueMainPanel.hidden = false;
@@ -73,7 +112,10 @@ document.getElementById("new-career").addEventListener("click", () => {
 });
 
 document.getElementById("league-back").addEventListener("click", () => {
-  if (!leagueClubsPanel.hidden) {
+  if (!secondLeagueClubsPanel.hidden) {
+    secondLeagueClubsPanel.hidden = true;
+    leagueMainPanel.hidden = false;
+  } else if (!leagueClubsPanel.hidden) {
     leagueClubsPanel.hidden = true;
     leagueMainPanel.hidden = false;
   } else if (!leagueRegionsPanel.hidden) {
@@ -94,6 +136,9 @@ document.querySelectorAll("[data-league]").forEach((button) => {
     if (button.dataset.league === "1. Liga") {
       leagueMainPanel.hidden = true;
       leagueClubsPanel.hidden = false;
+    } else if (button.dataset.league === "2. Liga") {
+      leagueMainPanel.hidden = true;
+      secondLeagueClubsPanel.hidden = false;
     } else {
       showNotice(`${button.dataset.league} – výber klubov pripravujeme.`);
     }
