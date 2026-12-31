@@ -977,3 +977,101 @@ h1 span { color: var(--accent); }
     transform:rotate(-1.5deg);
   }
 }
+
+
+/* Full-screen career opening: replace the entire game menu */
+#career-intro-screen {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:99999 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:#080d13 !important;
+}
+#career-intro-screen .career-intro-top,
+#career-intro-screen > .settings-footer {
+  display:none !important;
+}
+#career-intro-screen .press-room {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:clamp(22px,4vw,64px);
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#101820;
+}
+#career-intro-screen .press-room::before {
+  inset:-14px;
+  background:
+    linear-gradient(90deg,rgba(4,8,14,.50),rgba(4,8,14,.63)),
+    url("images%20(41).jpeg") center / cover no-repeat;
+  filter:blur(5px) brightness(.78);
+  transform:scale(1.035);
+}
+#career-intro-screen .press-table {
+  width:min(1240px,100%);
+  max-height:100%;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,5vw,76px);
+}
+#career-intro-screen .press-newspaper {
+  width:100%;
+  aspect-ratio:1.28 / 1;
+  padding:0;
+  background:transparent url("1000188152.png") center / contain no-repeat;
+  box-shadow:none;
+  transform:rotate(-2deg);
+  filter:drop-shadow(0 20px 24px rgba(0,0,0,.62));
+}
+#career-intro-screen .press-newspaper > * { display:none; }
+#career-intro-screen .press-story {
+  padding:clamp(22px,3vw,42px);
+  background:rgba(8,14,21,.78);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:5px;
+  box-shadow:0 22px 60px rgba(0,0,0,.42);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+#career-intro-screen .press-story .eyebrow { color:#c8f169; }
+@media (orientation:portrait), (max-width:680px) {
+  #career-intro-screen .press-room { padding:22px 18px; }
+  #career-intro-screen .press-table {
+    width:min(620px,100%);
+    max-height:100%;
+    grid-template-columns:1fr;
+    gap:clamp(12px,2.5vh,24px);
+    justify-items:center;
+    align-content:center;
+  }
+  #career-intro-screen .press-newspaper {
+    width:min(76vw,390px);
+    max-height:34dvh;
+    aspect-ratio:1.28 / 1;
+    transform:rotate(-1.5deg);
+  }
+  #career-intro-screen .press-story {
+    width:100%;
+    max-height:55dvh;
+    overflow-y:auto;
+    padding:clamp(16px,3vh,25px);
+  }
+  #career-intro-screen .press-story h2 { font-size:clamp(27px,7vw,42px); }
+  #career-intro-screen .press-quote { margin-bottom:14px; font-size:14px; line-height:1.45; }
+  #career-intro-screen .manager-input { min-height:44px; }
+  #career-intro-screen .career-start-button { min-height:46px; }
+}
