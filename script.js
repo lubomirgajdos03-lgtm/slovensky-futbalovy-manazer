@@ -424,6 +424,19 @@ function translateMenu(language) {
       : trimmed);
     node.nodeValue = original.replace(trimmed, translated);
   }
+  const settingsCopy = {
+    sk: { sound: "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.", interface: "Jazyk rozhrania", beta: "Jazyky sú v beta verzii. Preložené sú zatiaľ iba hlavné menu, nastavenia a výber ligy/regiónu.", shName: "Šariština" },
+    en: { sound: "Volume control is ready. Sounds will be added later.", interface: "Interface language", beta: "Languages are in beta. Only the main menu, settings and league/region selection are translated for now.", shName: "Šariščina" },
+    sh: { sound: "Ovládanie hlasitosci je pripraveno, zvuky pridáme neskorši.", interface: "Reč rozhraňa", beta: "Reči sú v beta verzii, preložene sú lem hlavné menu, nastaveňa a výber ligy/regiónu.", shName: "Šariščina" }
+  }[language];
+  const soundNote = document.querySelector('.settings-card[aria-labelledby="sound-title"] .settings-note');
+  const interfaceLabel = document.querySelector('.settings-card[aria-labelledby="language-title"] .settings-card-heading p');
+  const betaNote = document.querySelector('.language-beta-note');
+  const shLanguageName = document.querySelector('.language-option[data-language="sh"] span:first-child');
+  if (soundNote) soundNote.textContent = settingsCopy.sound;
+  if (interfaceLabel) interfaceLabel.textContent = settingsCopy.interface;
+  if (betaNote) betaNote.textContent = settingsCopy.beta;
+  if (shLanguageName) shLanguageName.textContent = settingsCopy.shName;
   document.documentElement.lang = language === "en" ? "en" : "sk";
   document.querySelectorAll(".language-option").forEach(option => {
     const active = option.dataset.language === language;
