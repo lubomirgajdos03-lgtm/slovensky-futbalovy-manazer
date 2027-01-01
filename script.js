@@ -39,12 +39,12 @@ const regionalLeagueData = {
   ],
   "5. Liga": [
     { group: "Východ", regions: ["Juh", "Sever"] },
-    { group: "Stred", regions: ["Stred-Juh", "Stred-Sever"] },
+    { group: "Stred", regions: ["Stred"] },
     { group: "Západ", regions: ["Bratislava", "Juhovýchod", "Severozápad"] }
   ],
   "6. Liga": [
     { group: "Východ", regions: ["Košice-Gemer", "Šariš", "Tatry", "Vihorlat-Dukla", "Zemplín"] },
-    { group: "Stred", regions: ["A", "B", "C", "D"] },
+    { group: "Stred", regions: ["Stred"] },
     { group: "Západ", regions: ["Bratislava-Mesto", "Bratislava-Vidiek", "Juh", "Sever", "Severovýchod", "Stred", "Východ", "Západ"] }
   ],
   "7. Liga": [
@@ -76,6 +76,8 @@ function regionalMapMarkup(region) {
     ['west','central','east'].map(key => '<path d="' + shapes[key] + '" fill="' + (key === selected ? '#f4f7f8' : 'transparent') + '" stroke="#f4f7f8" stroke-width="2.8" stroke-linejoin="round"/>').join('') +
     '</svg>';
 }
+
+let activeGroupSelectionLeague = null;
 
 function showRegionalLeague(leagueName) {
   const activeLanguage = (() => { try { return localStorage.getItem("sfm-language") || "sk"; } catch (error) { return "sk"; } })();
@@ -118,6 +120,11 @@ function showRegionalLeague(leagueName) {
       button.innerHTML = '<span class="league-number">' + section.group.charAt(0) + '</span><span></span><span class="league-arrow">›</span>';
       button.querySelector("span:nth-child(2)").textContent = displayedName;
       button.addEventListener("click", () => {
+        if ((leagueName === "5. Liga" || leagueName === "6. Liga") && region === "Stred") {
+          activeGroupSelectionLeague = leagueName;
+          renderCentralGroupSelection(leagueName);
+          return;
+        }
         regionalLeaguePanel.hidden = true;
         regionalClubPlaceholder.hidden = false;
         regionalClubTitle.textContent = displayedName.toUpperCase();
@@ -132,6 +139,36 @@ function showRegionalLeague(leagueName) {
     regionalLeagueOptions.appendChild(group);
   });
   leagueMainPanel.hidden = true;
+  regionalLeaguePanel.hidden = false;
+}
+
+
+function renderCentralGroupSelection(leagueName) {
+  const language = (() => { try { return localStorage.getItem("sfm-language") || "sk"; } catch (error) { return "sk"; } })();
+  const groups = leagueName === "5. Liga" ? ["Juh", "Sever"] : ["A", "B", "C", "D"];
+  regionalLeagueTitle.textContent = language === "en" ? "SELECT GROUP" : "VÝBER SKUPINY";
+  regionalLeagueOptions.replaceChildren();
+  groups.forEach((groupName, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "league-option";
+    const shownGroup = language === "en" ? (groupName === "Juh" ? "Group South" : groupName === "Sever" ? "Group North" : "Group " + groupName) : groupName === "Juh" ? "Skupina Juh" : groupName === "Sever" ? "Skupina Sever" : "Skupina " + groupName;
+    button.innerHTML = '<span class="league-number">' + (index + 1).toString().padStart(2, "0") + '</span><span></span><span class="league-arrow">›</span>';
+    button.querySelector("span:nth-child(2)").textContent = shownGroup;
+    button.addEventListener("click", () => {
+      const region = leagueName === "5. Liga" ? (groupName === "Juh" ? "Stred-Juh" : "Stred-Sever") : groupName;
+      const clubs = leagueName === "5. Liga"
+        ? (groupName === "Juh" ? fifthLeagueCentralData : fifthLeagueCentralNorthData)
+        : ({ A: sixthLeagueCentralAData, B: sixthLeagueCentralBData, C: sixthLeagueCentralCData, D: sixthLeagueCentralDData })[groupName];
+      regionalLeaguePanel.hidden = true;
+      regionalClubPlaceholder.hidden = false;
+      regionalClubTitle.textContent = (leagueName + " " + (groupName === "Juh" || groupName === "Sever" ? groupName : "Skupina " + groupName)).toUpperCase();
+      regionalClubPlaceholderText.hidden = false;
+      renderClubList(clubs, regionalClubOptions, leagueName + " " + region, 100);
+      regionalClubPlaceholderText.hidden = true;
+    });
+    regionalLeagueOptions.appendChild(button);
+  });
   regionalLeaguePanel.hidden = false;
 }
 
@@ -743,8 +780,14 @@ function navigateBack() {
       regionalClubPlaceholder.hidden = true;
       regionalLeaguePanel.hidden = false;
     } else if (!regionalLeaguePanel.hidden) {
-      regionalLeaguePanel.hidden = true;
-      leagueMainPanel.hidden = false;
+      if (activeGroupSelectionLeague) {
+        const leagueToReturn = activeGroupSelectionLeague;
+        activeGroupSelectionLeague = null;
+        showRegionalLeague(leagueToReturn);
+      } else {
+        regionalLeaguePanel.hidden = true;
+        leagueMainPanel.hidden = false;
+      }
     } else if (!thirdLeagueEastPanel.hidden || !thirdLeagueCentralPanel.hidden || !thirdLeagueWestPanel.hidden) {
       thirdLeagueEastPanel.hidden = true;
       thirdLeagueCentralPanel.hidden = true;
