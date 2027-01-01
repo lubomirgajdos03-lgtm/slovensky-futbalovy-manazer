@@ -1076,17 +1076,8 @@ function shTranslate(value) {
   let result = String(value ?? "");
   if (result === "Šariština") result = "Šariščina";
   for (const [from,to] of Object.entries(shWordTranslations)) {
-    const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\function shTranslate(value) {
-  let result = String(value ?? "");
-  if (result === "Šariština") result = "Šariščina";
-  for (const [from,to] of Object.entries(shWordTranslations)) {
-    if (from === "Mesto") result = result.replace(/Mesto/g, to);
-    else result = result.replaceAll(from, to);
-  }
-  return result;
-}");
-    const flags = from === "Mesto" ? "gi" : "gi";
-    result = result.replace(new RegExp(escaped, flags), match => {
+    const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    result = result.replace(new RegExp(escaped, "gi"), match => {
       if (match === match.toUpperCase()) return to.toUpperCase();
       if (match[0] === match[0].toUpperCase()) return to[0].toUpperCase() + to.slice(1);
       return to;
