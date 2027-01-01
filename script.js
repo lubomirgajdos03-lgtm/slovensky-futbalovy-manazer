@@ -430,11 +430,13 @@ document.getElementById("new-career").addEventListener("click", () => {
 function navigateBack() {
   const careerEmailScreen = document.getElementById("career-email-screen");
   if (careerEmailScreen && !careerEmailScreen.hidden) {
+    stopPressConferenceAudio();
     careerEmailScreen.hidden = true;
     document.body.classList.remove("career-mode");
     return;
   }
   if (typeof careerIntroScreen !== "undefined" && !careerIntroScreen.hidden) {
+    stopPressConferenceAudio();
     careerIntroScreen.hidden = true;
     document.body.classList.remove("career-mode");
     return;
@@ -533,6 +535,7 @@ const managerNameInput = document.getElementById("manager-name");
 let careerReturnPanel = null;
 
 function showCareerEmail(career) {
+  stopPressConferenceAudio();
   setCareerAccent(career);
   const english = localStorage.getItem("sfm-language") === "en";
   const assistantName = english ? (career.assistantNameEn || "John Smith") : (career.assistantName || "Asistent");
@@ -600,6 +603,7 @@ function setCareerAccent(career) {
 }
 
 function showCareerIntro(career) {
+  stopPressConferenceAudio();
   const clubName = career.club.name;
   setCareerAccent(career);
   const pluralClubs = new Set([
@@ -638,16 +642,19 @@ function showCareerIntro(career) {
     careerIntroScreen.classList.remove("career-entering");
     void careerIntroScreen.offsetWidth;
     transition.classList.add("is-revealing");
+    startPressConferenceAudioWhenVisible();
     window.setTimeout(() => transition.remove(), 1050);
   }, 720);
 }
 
 document.getElementById("career-email-back").addEventListener("click", () => {
+  stopPressConferenceAudio();
   document.getElementById("career-email-screen").hidden = true;
   document.body.classList.remove("career-mode");
 });
 
 document.getElementById("career-intro-back").addEventListener("click", () => {
+  stopPressConferenceAudio();
   careerIntroScreen.hidden = true;
   document.body.classList.remove("career-mode");
 });
@@ -696,6 +703,51 @@ document.getElementById("settings").addEventListener("click", () => {
   settingsScreen.hidden = false;
 });
 
+const pressConferenceAudio = new Audio("Press Conference and Cameraman Sound Effect - No Copyright.mp3");
+pressConferenceAudio.loop = true;
+pressConferenceAudio.preload = "auto";
+let pressAudioStartTimer = null;
+let pressAudioFadeTimer = null;
+let pressAudioFade = 1;
+let pressAudioActive = false;
+
+function syncPressAudioVolume() {
+  const base = Number(volumeSlider.value || 0) / 100;
+  pressConferenceAudio.volume = Math.max(0, Math.min(1, base * pressAudioFade));
+}
+
+function stopPressConferenceAudio() {
+  window.clearTimeout(pressAudioStartTimer);
+  window.clearInterval(pressAudioFadeTimer);
+  pressAudioStartTimer = null;
+  pressAudioFadeTimer = null;
+  pressAudioActive = false;
+  pressAudioFade = 1;
+  pressConferenceAudio.pause();
+  pressConferenceAudio.currentTime = 0;
+  pressConferenceAudio.volume = 0;
+}
+
+function startPressConferenceAudioWhenVisible() {
+  stopPressConferenceAudio();
+  // Wait until the reveal animation has finished before making any sound.
+  pressAudioStartTimer = window.setTimeout(() => {
+    pressAudioActive = true;
+    pressAudioFade = 0;
+    syncPressAudioVolume();
+    pressConferenceAudio.play().catch(() => {});
+    const startedAt = Date.now();
+    pressAudioFadeTimer = window.setInterval(() => {
+      pressAudioFade = Math.min(1, (Date.now() - startedAt) / 900);
+      syncPressAudioVolume();
+      if (pressAudioFade >= 1) {
+        window.clearInterval(pressAudioFadeTimer);
+        pressAudioFadeTimer = null;
+      }
+    }, 40);
+  }, 1050);
+}
+
 const volumeSlider = document.getElementById("volume-slider");
 const volumeValue = document.getElementById("volume-value");
 
@@ -722,6 +774,7 @@ volumeSlider.addEventListener("input", () => {
   } catch (error) {
     // Keep the current value in the interface if storage is unavailable.
   }
+  syncPressAudioVolume();
 });
 
 
