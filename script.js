@@ -617,7 +617,7 @@ const sixthLeagueCentralData = [
   { name: "Zborov nad Bystricou", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Zuberec", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
   { name: "Žabokreky", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
-  { name: "Žďaňa", colors: ["#279b55", "#f2d52e"], colorNames: "Zelená · Žltá" },
+  { name: "Hnúšťa", colors: ["#f2d52e", "#d92735"], colorNames: "Žltá · Červená" },
   { name: "Šalková", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" }
 ];
 
@@ -950,7 +950,7 @@ function showCareerIntro(career) {
     "Piešťany", "Topoľčany", "Trebatice", "Trenčianske Stankovce",
     "Čičarovce", "Pavlovce nad Uhom", "Sokoľany", "Veľké Kapušany", "Ťahanovce",
     "Brezovice", "Giraltovce", "Kračúnovce", "Šarišské Dravce", "Vysoké Tatry",
-    "Príbelce", "Olováry", "Tomášovce", "Dudince", "Radzovce", "Látky", "Jesenské", "Čierne", "Belá-Dulice", "Diviaky",
+    "Príbelce", "Olováry", "Tomášovce", "Dudince", "Radzovce", "Látky", "Belá-Dulice", "Diviaky",
     "Jarovce", "Šenkvice", "Veľké Leváre", "Dvory nad Žitavou", "Horné Saliby", "Kostolné Kračany", "Šurany", "Topoľníky", "Trstice", "Tvrdošovce", "Zlaté Moravce B", "Tovarníky", "Veľké Uherce",
     "Rožhanovce", "Valaliky", "Čečejovce", "Mokrance", "Harichovce", "Žabokreky", "Vrútky", "Košťany", "Selce", "Podkonice", "Čebovce", "Hrabušice", "Huncovce", "Vikartovce", "Lackovce", "Hencovce", "Sitníky", "Petrovce nad Laborcom", "Michaľany", "Trakany", "Vojčice", "Vyšné Remety", "Veľaty", "Ostrovany", "Petrovany", "Fintice", "Rožkovany", "Široké", "Selce", "Žabokreky", "Vrútky", "Košťany", "Čebovce", "Gbeľany", "Malé Leváre", "Vajnory", "Hrubá Borša-Jánovce"
   ]);
