@@ -541,43 +541,41 @@ let careerReturnPanel = null;
 let activeCareerClub = null;
 
 function showCareerEmail(career) {
-  // Switch the visible scene first. The email must not depend on audio or
-  // content preparation finishing successfully.
+  const emailScreen = document.getElementById("career-email-screen");
+  const message = emailScreen.querySelector(".career-email-message");
+  const english = localStorage.getItem("sfm-language") === "en";
+  const clubName = english && career.club.name === "Vysoké Tatry" ? "High Tatras" : career.club.name;
+  const assistantName = english ? (career.assistantNameEn || "John Smith") : (career.assistantName || "Asistent");
+  const safe = value => String(value ?? "").replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[character]));
+
+  // Rebuild every email field from this career, not from the previous screen.
+  document.getElementById("career-email-manager").textContent = career.managerName || "";
+  document.getElementById("career-email-club").textContent = clubName;
+  document.getElementById("career-email-club-repeat").textContent = clubName;
+  document.getElementById("career-email-assistant").textContent = assistantName;
+  document.getElementById("career-email-signature").textContent = assistantName;
+  document.getElementById("career-email-club-cheer").textContent = clubName.toUpperCase();
+
+  if (english) {
+    message.innerHTML = "<p>Greetings, <strong>" + safe(career.managerName || "") + "</strong>!</p>" +
+      "<p>I'd like to welcome you to the club <strong>" + safe(clubName) + "</strong>.</p>" +
+      "<p>Myself, the players and the entire club management of <strong>" + safe(clubName) + "</strong> are extremely happy to have the opportunity to work with you. The start of a new season means only one thing for the club — a fresh start and new ambitions for years to come. Our ambitions? To reach the top of Slovak football and win The Jewel of the Danube. We believe that under your leadership, it's more than possible.</p>" +
+      "<p class=\"career-email-cheer\">LET'S GO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
+      "<p>With regards,<br>Assistant Head Coach<br><strong>" + safe(assistantName) + "</strong></p>";
+  } else {
+    message.innerHTML = "<p>Zdravím, <strong>" + safe(career.managerName || "") + "</strong>!</p>" +
+      "<p>Rád vás vítam v klube <strong>" + safe(clubName) + "</strong>.</p>" +
+      "<p>Ja, hráči a celé vedenie klubu <strong>" + safe(clubName) + "</strong> sme nesmierne radi, že s vami máme možnosť pracovať. Začiatok novej sezóny pre celý klub znamená jedno – reštart a nové ambície do nadchádzajúcich rokov. Tie naše? Dostať sa na vrchol slovenského futbalu a vyhrať Drahokam Dunaja. Veríme, že pod vaším vedením je to viac než možné.</p>" +
+      "<p class=\"career-email-cheer\">DO TOHO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
+      "<p>S pozdravom,<br>Asistent trénera<br><strong>" + safe(assistantName) + "</strong></p>";
+  }
+
+  emailScreen.dataset.careerStartedAt = career.startedAt || String(Date.now());
+  try { setCareerAccent(career); } catch (error) { console.error("Career accent failed:", error); }
   try { stopPressConferenceAudio(); } catch (error) {}
   careerIntroScreen.hidden = true;
-  const emailScreen = document.getElementById("career-email-screen");
   emailScreen.hidden = false;
   document.body.classList.add("career-mode");
-
-  try {
-    setCareerAccent(career);
-    const english = localStorage.getItem("sfm-language") === "en";
-    const assistantName = english ? (career.assistantNameEn || "John Smith") : (career.assistantName || "Asistent");
-    const clubName = english && career.club.name === "Vysoké Tatry" ? "High Tatras" : career.club.name;
-    document.getElementById("career-email-manager").textContent = career.managerName || "";
-    document.getElementById("career-email-club").textContent = clubName;
-    document.getElementById("career-email-club-repeat").textContent = clubName;
-    document.getElementById("career-email-assistant").textContent = assistantName;
-    document.getElementById("career-email-signature").textContent = assistantName;
-    document.getElementById("career-email-club-cheer").textContent = clubName.toUpperCase();
-    const message = document.querySelector(".career-email-message");
-    const safe = value => String(value).replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[character]));
-    if (english) {
-      message.innerHTML = "<p>Greetings, <strong>" + safe(career.managerName || "") + "</strong>!</p>" +
-        "<p>I'd like to welcome you to the club <strong>" + safe(clubName) + "</strong>.</p>" +
-        "<p>Myself, the players and the entire club management of <strong>" + safe(clubName) + "</strong> are extremely happy to have the opportunity to work with you. The start of a new season means only one thing for the club — a fresh start and new ambitions for years to come. Our ambitions? To reach the top of Slovak football and win The Jewel of the Danube. We believe that under your leadership, it's more than possible.</p>" +
-        "<p class=\"career-email-cheer\">LET'S GO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
-        "<p>With regards,<br>Assistant Head Coach<br><strong>" + safe(assistantName) + "</strong></p>";
-    } else {
-      message.innerHTML = "<p>Zdravím, <strong>" + safe(career.managerName || "") + "</strong>!</p>" +
-        "<p>Rád vás vítam v klube <strong>" + safe(clubName) + "</strong>.</p>" +
-        "<p>Ja, hráči a celé vedenie klubu <strong>" + safe(clubName) + "</strong> sme nesmierne radi, že s vami máme možnosť pracovať. Začiatok novej sezóny pre celý klub znamená jedno – reštart a nové ambície do nadchádzajúcich rokov. Tie naše? Dostať sa na vrchol slovenského futbalu a vyhrať Drahokam Dunaja. Veríme, že pod vaším vedením je to viac než možné.</p>" +
-        "<p class=\"career-email-cheer\">DO TOHO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
-        "<p>S pozdravom,<br>Asistent trénera<br><strong>" + safe(assistantName) + "</strong></p>";
-    }
-  } catch (error) {
-    console.error("Welcome email rendering failed:", error);
-  }
 }
 function setCareerAccent(career) {
   const clubColors = Array.isArray(career.club.colors) ? career.club.colors : [];
