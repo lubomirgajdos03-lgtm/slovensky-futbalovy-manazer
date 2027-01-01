@@ -693,7 +693,7 @@ const sixthLeagueBratislavaVidiekData = [
   { name: "Jablonové", colors: ["#279b55", "#202328"], colorNames: "Zelená · Čierna" },
   { name: "Malé Leváre", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Pezinok - Cajla", colors: ["#202328", "#279b55"], colorNames: "Čierna · Zelená" },
-  { name: "Pezinok B", colors: ["#279b55", "#202328"], colorNames: "Zelená · Čierna" },
+  { name: "Pezinok B", colors: ["#279b55", "#202328"], colorNames: "Zelená · Čierna", emblem: '<rect x="12" y="15" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 37 V21 M19 28 L26 21 L33 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' },
   { name: "Plavecké Podhradie", colors: ["#f2d52e", "#813bb5"], colorNames: "Žltá · Fialová" },
   { name: "Plavecký Štvrtok", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
   { name: "Vištuk", colors: ["#f4f4f2", "#202328"], colorNames: "Biela · Čierna" },
@@ -713,7 +713,7 @@ const sixthLeagueBratislavaMestoData = [
   { name: "Igram", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Miloslavov", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Most pri Bratislave", colors: ["#17365d", "#f4f4f2"], colorNames: "Tmavomodrá · Biela" },
-  { name: "I. Petržalka (iskra)", colors: ["#145b3b", "#f4f4f2"], colorNames: "Tmavozelená · Biela" },
+  { name: "I. Petržalka", colors: ["#145b3b", "#f4f4f2"], colorNames: "Tmavozelená · Biela" },
   { name: "Reca", colors: ["#d92735", "#202328"], colorNames: "Červená · Čierna" },
   { name: "Vajnory", colors: ["#70c9ed", "#d92735"], colorNames: "Svetlomodrá · Červená" },
   { name: "Záhorská Bystrica", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" }
