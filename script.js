@@ -563,13 +563,6 @@ function showCareerEmail(career) {
       "<p>S pozdravom,<br>Asistent trénera<br><strong>" + safe(assistantName) + "</strong></p>";
   }
 
-  document.getElementById("career-email-manager").textContent = career.managerName || "";
-  document.getElementById("career-email-club").textContent = clubName;
-  document.getElementById("career-email-club-repeat").textContent = clubName;
-  document.getElementById("career-email-assistant").textContent = assistantName;
-  document.getElementById("career-email-signature").textContent = assistantName;
-  document.getElementById("career-email-club-cheer").textContent = clubName.toUpperCase();
-
   emailScreen.dataset.careerStartedAt = career.startedAt || String(Date.now());
   try { setCareerAccent(career); } catch (error) { console.error("Career accent failed:", error); }
   try { stopPressConferenceAudio(); } catch (error) {}
