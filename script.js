@@ -686,37 +686,37 @@ const sixthLeagueCentralDData = centralSixthGroup([
 ]);
 
 const sixthLeagueBratislavaVidiekData = [
-  { name: "Báhoň", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Báhoň", colors: ["#d92735", "#202328"], colorNames: "Červená · Čierna" },
   { name: "Budmerice", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
-  { name: "Častá", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
-  { name: "Dubová", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
-  { name: "Jablonové", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
-  { name: "Malé Leváre", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá" },
-  { name: "Pezinok-Cajla", colors: ["#145b3b", "#f2d52e"], colorNames: "Tmavozelená · Žltá" },
-  { name: "Pezinok", colors: ["#d92735", "#2464c5"], colorNames: "Červená · Modrá" },
-  { name: "Plavecké Podhradie", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Častá", colors: ["#f4f4f2", "#145b3b"], colorNames: "Biela · Tmavozelená" },
+  { name: "Dubová", colors: ["#f2d52e", "#202328"], colorNames: "Žltá · Čierna" },
+  { name: "Jablonové", colors: ["#279b55", "#202328"], colorNames: "Zelená · Čierna" },
+  { name: "Malé Leváre", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "Pezinok - Cajla", colors: ["#202328", "#279b55"], colorNames: "Čierna · Zelená" },
+  { name: "Pezinok B", colors: ["#279b55", "#202328"], colorNames: "Zelená · Čierna" },
+  { name: "Plavecké Podhradie", colors: ["#f2d52e", "#813bb5"], colorNames: "Žltá · Fialová" },
   { name: "Plavecký Štvrtok", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
-  { name: "Vištuk", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Vištuk", colors: ["#f4f4f2", "#202328"], colorNames: "Biela · Čierna" },
   { name: "Viničné", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
-  { name: "Vysoká pri Morave", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
-  { name: "Zohor", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" }
+  { name: "Vysoká pri Morave", colors: ["#17365d", "#145b3b"], colorNames: "Tmavomodrá · Tmavozelená" },
+  { name: "Zohor", colors: ["#2464c5", "#f2d52e"], colorNames: "Modrá · Žltá" }
 ];
 
 const sixthLeagueBratislavaMestoData = [
-  { name: "Bratislava", colors: ["#70c9ed", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" },
-  { name: "Chorvátsky Grob", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
-  { name: "Čunovo", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
-  { name: "Devínska Nová Ves", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
+  { name: "22' Bratislava B", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá" },
+  { name: "Chorvátsky Grob", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Čunovo", colors: ["#f2d52e", "#17365d"], colorNames: "Žltá · Tmavomodrá" },
+  { name: "Devínská Nová Ves B", colors: ["#279b55", "#202328"], colorNames: "Zelená · Čierna" },
   { name: "Dúbravka", colors: ["#d92735", "#40308c"], colorNames: "Červená · Fialová" },
-  { name: "Hamuliakovo", colors: ["#2464c5", "#f2d52e"], colorNames: "Modrá · Žltá" },
+  { name: "Hamuliakovo", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
   { name: "Hrubá Borša-Jánovce", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
-  { name: "Igram", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Igram", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Miloslavov", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
-  { name: "Most pri Bratislave", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
-  { name: "Petržalka", colors: ["#202328", "#f4f4f2"], colorNames: "Čierna · Biela" },
-  { name: "Reca", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
-  { name: "Vajnory", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
-  { name: "Záhorská Bystrica", colors: ["#d92735", "#40308c"], colorNames: "Červená · Fialová" }
+  { name: "Most pri Bratislave", colors: ["#17365d", "#f4f4f2"], colorNames: "Tmavomodrá · Biela" },
+  { name: "I. Petržalka (iskra)", colors: ["#145b3b", "#f4f4f2"], colorNames: "Tmavozelená · Biela" },
+  { name: "Reca", colors: ["#d92735", "#202328"], colorNames: "Červená · Čierna" },
+  { name: "Vajnory", colors: ["#70c9ed", "#d92735"], colorNames: "Svetlomodrá · Červená" },
+  { name: "Záhorská Bystrica", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" }
 ];
 
 function renderClubList(clubs, container, leagueName, offset) {
