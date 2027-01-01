@@ -121,7 +121,7 @@ function showRegionalLeague(leagueName) {
         regionalClubPlaceholder.hidden = false;
         regionalClubTitle.textContent = displayedName.toUpperCase();
         regionalClubOptions.replaceChildren();
-        const clubs = leagueName === "4. Liga" && region === "Východ" ? fourthLeagueEastData : leagueName === "4. Liga" && region === "Stred" ? fourthLeagueCentralData : leagueName === "4. Liga" && region === "Bratislava" ? fourthLeagueBratislavaData : leagueName === "4. Liga" && region === "Západ" ? fourthLeagueWestData : leagueName === "5. Liga" && region === "Juh" ? fifthLeagueEastSouthData : leagueName === "5. Liga" && region === "Sever" ? fifthLeagueEastNorthData : leagueName === "5. Liga" && region === "Stred" ? fifthLeagueCentralData : leagueName === "5. Liga" && region === "Bratislava" ? fifthLeagueBratislavaData : leagueName === "5. Liga" && region === "Juhovýchod" ? fifthLeagueSouthEastData : leagueName === "5. Liga" && region === "Severozápad" ? fifthLeagueNorthWestData : null;
+        const clubs = leagueName === "4. Liga" && region === "Východ" ? fourthLeagueEastData : leagueName === "4. Liga" && region === "Stred" ? fourthLeagueCentralData : leagueName === "4. Liga" && region === "Bratislava" ? fourthLeagueBratislavaData : leagueName === "4. Liga" && region === "Západ" ? fourthLeagueWestData : leagueName === "5. Liga" && region === "Juh" ? fifthLeagueEastSouthData : leagueName === "5. Liga" && region === "Sever" ? fifthLeagueEastNorthData : leagueName === "5. Liga" && region === "Stred" ? fifthLeagueCentralData : leagueName === "5. Liga" && region === "Bratislava" ? fifthLeagueBratislavaData : leagueName === "5. Liga" && region === "Juhovýchod" ? fifthLeagueSouthEastData : leagueName === "5. Liga" && region === "Severozápad" ? fifthLeagueNorthWestData : leagueName === "6. Liga" && region === "Košice-Gemer" ? sixthLeagueKosiceGemerData : null;
         regionalClubPlaceholderText.hidden = !!clubs;
         if (clubs) renderClubList(clubs, regionalClubOptions, fullName, 100);
       });
@@ -426,7 +426,7 @@ const fifthLeagueSouthEastData = [
   { name: "Kmeťovo", colors: ["#d92735", "#17365d"], colorNames: "Červená · Tmavomodrá" },
   { name: "Kolárovo", colors: ["#17365d", "#f4f4f2"], colorNames: "Tmavomodrá · Biela" },
   { name: "Kostolné Kračany", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
-  { name: "Okoličná na ostrove", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Okoličná na Ostrove", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
   { name: "Štúrovo", colors: ["#d92735", "#20252b"], colorNames: "Červená · Čierna" },
   { name: "Šurany", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Topoľníky", colors: ["#145b3b", "#f0d52b"], colorNames: "Tmavozelená · Žltá" },
@@ -452,6 +452,24 @@ const fifthLeagueNorthWestData = [
   { name: "39' Trenčín", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Veľké Uherce", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Vrbové", colors: ["#f0d52b", "#20252b"], colorNames: "Žltá · Čierna" }
+];
+
+
+const sixthLeagueKosiceGemerData = [
+  { name: "Budimír", colors: ["#f4f4f2", "#2464c5"], colorNames: "Biela · Modrá" },
+  { name: "Čečejovce", colors: ["#f4f4f2", "#80844a"], colorNames: "Biela · Olivová" },
+  { name: "Jasov", colors: ["#2464c5", "#279b55"], colorNames: "Modrá · Zelená" },
+  { name: "Kokšov - Bakša", colors: ["#a51f2b", "#2464c5"], colorNames: "Tmavočervená · Modrá" },
+  { name: "Kysak", colors: ["#2464c5", "#20252b"], colorNames: "Modrá · Čierna" },
+  { name: "Mokrance", colors: ["#d92735", "#279b55"], colorNames: "Červená · Zelená" },
+  { name: "Nová Polhora", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
+  { name: "Perín", colors: ["#17365d", "#d92735"], colorNames: "Tmavomodrá · Červená" },
+  { name: "Poproč", colors: ["#80b9d5", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" },
+  { name: "Rožhanovce", colors: ["#f4f4f2", "#d92735"], colorNames: "Biela · Červená" },
+  { name: "Sokoľ", colors: ["#2464c5", "#e87524"], colorNames: "Modrá · Oranžová" },
+  { name: "Turňa nad Bodvou", colors: ["#d92735", "#f0d52b"], colorNames: "Červená · Žltá" },
+  { name: "Valaliky", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
+  { name: "Žďaňa", colors: ["#279b55", "#f0d52b"], colorNames: "Zelená · Žltá" }
 ];
 
 
@@ -727,7 +745,9 @@ function showCareerIntro(career) {
     "Piešťany", "Topoľčany", "Trebatice", "Trenčianske Stankovce",
     "Čičarovce", "Pavlovce nad Uhom", "Sokoľany", "Veľké Kapušany", "Ťahanovce",
     "Brezovice", "Giraltovce", "Kračúnovce", "Šarišské Dravce", "Vysoké Tatry",
-    "Príbelce", "Olováry", "Tomášovce", "Dudince", "Radzovce"
+    "Príbelce", "Olováry", "Tomášovce", "Dudince", "Radzovce",
+    "Jarovce", "Šenkvice", "Veľké Leváre", "Dvory nad Žitavou", "Horné Saliby", "Kostolné Kračany", "Šurany", "Topoľníky", "Trstice", "Tvrdošovce", "Zlaté Moravce B", "Okoličná na Ostrove", "Tovarníky", "Veľké Uherce",
+    "Rožhanovce", "Valaliky", "Čečejovce", "Mokrance"
   ]);
   const isPlural = pluralClubs.has(clubName);
   const enters = isPlural ? "VSTUPUJÚ" : "VSTUPUJE";
