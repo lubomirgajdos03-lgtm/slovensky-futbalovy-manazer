@@ -548,8 +548,12 @@ document.getElementById("continue-career").addEventListener("click", () => {
 
 const careerIntroScreen = document.getElementById("career-intro-screen");
 const managerNameInput = document.getElementById("manager-name");
+managerNameInput.addEventListener("input", () => {
+  if (typeof activePressQuoteUpdate === "function") activePressQuoteUpdate();
+});
 let careerReturnPanel = null;
 let activeCareerClub = null;
+let activePressQuoteUpdate = null;
 
 function showCareerEmail(career) {
   const emailScreen = document.getElementById("career-email-screen");
@@ -675,10 +679,25 @@ function showCareerIntro(career) {
   const displayedClubName = english && clubName === "Vysoké Tatry" ? "High Tatras" : currentLanguage === "sh" ? shTranslate(clubName) : clubName;
   document.getElementById("press-newspaper-club").textContent = displayedClubName.toUpperCase();
   document.getElementById("press-club-heading").textContent = english ? (displayedClubName + (isPlural ? " ENTER A NEW ERA" : " ENTERS A NEW ERA")).toUpperCase() : currentLanguage === "sh" ? (displayedClubName + (isPlural ? " VSTUPUJÚ DO NOVEJ ÉRY" : " VSTUPUJE DO NOVEJ ÉRY")).toUpperCase() : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
-  document.getElementById("press-quote-text").textContent = english
-    ? displayedClubName + (isPlural ? " enter a new era under new leadership. \"" : " enters a new era under new leadership. \"") + displayedClubName + (isPlural ? " don’t deserve anything less than the top of Slovak football.\"" : " doesn’t deserve anything less than the top of Slovak football.\"") + (career.managerName ? " says the new manager " + career.managerName + "." : " says the new manager ___.")
-    : currentLanguage === "sh" ? shTranslate(displayedClubName + (isPlural ? " vstupujú do novej éry pod novým vedzením. „" : " vstupuje do novej éry pod novým vedzením. „") + displayedClubName + (isPlural ? " sebe nezasluža nič menej než verchol slovenského futbalu.“ Hutorí nový manažér " : " sebe nezaslúži nič menej než verchol slovenského futbalu.“ Hutorí nový manažér ") + (career.managerName || "___") + ".") : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
+  const renderPressQuote = (name) => {
+    const cleanName = String(name || "").trim();
+    const managerEnding = english
+      ? " says the new manager" + (cleanName ? " " + cleanName : "") + "."
+      : currentLanguage === "sh"
+        ? " Hutorí nový manažér" + (cleanName ? " " + cleanName : "") + "."
+        : " Hovorí nový manažér" + (cleanName ? " " + cleanName : "") + ".";
+    const quote = english
+      ? displayedClubName + (isPlural ? " enter a new era under new leadership. \"" : " enters a new era under new leadership. \"") + displayedClubName + (isPlural ? " don’t deserve anything less than the top of Slovak football.\"" : " doesn’t deserve anything less than the top of Slovak football.\"")
+      : currentLanguage === "sh"
+        ? displayedClubName + (isPlural ? " vstupujú do novej éry pod novým vedzením. „" : " vstupuje do novej éry pod novým vedzením. „") + displayedClubName + (isPlural ? " sebe nezasluža nič menej než verchol slovenského futbalu.“" : " sebe nezaslúži nič menej než verchol slovenského futbalu.“")
+        : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“";
+    return (currentLanguage === "sh" ? shTranslate(quote + managerEnding) : quote + managerEnding);
+  };
+  activePressQuoteUpdate = () => {
+    document.getElementById("press-quote-text").textContent = renderPressQuote(managerNameInput.value);
+  };
   managerNameInput.value = career.managerName || "";
+  activePressQuoteUpdate();
 
   // Fade the current club-selection screen fully to black before swapping scenes.
   const transition = document.createElement("div");
