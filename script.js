@@ -746,7 +746,7 @@ function showCareerIntro(career) {
     "Čičarovce", "Pavlovce nad Uhom", "Sokoľany", "Veľké Kapušany", "Ťahanovce",
     "Brezovice", "Giraltovce", "Kračúnovce", "Šarišské Dravce", "Vysoké Tatry",
     "Príbelce", "Olováry", "Tomášovce", "Dudince", "Radzovce",
-    "Jarovce", "Šenkvice", "Veľké Leváre", "Dvory nad Žitavou", "Horné Saliby", "Kostolné Kračany", "Šurany", "Topoľníky", "Trstice", "Tvrdošovce", "Zlaté Moravce B", "Okoličná na Ostrove", "Tovarníky", "Veľké Uherce",
+    "Jarovce", "Šenkvice", "Veľké Leváre", "Dvory nad Žitavou", "Horné Saliby", "Kostolné Kračany", "Šurany", "Topoľníky", "Trstice", "Tvrdošovce", "Zlaté Moravce B", "Tovarníky", "Veľké Uherce",
     "Rožhanovce", "Valaliky", "Čečejovce", "Mokrance"
   ]);
   const isPlural = pluralClubs.has(clubName);
