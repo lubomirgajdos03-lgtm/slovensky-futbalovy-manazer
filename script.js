@@ -548,14 +548,7 @@ function showCareerEmail(career) {
   const assistantName = english ? (career.assistantNameEn || "John Smith") : (career.assistantName || "Asistent");
   const safe = value => String(value ?? "").replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[character]));
 
-  // Rebuild every email field from this career, not from the previous screen.
-  document.getElementById("career-email-manager").textContent = career.managerName || "";
-  document.getElementById("career-email-club").textContent = clubName;
-  document.getElementById("career-email-club-repeat").textContent = clubName;
-  document.getElementById("career-email-assistant").textContent = assistantName;
-  document.getElementById("career-email-signature").textContent = assistantName;
-  document.getElementById("career-email-club-cheer").textContent = clubName.toUpperCase();
-
+  // Rebuild the message first; then populate its fresh dynamic fields.
   if (english) {
     message.innerHTML = "<p>Greetings, <strong>" + safe(career.managerName || "") + "</strong>!</p>" +
       "<p>I'd like to welcome you to the club <strong>" + safe(clubName) + "</strong>.</p>" +
@@ -569,6 +562,13 @@ function showCareerEmail(career) {
       "<p class=\"career-email-cheer\">DO TOHO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
       "<p>S pozdravom,<br>Asistent trénera<br><strong>" + safe(assistantName) + "</strong></p>";
   }
+
+  document.getElementById("career-email-manager").textContent = career.managerName || "";
+  document.getElementById("career-email-club").textContent = clubName;
+  document.getElementById("career-email-club-repeat").textContent = clubName;
+  document.getElementById("career-email-assistant").textContent = assistantName;
+  document.getElementById("career-email-signature").textContent = assistantName;
+  document.getElementById("career-email-club-cheer").textContent = clubName.toUpperCase();
 
   emailScreen.dataset.careerStartedAt = career.startedAt || String(Date.now());
   try { setCareerAccent(career); } catch (error) { console.error("Career accent failed:", error); }
