@@ -608,7 +608,7 @@ const sixthLeagueBratislavaVidiekData = [
   { name: "Jablonové", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Malé Leváre", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá" },
   { name: "Pezinok-Cajla", colors: ["#145b3b", "#f2d52e"], colorNames: "Tmavozelená · Žltá" },
-  { name: "Pezinok B", colors: ["#d92735", "#2464c5"], colorNames: "Červená · Modrá" },
+  { name: "Pezinok", colors: ["#d92735", "#2464c5"], colorNames: "Červená · Modrá" },
   { name: "Plavecké Podhradie", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
   { name: "Plavecký Štvrtok", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
   { name: "Vištuk", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
@@ -618,7 +618,7 @@ const sixthLeagueBratislavaVidiekData = [
 ];
 
 const sixthLeagueBratislavaMestoData = [
-  { name: "Bratislava B", colors: ["#70c9ed", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" },
+  { name: "Bratislava", colors: ["#70c9ed", "#f4f4f2"], colorNames: "Svetlomodrá · Biela" },
   { name: "Chorvátsky Grob", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
   { name: "Čunovo", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
   { name: "Devínska Nová Ves", colors: ["#2464c5", "#f4f4f2"], colorNames: "Modrá · Biela" },
