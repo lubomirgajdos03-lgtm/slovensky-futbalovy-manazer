@@ -703,10 +703,10 @@ const sixthLeagueBratislavaVidiekData = [
 ];
 
 const sixthLeagueBratislavaMestoData = [
-  { name: "22' Bratislava B", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá" },
+  { name: "22' Bratislava B", colors: ["#71334b", "#f4f4f2"], colorNames: "Bordová · Biela" },
   { name: "Chorvátsky Grob", colors: ["#d92735", "#f4f4f2"], colorNames: "Červená · Biela" },
   { name: "Čunovo", colors: ["#f2d52e", "#17365d"], colorNames: "Žltá · Tmavomodrá" },
-  { name: "Devínská Nová Ves B", colors: ["#279b55", "#202328"], colorNames: "Zelená · Čierna" },
+  { name: "Devínská Nová Ves B", colors: ["#2464c5", "#20252b"], colorNames: "Modrá · Čierna" },
   { name: "Dúbravka", colors: ["#d92735", "#40308c"], colorNames: "Červená · Fialová" },
   { name: "Hamuliakovo", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
   { name: "Hrubá Borša-Jánovce", colors: ["#279b55", "#f4f4f2"], colorNames: "Zelená · Biela" },
