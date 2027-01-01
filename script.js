@@ -80,6 +80,7 @@ function regionalMapMarkup(region) {
 function showRegionalLeague(leagueName) {
   const activeLanguage = (() => { try { return localStorage.getItem("sfm-language") || "sk"; } catch (error) { return "sk"; } })();
   const translateRegional = value => {
+    if (activeLanguage === "sh") return shTranslate(value);
     if (activeLanguage !== "en") return value;
     if (menuTranslations.en[value]) return menuTranslations.en[value];
     const match = value.match(/^([4-9])\\. Liga(?: (.*))?$/);
@@ -401,10 +402,11 @@ function renderClubList(clubs, container, leagueName, offset) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "club-option";
-    const english = localStorage.getItem("sfm-language") === "en";
-    const displayedClubName = english && club.name === "Vysoké Tatry" ? "High Tatras" : club.name;
+    const currentLanguage = localStorage.getItem("sfm-language") || "sk";
+    const english = currentLanguage === "en";
+    const displayedClubName = english && club.name === "Vysoké Tatry" ? "High Tatras" : currentLanguage === "sh" ? shTranslate(club.name) : club.name;
     const colorTranslations = { "Červená":"Red", "Biela":"White", "Žltá":"Yellow", "Modrá":"Blue", "Fialová":"Purple", "Svetlomodrá":"Light blue", "Čierna":"Black", "Zelená":"Green", "Modrofialová":"Blue-purple", "Červeno-oranžová":"Red-orange", "Svetlozelená":"Light green", "Tmavomodrá":"Dark blue", "Tmavšia červená":"Darker red", "Zlatá":"Gold", "Tmavomodrá-fialová":"Dark blue-purple", "Tmavomodrá až čierna":"Dark blue-black", "Bordová":"Maroon", "Svetlejšia zelená":"Lighter green", "Krikľavá zelená":"Bright green", "Sivá":"Grey", "Oranžová":"Orange", "Tmavozelená":"Dark green", "Hnedá":"Brown" };
-    const displayedColors = english ? club.colorNames.split(" · ").map(color => colorTranslations[color] || color).join(" · ") : club.colorNames;
+    const displayedColors = english ? club.colorNames.split(" · ").map(color => colorTranslations[color] || color).join(" · ") : currentLanguage === "sh" ? club.colorNames.split(" · ").map(shTranslate).join(" · ") : club.colorNames;
     button.innerHTML = crestMarkup(club, index + offset) + '<span class="club-name">' + displayedClubName + '</span><span class="club-colors">' + displayedColors + '</span><span class="league-arrow">›</span>';
     button.addEventListener("click", () => {
       const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem: club.emblem || null, league: leagueName };
@@ -543,9 +545,11 @@ let activeCareerClub = null;
 function showCareerEmail(career) {
   const emailScreen = document.getElementById("career-email-screen");
   const message = emailScreen.querySelector(".career-email-message");
-  const english = localStorage.getItem("sfm-language") === "en";
-  const clubName = english && career.club.name === "Vysoké Tatry" ? "High Tatras" : career.club.name;
-  const assistantName = english ? (career.assistantNameEn || "John Smith") : (career.assistantName || "Asistent");
+  const currentLanguage = localStorage.getItem("sfm-language") || "sk";
+  const english = currentLanguage === "en";
+  const shari = currentLanguage === "sh";
+  const clubName = english && career.club.name === "Vysoké Tatry" ? "High Tatras" : shari ? shTranslate(career.club.name) : career.club.name;
+  const assistantName = english ? (career.assistantNameEn || "John Smith") : shari ? (career.assistantNameSh || "Ďoďo Vojtuv") : (career.assistantName || "Asistent");
   const safe = value => String(value ?? "").replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[character]));
   const senderField = document.getElementById("career-email-assistant");
   if (senderField) senderField.textContent = assistantName;
@@ -557,12 +561,18 @@ function showCareerEmail(career) {
       "<p>Myself, the players and the entire club management of <strong>" + safe(clubName) + "</strong> are extremely happy to have the opportunity to work with you. The start of a new season means only one thing for the club — a fresh start and new ambitions for years to come. Our ambitions? To reach the top of Slovak football and win The Jewel of the Danube. We believe that under your leadership, it's more than possible.</p>" +
       "<p class=\"career-email-cheer\">LET'S GO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
       "<p>With regards,<br>Assistant Head Coach<br><strong>" + safe(assistantName) + "</strong></p>";
+  } else if (shari) {
+    message.innerHTML = "<p>Serus, <strong>" + safe(career.managerName || "") + "</strong>!</p>" +
+      "<p>Rád vás vítam v klube <strong>" + safe(clubName) + "</strong>.</p>" +
+      "<p>Ja, hráči i calé vedzenie klubu <strong>" + safe(clubName) + "</strong> sme nezmierne radzi, že s vami máme možnosc pracovac. Začatek novej sezóny pre calý klub znamená jedno - reštart a nové ambície do nadchádzajúcich rokoch. Toté našo? Dostac še na verchol slovenského futbalu a vyhrac Drahokam Dunaja. Veríme, že pod vašim vedzením je to vecej než možné.</p>" +
+      "<p class=\"career-email-cheer\">DO TEHO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
+      "<p>S pozdravom,<br>Asistent trenéra<br><strong>" + safe(assistantName) + "</strong></p>";
   } else {
     message.innerHTML = "<p>Zdravím, <strong>" + safe(career.managerName || "") + "</strong>!</p>" +
       "<p>Rád vás vítam v klube <strong>" + safe(clubName) + "</strong>.</p>" +
       "<p>Ja, hráči a celé vedenie klubu <strong>" + safe(clubName) + "</strong> sme nesmierne radi, že s vami máme možnosť pracovať. Začiatok novej sezóny pre celý klub znamená jedno – reštart a nové ambície do nadchádzajúcich rokov. Tie naše? Dostať sa na vrchol slovenského futbalu a vyhrať Drahokam Dunaja. Veríme, že pod vaším vedením je to viac než možné.</p>" +
       "<p class=\"career-email-cheer\">DO TOHO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
-      "<p>S pozdravom,<br><strong>" + safe(assistantName) + "</strong></p>";
+      "<p>S pozdravom,<br>Asistent trénera<br><strong>" + safe(assistantName) + "</strong></p>";
   }
 
   emailScreen.dataset.careerStartedAt = career.startedAt || String(Date.now());
@@ -632,13 +642,14 @@ function showCareerIntro(career) {
   const isPlural = pluralClubs.has(clubName);
   const enters = isPlural ? "VSTUPUJÚ" : "VSTUPUJE";
   const deserve = isPlural ? "si nezaslúžia" : "si nezaslúži";
-  const english = localStorage.getItem("sfm-language") === "en";
-  const displayedClubName = english && clubName === "Vysoké Tatry" ? "High Tatras" : clubName;
+  const currentLanguage = localStorage.getItem("sfm-language") || "sk";
+  const english = currentLanguage === "en";
+  const displayedClubName = english && clubName === "Vysoké Tatry" ? "High Tatras" : currentLanguage === "sh" ? shTranslate(clubName) : clubName;
   document.getElementById("press-newspaper-club").textContent = displayedClubName.toUpperCase();
-  document.getElementById("press-club-heading").textContent = english ? (displayedClubName + (isPlural ? " ENTER A NEW ERA" : " ENTERS A NEW ERA")).toUpperCase() : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
+  document.getElementById("press-club-heading").textContent = english ? (displayedClubName + (isPlural ? " ENTER A NEW ERA" : " ENTERS A NEW ERA")).toUpperCase() : currentLanguage === "sh" ? (displayedClubName + (isPlural ? " VSTUPUJÚ DO NOVEJ ÉRY" : " VSTUPUJE DO NOVEJ ÉRY")).toUpperCase() : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
   document.getElementById("press-quote-text").textContent = english
     ? displayedClubName + (isPlural ? " enter a new era under new leadership. \"" : " enters a new era under new leadership. \"") + displayedClubName + (isPlural ? " don’t deserve anything less than the top of Slovak football.\"" : " doesn’t deserve anything less than the top of Slovak football.\"") + (career.managerName ? " says the new manager " + career.managerName + "." : " says the new manager ___.")
-    : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
+    : currentLanguage === "sh" ? displayedClubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedzením. „" + displayedClubName + (isPlural ? " sebe nezasluža" : " sebe nezaslúži") + " nič menej než verchol slovenského futbalu.“ Hutorí nový manažér " + (career.managerName || "___") + "." : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
   managerNameInput.value = career.managerName || "";
 
   // Fade the current club-selection screen fully to black before swapping scenes.
@@ -966,6 +977,39 @@ const menuTranslations = {
   }
 };
 
+
+
+const shWordTranslations = {
+  "Vyber svoj klub":"Vyber svuj klub",
+  "Ružomberok":"Ružomberek","Bardejov":"Bardzejov","Kežmarok":"Kežmarek","Lipany":"Lipiany",
+  "Mesto":"Mesco","Oravské Veselé":"Oravské Vešelé","Spišské Podhradie":"Spišské Podhradzie",
+  "Piešťany":"Piščany","Ťahanovce":"Cahanovce","Chminianska Nová Ves":"Chmiňanská Nová Ves",
+  "Čierny Balog":"Čarny Balog","Bratislava-Vidiek":"Bratislava-Valaly",
+  "Červená":"Červena","Biela":"Bíla","Žltá":"Žulta","Modrá":"Modrá","Fialová":"Fialová",
+  "Svetlomodrá":"Švetlomodrá","Čierna":"Čarna","Zelená":"Želena","Modrofialová":"Modrofialová",
+  "Červeno-oranžová":"Oranžovočervená","Svetlozelená":"Švetloželená","Tmavomodrá":"Cmavomodrá",
+  "Tmavšia červená":"Cmavejša červená","Zlatá":"Zlatá","Tmavomodrá-fialová":"Cmavomodrá až fialová",
+  "Tmavomodrá až čierna":"Cmavomodrá až čarna","Bordová":"Bordová","Svetlejšia zelená":"Švetlejša želená",
+  "Krikľavá zelená":"Krikľavá želená","Sivá":"Šivá","Oranžová":"Oranžová","Tmavozelená":"Cmavoželená","Hnedá":"Hnedá",
+  "Východ":"Východ","Stred":"Stred","Západ":"Západ","Juh":"Juh","Sever":"Sever",
+  "NOVÁ KAPITOLA SA ZAČÍNA":"NOVÁ KAPITOLA ŠE ZAČÍNA",
+  "VYBER SVOJ KLUB":"VYBER SVUJ KLUB",
+  "MENO NOVÉHO MANAŽÉRA":"MENO NOVÉHO MANAŽÉRA",
+  "Zadaj svoje meno":"Zadajce svojo meno","Začať kariéru":"Začac kariéru",
+  "NOVÁ SPRÁVA · KARIÉRA":"NOVÁ SPRÁVA · KARIÉRA","DORUČENÁ POŠTA":"DORUČENÁ POŠTA",
+  "Vitajte v klube":"Vitajce v klube","OD":"OD","PREDMET":"PREDMET","Vitajte v našom klube":"Vitajce v našim klube",
+  "‹ Späť":"‹ Nazad","Späť":"Nazad","Späť do hlavného menu":"Nazad do hlavného menu"
+};
+function shTranslate(value) {
+  let result = String(value ?? "");
+  if (result === "Šariština") result = "Šariščina";
+  for (const [from,to] of Object.entries(shWordTranslations)) {
+    if (from === "Mesto") result = result.replace(/Mesto/g, to);
+    else result = result.replaceAll(from, to);
+  }
+  return result;
+}
+
 const originalMenuText = new WeakMap();
 function translateMenu(language) {
   const dictionary = menuTranslations[language] || {};
@@ -976,9 +1020,9 @@ function translateMenu(language) {
     const original = originalMenuText.get(node);
     const trimmed = original.trim();
     if (!trimmed) continue;
-    const translated = dictionary[trimmed] || (language === "en" || language === "sh"
+    const translated = language === "sh" ? shTranslate(trimmed) : (dictionary[trimmed] || (language === "en"
       ? trimmed.split(" · ").map(part => dictionary[part] || part).join(" · ")
-      : trimmed);
+      : trimmed));
     node.nodeValue = original.replace(trimmed, translated);
   }
   const settingsCopy = {
