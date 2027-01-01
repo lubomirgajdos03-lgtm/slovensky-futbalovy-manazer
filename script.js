@@ -32,32 +32,32 @@ const regionalClubOptions = document.getElementById("regional-club-options");
 const regionalClubPlaceholderText = document.getElementById("regional-club-placeholder-text");
 
 const regionalLeagueData = {
-  "4. Ligy": [
+  "4. Liga": [
     { group: "Východ", regions: ["Východ"] },
     { group: "Stred", regions: ["Stred"] },
     { group: "Západ", regions: ["Bratislava", "Západ"] }
   ],
-  "5. Ligy": [
+  "5. Liga": [
     { group: "Východ", regions: ["Juh", "Sever"] },
     { group: "Stred", regions: ["Stred"] },
     { group: "Západ", regions: ["Bratislava", "Juhovýchod", "Severozápad"] }
   ],
-  "6. Ligy": [
+  "6. Liga": [
     { group: "Východ", regions: ["Košice-Gemer", "Šariš", "Tatry", "Vihorlat-Dukla", "Zemplín"] },
     { group: "Stred", regions: ["Stred"] },
     { group: "Západ", regions: ["Bratislava-Mesto", "Bratislava-Vidiek", "Juh", "Sever", "Severovýchod", "Stred", "Východ", "Západ"] }
   ],
-  "7. Ligy": [
+  "7. Liga": [
     { group: "Východ", regions: ["Bardejov", "Humenné", "Košice-Okolie", "Michalovce A", "Michalovce B", "Prešov", "Rožňava", "Spiš", "Stará Ľubovňa", "Svidník", "Tatry", "Trebišov", "Vranov nad Topľou"] },
     { group: "Stred", regions: ["Banská Bystrica", "Kysuce", "Liptov", "Lučenec", "Orava", "Rimavská Sobota", "Veľký Krtiš", "Žiar nad Hronom", "Žilina", "Zvolen"] },
     { group: "Západ", regions: ["Bratislava-Mesto", "Bratislava-Vidiek", "Dunajská Streda", "Galanta", "Komárno", "Levice", "Nitra", "Nové Zámky", "Považská Bystrica", "Prievidza", "Senica", "Topoľčany", "Trenčín", "Trnava"] }
   ],
-  "8. Ligy": [
+  "8. Liga": [
     { group: "Východ", regions: ["Bardejov", "Humenné", "Košice-Okolie", "Prešov", "Tatry"] },
     { group: "Stred", regions: ["Banská Bystrica", "Liptov", "Martin", "Orava", "Žiar nad Hronom", "Žilina", "Zvolen"] },
     { group: "Západ", regions: ["Dunajská Streda", "Levice", "Nitra A", "Nitra B", "Nové Zámky", "Piešťany-Hlohovec", "Považská Bystrica", "Prievidza A", "Prievidza B", "Senica", "Topoľčany", "Trenčín Juh", "Trenčín Sever", "Trnava"] }
   ],
-  "9. Ligy": [
+  "9. Liga": [
     { group: "Východ", regions: ["Prešov"] },
     { group: "Stred", regions: ["Liptov", "Žilina"] },
     { group: "Západ", regions: ["Prievidza A", "Prievidza B", "Senica", "Trenčín", "Trnava"] }
