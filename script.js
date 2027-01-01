@@ -32,32 +32,32 @@ const regionalClubOptions = document.getElementById("regional-club-options");
 const regionalClubPlaceholderText = document.getElementById("regional-club-placeholder-text");
 
 const regionalLeagueData = {
-  "4. Liga": [
+  "4. Ligy": [
     { group: "Východ", regions: ["Východ"] },
     { group: "Stred", regions: ["Stred"] },
     { group: "Západ", regions: ["Bratislava", "Západ"] }
   ],
-  "5. Liga": [
+  "5. Ligy": [
     { group: "Východ", regions: ["Juh", "Sever"] },
     { group: "Stred", regions: ["Stred"] },
     { group: "Západ", regions: ["Bratislava", "Juhovýchod", "Severozápad"] }
   ],
-  "6. Liga": [
+  "6. Ligy": [
     { group: "Východ", regions: ["Košice-Gemer", "Šariš", "Tatry", "Vihorlat-Dukla", "Zemplín"] },
     { group: "Stred", regions: ["Stred"] },
     { group: "Západ", regions: ["Bratislava-Mesto", "Bratislava-Vidiek", "Juh", "Sever", "Severovýchod", "Stred", "Východ", "Západ"] }
   ],
-  "7. Liga": [
+  "7. Ligy": [
     { group: "Východ", regions: ["Bardejov", "Humenné", "Košice-Okolie", "Michalovce A", "Michalovce B", "Prešov", "Rožňava", "Spiš", "Stará Ľubovňa", "Svidník", "Tatry", "Trebišov", "Vranov nad Topľou"] },
     { group: "Stred", regions: ["Banská Bystrica", "Kysuce", "Liptov", "Lučenec", "Orava", "Rimavská Sobota", "Veľký Krtiš", "Žiar nad Hronom", "Žilina", "Zvolen"] },
     { group: "Západ", regions: ["Bratislava-Mesto", "Bratislava-Vidiek", "Dunajská Streda", "Galanta", "Komárno", "Levice", "Nitra", "Nové Zámky", "Považská Bystrica", "Prievidza", "Senica", "Topoľčany", "Trenčín", "Trnava"] }
   ],
-  "8. Liga": [
+  "8. Ligy": [
     { group: "Východ", regions: ["Bardejov", "Humenné", "Košice-Okolie", "Prešov", "Tatry"] },
     { group: "Stred", regions: ["Banská Bystrica", "Liptov", "Martin", "Orava", "Žiar nad Hronom", "Žilina", "Zvolen"] },
     { group: "Západ", regions: ["Dunajská Streda", "Levice", "Nitra A", "Nitra B", "Nové Zámky", "Piešťany-Hlohovec", "Považská Bystrica", "Prievidza A", "Prievidza B", "Senica", "Topoľčany", "Trenčín Juh", "Trenčín Sever", "Trnava"] }
   ],
-  "9. Liga": [
+  "9. Ligy": [
     { group: "Východ", regions: ["Prešov"] },
     { group: "Stred", regions: ["Liptov", "Žilina"] },
     { group: "Západ", regions: ["Prievidza A", "Prievidza B", "Senica", "Trenčín", "Trnava"] }
@@ -874,13 +874,13 @@ const menuTranslations = {
     "Späť do hlavného menu": "Back to main menu",
     "1. Liga": "1st League",
     "2. Liga": "2nd League",
-    "3. Liga": "3rd Leagues",
-    "4. Liga": "4th Leagues",
-    "5. Liga": "5th Leagues",
-    "6. Liga": "6th Leagues",
-    "7. Liga": "7th Leagues",
-    "8. Liga": "8th Leagues",
-    "9. Liga": "9th Leagues",
+    "3. Ligy": "3rd Leagues",
+    "4. Ligy": "4th Leagues",
+    "5. Ligy": "5th Leagues",
+    "6. Ligy": "6th Leagues",
+    "7. Ligy": "7th Leagues",
+    "8. Ligy": "8th Leagues",
+    "9. Ligy": "9th Leagues",
     "3. Liga Východ": "3rd League East",
     "3. Liga Stred": "3rd League Central",
     "3. Liga Západ": "3rd League West",
@@ -933,7 +933,7 @@ const menuTranslations = {
     "VYBER SI LIGU": "SELECT A LEAGUE",
     "1. Liga": "1st League",
     "2. Liga": "2nd League",
-    "3. Liga": "3rd Leagues",
+    "3. Ligy": "3rd Leagues",
     "VYBER REGIÓNU": "SELECT A REGION",
     "3. LIGA": "3rd LEAGUE",
     "3. Liga Východ": "3rd league East",
@@ -1003,7 +1003,7 @@ const menuTranslations = {
     "VYBER SI LIGU": "VYBER SEBE LIGU",
     "1. Liga": "1. Liga",
     "2. Liga": "2. Liga",
-    "3. Liga": "3. Liga",
+    "3. Ligy": "3. Liga",
     "VYBER REGIÓNU": "VÝBER REGIÓNU",
     "3. LIGA": "3. LIGA",
     "3. Liga Východ": "3. Liga Východ",
