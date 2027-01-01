@@ -538,6 +538,7 @@ document.getElementById("continue-career").addEventListener("click", () => {
 const careerIntroScreen = document.getElementById("career-intro-screen");
 const managerNameInput = document.getElementById("manager-name");
 let careerReturnPanel = null;
+let activeCareerClub = null;
 
 function showCareerEmail(career) {
   // Switch the visible scene first. The email must not depend on audio or
@@ -616,6 +617,7 @@ function setCareerAccent(career) {
 }
 
 function showCareerIntro(career) {
+  activeCareerClub = career && career.club ? { ...career.club } : null;
   stopPressConferenceAudio();
   // A previous welcome email must never remain above the new press conference.
   document.getElementById("career-email-screen").hidden = true;
@@ -676,8 +678,10 @@ document.getElementById("career-intro-back").addEventListener("click", () => {
 });
 
 document.getElementById("career-start-button").addEventListener("click", () => {
-  let club = null;
-  try { club = JSON.parse(localStorage.getItem("sfm-selected-club") || "null"); } catch (error) {}
+  let club = activeCareerClub ? { ...activeCareerClub } : null;
+  if (!club || !club.name) {
+    try { club = JSON.parse(localStorage.getItem("sfm-selected-club") || "null"); } catch (error) {}
+  }
   const managerName = managerNameInput.value.trim();
   if (!club || !club.name) {
     showNotice("Najprv si vyber klub.");
