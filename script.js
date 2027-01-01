@@ -422,6 +422,11 @@ renderClubList(thirdLeagueCentralData, document.getElementById("third-league-cen
 renderClubList(thirdLeagueWestData, document.getElementById("third-league-west-clubs"), "3. Liga Západ", 55);
 
 document.getElementById("new-career").addEventListener("click", () => {
+  // Always leave the previous career email before opening a fresh career flow.
+  document.getElementById("career-email-screen").hidden = true;
+  careerIntroScreen.hidden = true;
+  document.body.classList.remove("career-mode");
+  stopPressConferenceAudio();
   leagueMainPanel.hidden = false;
   leagueRegionsPanel.hidden = true;
   leagueScreen.hidden = false;
@@ -536,6 +541,9 @@ let careerReturnPanel = null;
 
 function showCareerEmail(career) {
   stopPressConferenceAudio();
+  // Explicitly switch screens so a stale intro or email cannot block interaction.
+  careerIntroScreen.hidden = true;
+  document.getElementById("career-email-screen").hidden = true;
   setCareerAccent(career);
   const english = localStorage.getItem("sfm-language") === "en";
   const assistantName = english ? (career.assistantNameEn || "John Smith") : (career.assistantName || "Asistent");
@@ -604,6 +612,9 @@ function setCareerAccent(career) {
 
 function showCareerIntro(career) {
   stopPressConferenceAudio();
+  // A previous welcome email must never remain above the new press conference.
+  document.getElementById("career-email-screen").hidden = true;
+  document.body.classList.remove("career-mode");
   const clubName = career.club.name;
   setCareerAccent(career);
   const pluralClubs = new Set([
