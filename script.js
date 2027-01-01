@@ -398,7 +398,12 @@ const fifthLeagueCentralData = [
 
 
 function renderClubList(clubs, container, leagueName, offset) {
-  clubs.forEach((club, index) => {
+  clubs.slice().sort((a, b) => {
+    const language = localStorage.getItem("sfm-language") || "sk";
+    const aName = language === "sh" ? shTranslate(a.name) : a.name;
+    const bName = language === "sh" ? shTranslate(b.name) : b.name;
+    return aName.localeCompare(bName, "sk");
+  }).forEach((club, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "club-option";
@@ -557,6 +562,16 @@ function showCareerEmail(career) {
   const safe = value => String(value ?? "").replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[character]));
   const senderField = document.getElementById("career-email-assistant");
   if (senderField) senderField.textContent = assistantName;
+  const emailHeading = emailScreen.querySelector(".career-email-heading h2");
+  const emailEyebrow = emailScreen.querySelector(".career-email-heading .eyebrow");
+  const emailMeta = emailScreen.querySelectorAll(".career-email-meta > div");
+  if (shari) {
+    if (emailHeading) emailHeading.textContent = "Vitajce v klube";
+    if (emailEyebrow) emailEyebrow.textContent = "Doručená Pošta";
+    if (emailMeta[0]?.querySelector("span")) emailMeta[0].querySelector("span").textContent = "OD";
+    if (emailMeta[1]?.querySelector("span")) emailMeta[1].querySelector("span").textContent = "PREDMET";
+    if (emailMeta[1]?.querySelector("strong")) emailMeta[1].querySelector("strong").textContent = "Vitajce v našim klube";
+  }
 
   // Rebuild the message first; then populate its fresh dynamic fields.
   if (english) {
@@ -650,10 +665,10 @@ function showCareerIntro(career) {
   const english = currentLanguage === "en";
   const displayedClubName = english && clubName === "Vysoké Tatry" ? "High Tatras" : currentLanguage === "sh" ? shTranslate(clubName) : clubName;
   document.getElementById("press-newspaper-club").textContent = displayedClubName.toUpperCase();
-  document.getElementById("press-club-heading").textContent = english ? (displayedClubName + (isPlural ? " ENTER A NEW ERA" : " ENTERS A NEW ERA")).toUpperCase() : currentLanguage === "sh" ? (displayedClubName + (isPlural ? " VSTUPUJÚ DO NOVEJ ÉRY" : " VSTUPUJE DO NOVEJ ÉRY")).toUpperCase() : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
+  document.getElementById("press-club-heading").textContent = english ? (displayedClubName + (isPlural ? " ENTER A NEW ERA" : " ENTERS A NEW ERA")).toUpperCase() : currentLanguage === "sh" ? shTranslate(displayedClubName + (isPlural ? " VSTUPUJÚ DO NOVEJ ÉRY" : " VSTUPUJE DO NOVEJ ÉRY")).toUpperCase() : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
   document.getElementById("press-quote-text").textContent = english
     ? displayedClubName + (isPlural ? " enter a new era under new leadership. \"" : " enters a new era under new leadership. \"") + displayedClubName + (isPlural ? " don’t deserve anything less than the top of Slovak football.\"" : " doesn’t deserve anything less than the top of Slovak football.\"") + (career.managerName ? " says the new manager " + career.managerName + "." : " says the new manager ___.")
-    : currentLanguage === "sh" ? displayedClubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedzením. „" + displayedClubName + (isPlural ? " sebe nezasluža" : " sebe nezaslúži") + " nič menej než verchol slovenského futbalu.“ Hutorí nový manažér " + (career.managerName || "___") + "." : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
+    : currentLanguage === "sh" ? shTranslate(displayedClubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedzením. „" + displayedClubName + (isPlural ? " sebe nezasluža" : " sebe nezaslúži") + " nič menej než verchol slovenského futbalu.“ Hutorí nový manažér " + (career.managerName || "___") + ".") : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
   managerNameInput.value = career.managerName || "";
 
   // Fade the current club-selection screen fully to black before swapping scenes.
@@ -988,6 +1003,40 @@ const menuTranslations = {
 
 
 const shWordTranslations = {
+  "Nová kariéra":"Nova kariéra","Pokračovať":"Pokračovac","Nastavenia":"Nastaveňa",
+  "TVOJ KLUB. TVOJE ROZHODNUTIA.":"TVUJ KLUB. TVOJE ROZHODNUTIA.",
+  "Vybuduj klub. Píš vlastnú históriu.":"Vybuduj klub. Piš svoju historiu.",
+  "NEOFICIÁLNY FANÚŠIKOVSKÝ PROJEKT":"NEOFICIÁLNY FANUŠIKOVSKÝ PROJEKT",
+  "ZAČNI SVOJU CESTU":"ZAČNI SVOJU CESTU",
+  "NOVÁ KARIÉRA":"NOVÁ KARIÉRA",
+  "ŠPORTOVÉ SPRÁVY":"ŠPORTOVÉ SPRÁVY",
+  "MIMORIADNE VYDANIE":"MIMORIADNE VYDANIE",
+  "NOVÁ ÉRA":"NOVÁ ÉRA",
+  "MENO NOVÉHO MANAŽÉRA":"MENO NOVÉHO MANAŽÉRA",
+  "TLAČOVÁ KONFERENCIA":"TLAČOVÁ KONFERENCIA",
+  "ZAČIATOK KARIÉRY":"ZAČATEK KARIÉRY",
+  "Zadaj svoje meno":"Zadajce svojo meno",
+  "Začať kariéru":"Začac kariéru.",
+  "DORUČENÁ POŠTA":"DORUČENÁ POŠTA",
+  "Vitajte v klube":"Vitajce v klube",
+  "Vitajte v našom klube":"Vitajce v našim klube",
+  "Asistent trénera":"Asistent trenéra",
+  "S pozdravom":"S pozdravom",
+  "Predmet":"Predmet",
+  "OD":"OD","PREDMET":"PREDMET",
+  "Zdravím":"Serus","Rád vás vítam":"Rád vás vítam",
+  "Ja, hráči a celé vedenie klubu":"Ja, hráči i calé vedzenie klubu",
+  "sme nesmierne radi":"sme nezmierne radzi",
+  "že s vami máme možnosť pracovať":"že s vami máme možnosc pracovac",
+  "Začiatok novej sezóny":"Začatek novej sezóny",
+  "pre celý klub znamená jedno":"pre calý klub znamená jedno",
+  "reštart a nové ambície do nadchádzajúcich rokov":"reštart a nové ambície do nadchádzajúcich rokoch",
+  "Tie naše?":"Toté našo?",
+  "Dostať sa na vrchol slovenského futbalu":"Dostac še na verchol slovenského futbalu",
+  "a vyhrať Drahokam Dunaja":"a vyhrac Drahokam Dunaja",
+  "Veríme, že pod vaším vedením je to viac než možné":"Veríme, že pod vašim vedzením je to vecej než možné",
+  "DO TOHO":"DO TEHO",
+
   "Vyber svoj klub":"Vyber svuj klub",
   "Ružomberok":"Ružomberek","Bardejov":"Bardzejov","Kežmarok":"Kežmarek","Lipany":"Lipiany",
   "Mesto":"Mesco","Oravské Veselé":"Oravské Vešelé","Spišské Podhradie":"Spišské Podhradzie",
