@@ -80,6 +80,9 @@ function regionalMapMarkup(region) {
 let activeGroupSelectionLeague = null;
 
 function showRegionalLeague(leagueName) {
+  activeGroupSelectionLeague = null;
+  regionalClubPlaceholder.hidden = true;
+  regionalClubOptions.replaceChildren();
   const activeLanguage = (() => { try { return localStorage.getItem("sfm-language") || "sk"; } catch (error) { return "sk"; } })();
   const translateRegional = value => {
     if (activeLanguage === "sh") return value;
@@ -717,6 +720,8 @@ const sixthLeagueBratislavaMestoData = [
 ];
 
 function renderClubList(clubs, container, leagueName, offset) {
+  // Každé vykreslenie musí začať čistým zoznamom, aj pri prepínaní medzi rôznymi ligami.
+  container.replaceChildren();
   clubs.slice().sort((a, b) => {
     const language = localStorage.getItem("sfm-language") || "sk";
     const aName = language === "sh" ? shTranslate(a.name) : a.name;
