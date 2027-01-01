@@ -163,6 +163,7 @@ function renderCentralGroupSelection(leagueName) {
       regionalLeaguePanel.hidden = true;
       regionalClubPlaceholder.hidden = false;
       regionalClubTitle.textContent = (leagueName + " " + (groupName === "Juh" || groupName === "Sever" ? groupName : "Skupina " + groupName)).toUpperCase();
+      regionalClubOptions.replaceChildren();
       regionalClubPlaceholderText.hidden = false;
       renderClubList(clubs, regionalClubOptions, leagueName + " " + region, 100);
       regionalClubPlaceholderText.hidden = true;
