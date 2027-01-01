@@ -80,7 +80,7 @@ function regionalMapMarkup(region) {
 function showRegionalLeague(leagueName) {
   const activeLanguage = (() => { try { return localStorage.getItem("sfm-language") || "sk"; } catch (error) { return "sk"; } })();
   const translateRegional = value => {
-    if (activeLanguage === "sh") return shTranslate(value);
+    if (activeLanguage === "sh") return value;
     if (activeLanguage !== "en") return value;
     if (menuTranslations.en[value]) return menuTranslations.en[value];
     const match = value.match(/^([4-9])\\. Liga(?: (.*))?$/);
@@ -404,9 +404,9 @@ function renderClubList(clubs, container, leagueName, offset) {
     button.className = "club-option";
     const currentLanguage = localStorage.getItem("sfm-language") || "sk";
     const english = currentLanguage === "en";
-    const displayedClubName = english && club.name === "Vysoké Tatry" ? "High Tatras" : currentLanguage === "sh" ? shTranslate(club.name) : club.name;
+    const displayedClubName = english && club.name === "Vysoké Tatry" ? "High Tatras" : club.name;
     const colorTranslations = { "Červená":"Red", "Biela":"White", "Žltá":"Yellow", "Modrá":"Blue", "Fialová":"Purple", "Svetlomodrá":"Light blue", "Čierna":"Black", "Zelená":"Green", "Modrofialová":"Blue-purple", "Červeno-oranžová":"Red-orange", "Svetlozelená":"Light green", "Tmavomodrá":"Dark blue", "Tmavšia červená":"Darker red", "Zlatá":"Gold", "Tmavomodrá-fialová":"Dark blue-purple", "Tmavomodrá až čierna":"Dark blue-black", "Bordová":"Maroon", "Svetlejšia zelená":"Lighter green", "Krikľavá zelená":"Bright green", "Sivá":"Grey", "Oranžová":"Orange", "Tmavozelená":"Dark green", "Hnedá":"Brown" };
-    const displayedColors = english ? club.colorNames.split(" · ").map(color => colorTranslations[color] || color).join(" · ") : currentLanguage === "sh" ? club.colorNames.split(" · ").map(shTranslate).join(" · ") : club.colorNames;
+    const displayedColors = english ? club.colorNames.split(" · ").map(color => colorTranslations[color] || color).join(" · ") : club.colorNames;
     button.innerHTML = crestMarkup(club, index + offset) + '<span class="club-name">' + displayedClubName + '</span><span class="club-colors">' + displayedColors + '</span><span class="league-arrow">›</span>';
     button.addEventListener("click", () => {
       const selectedClub = { name: club.name, colors: club.colors, colorNames: club.colorNames, emblem: club.emblem || null, league: leagueName };
@@ -1022,20 +1022,37 @@ function shTranslate(value) {
 }
 
 const originalMenuText = new WeakMap();
-function translateMenu(language) {
+let activeMenuLanguage = "sk";
+function translateTextNode(node, language = activeMenuLanguage) {
+  if (!originalMenuText.has(node)) originalMenuText.set(node, node.nodeValue);
+  const original = originalMenuText.get(node);
+  const trimmed = original.trim();
+  if (!trimmed) return;
   const dictionary = menuTranslations[language] || {};
+  const translated = language === "sh" ? shTranslate(trimmed) : (dictionary[trimmed] || (language === "en"
+    ? trimmed.split(" · ").map(part => dictionary[part] || part).join(" · ")
+    : trimmed));
+  node.nodeValue = original.replace(trimmed, translated);
+}
+const dynamicTranslationObserver = new MutationObserver(records => {
+  for (const record of records) {
+    for (const added of record.addedNodes) {
+      if (added.nodeType === Node.TEXT_NODE) translateTextNode(added);
+      else if (added.nodeType === Node.ELEMENT_NODE) {
+        const walker = document.createTreeWalker(added, NodeFilter.SHOW_TEXT);
+        let textNode;
+        while ((textNode = walker.nextNode())) translateTextNode(textNode);
+      }
+    }
+  }
+});
+dynamicTranslationObserver.observe(document.body, { childList: true, subtree: true });
+
+function translateMenu(language) {
+  activeMenuLanguage = language;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
-  while ((node = walker.nextNode())) {
-    if (!originalMenuText.has(node)) originalMenuText.set(node, node.nodeValue);
-    const original = originalMenuText.get(node);
-    const trimmed = original.trim();
-    if (!trimmed) continue;
-    const translated = language === "sh" ? shTranslate(trimmed) : (dictionary[trimmed] || (language === "en"
-      ? trimmed.split(" · ").map(part => dictionary[part] || part).join(" · ")
-      : trimmed));
-    node.nodeValue = original.replace(trimmed, translated);
-  }
+  while ((node = walker.nextNode())) translateTextNode(node, language);
   const settingsCopy = {
     sk: { sound: "Ovládanie hlasitosti je pripravené. Zvuky pridáme neskôr.", interface: "Jazyk rozhrania", beta: "Jazyky sú v beta verzii. Preložené sú zatiaľ iba hlavné menu, nastavenia a výber ligy/regiónu.", shName: "Šariščina" },
     en: { sound: "Volume control is ready. Sounds will be added later.", interface: "Interface language", beta: "Languages are in beta. Only the main menu, settings and league/region selection are translated for now.", shName: "Šariščina" },
