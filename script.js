@@ -675,7 +675,7 @@ const sixthLeagueCentralBData = centralSixthGroup([
   "Žabokreky", "Vrútky"
 ]);
 const sixthLeagueCentralCData = centralSixthGroup([
-  "Selce", "Brusno-Ondrej", "Bacúch", "Jasenie", "Banská Štiavnica", "Sliač",
+  "Selce", "Brusno - Ondrej", "Bacúch", "Jasenie", "Banská Štiavnica", "Sliač",
   "Braväcovo", "Šalková", "Podkonice", "Priechod", "Hronec", "Jakub",
   "Čierny Balog", "Sásová"
 ]);
