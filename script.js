@@ -548,7 +548,7 @@ function showCareerEmail(career) {
   const assistantName = english ? (career.assistantNameEn || "John Smith") : (career.assistantName || "Asistent");
   const safe = value => String(value ?? "").replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[character]));
   const senderField = document.getElementById("career-email-assistant");
-  if (senderField) senderField.textContent = (english ? "Assistant Head Coach — " : "Asistent trénera — ") + assistantName;
+  if (senderField) senderField.textContent = assistantName;
 
   // Rebuild the message first; then populate its fresh dynamic fields.
   if (english) {
