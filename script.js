@@ -1031,7 +1031,7 @@ function showCareerIntro(career) {
     "Brezovice", "Giraltovce", "Kračúnovce", "Šarišské Dravce", "Vysoké Tatry",
     "Príbelce", "Olováry", "Tomášovce", "Dudince", "Radzovce", "Látky", "Belá-Dulice", "Diviaky",
     "Jarovce", "Šenkvice", "Veľké Leváre", "Dvory nad Žitavou", "Horné Saliby", "Kostolné Kračany", "Šurany", "Topoľníky", "Trstice", "Tvrdošovce", "Zlaté Moravce B", "Tovarníky", "Veľké Uherce",
-    "Rožhanovce", "Valaliky", "Čečejovce", "Mokrance", "Harichovce", "Žabokreky", "Vrútky", "Košťany", "Selce", "Podkonice", "Čebovce", "Hrabušice", "Huncovce", "Vikartovce", "Lackovce", "Hencovce", "Sitníky", "Petrovce nad Laborcom", "Michaľany", "Trakany", "Vojčice", "Vyšné Remety", "Veľaty", "Ostrovany", "Petrovany", "Fintice", "Rožkovany", "Široké", "Selce", "Žabokreky", "Vrútky", "Košťany", "Čebovce", "Gbeľany", "Malé Leváre", "Vajnory", "Hrubá Borša-Jánovce", "Čenkovce", "Janíky", "Holice", "Ladce"
+    "Rožhanovce", "Valaliky", "Čečejovce", "Mokrance", "Harichovce", "Žabokreky", "Vrútky", "Košťany", "Selce", "Podkonice", "Čebovce", "Hrabušice", "Huncovce", "Vikartovce", "Lackovce", "Hencovce", "Sitníky", "Petrovce nad Laborcom", "Michaľany", "Trakany", "Vojčice", "Vyšné Remety", "Veľaty", "Ostrovany", "Petrovany", "Fintice", "Rožkovany", "Široké", "Selce", "Žabokreky", "Vrútky", "Košťany", "Čebovce", "Gbeľany", "Malé Leváre", "Vajnory", "Hrubá Borša-Jánovce", "Čenkovce", "Janíky", "Holice", "Ladce", "Melčice-Lieskové"
   ]);
   const isPlural = pluralClubs.has(clubName);
   const enters = isPlural ? "VSTUPUJÚ" : "VSTUPUJE";
