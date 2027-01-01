@@ -522,10 +522,14 @@ document.getElementById("continue-career").addEventListener("click", () => {
     if (!career.assistantName) {
       const firstNames = ["Milan", "Jozef", "Pavol", "Richard", "Juraj", "Ján", "František", "Stanislav", "Vladimír", "Ľubomír", "Andrej"];
       const surnames = ["Gajdoš", "Horváth", "Dugas", "Miller", "Varga", "Tóth", "Baláž", "Nagy", "Balog"];
-      career.assistantName = firstNames[Math.floor(Math.random() * firstNames.length)] + " " +
-        surnames[Math.floor(Math.random() * surnames.length)];
-      try { localStorage.setItem("sfm-career-save", JSON.stringify(career)); } catch (error) {}
+      career.assistantName = firstNames[Math.floor(Math.random() * firstNames.length)] + " " + surnames[Math.floor(Math.random() * surnames.length)];
     }
+    if (!career.assistantNameSh) {
+      const shFirstNames = ["Ďoďo", "Pali", "Pišta", "Feri", "Vinco", "Šaňo", "Ďuri", "Piťo"];
+      const shSurnames = ["Vojtuv", "Chrankuv", "Grejtakuv", "Valenčinuv", "Novakuv", "Dugasuv", "Gajdošuv"];
+      career.assistantNameSh = shFirstNames[Math.floor(Math.random() * shFirstNames.length)] + " " + shSurnames[Math.floor(Math.random() * shSurnames.length)];
+    }
+    try { localStorage.setItem("sfm-career-save", JSON.stringify(career)); } catch (error) {}
     showCareerEmail(career);
     return;
   }
@@ -704,12 +708,16 @@ document.getElementById("career-start-button").addEventListener("click", () => {
   const englishFirstNames = ["John", "Joe", "Donald", "Chris", "Richard", "Bob", "James", "Harry", "Patrick"];
   const englishSurnames = ["Smith", "Kane", "Lewis", "Brady", "Nelson", "Potter"];
   const assistantNameEn = englishFirstNames[Math.floor(Math.random() * englishFirstNames.length)] + " " + englishSurnames[Math.floor(Math.random() * englishSurnames.length)];
+  const shFirstNames = ["Ďoďo", "Pali", "Pišta", "Feri", "Vinco", "Šaňo", "Ďuri", "Piťo"];
+  const shSurnames = ["Vojtuv", "Chrankuv", "Grejtakuv", "Valenčinuv", "Novakuv", "Dugasuv", "Gajdošuv"];
+  const assistantNameSh = shFirstNames[Math.floor(Math.random() * shFirstNames.length)] + " " + shSurnames[Math.floor(Math.random() * shSurnames.length)];
   const career = {
     version: 1,
     club,
     managerName,
     assistantName,
     assistantNameEn,
+    assistantNameSh,
     startedAt: new Date().toISOString()
   };
   try {
@@ -993,6 +1001,9 @@ const shWordTranslations = {
   "Krikľavá zelená":"Krikľavá želená","Sivá":"Šivá","Oranžová":"Oranžová","Tmavozelená":"Cmavoželená","Hnedá":"Hnedá",
   "Východ":"Východ","Stred":"Stred","Západ":"Západ","Juh":"Juh","Sever":"Sever",
   "NOVÁ KAPITOLA SA ZAČÍNA":"NOVÁ KAPITOLA ŠE ZAČÍNA",
+  "TLAČOVÁ KONFERENCIA · ZAČIATOK KARIÉRY":"TLAČOVÁ KONFERENCIA · ZAČATEK KARIÉRY",
+  "VYBER SI LIGU":"VYBER SEBE LIGU",
+  "VYBER REGIÓNU":"VYBER REGIÓNU",
   "VYBER SVOJ KLUB":"VYBER SVUJ KLUB",
   "MENO NOVÉHO MANAŽÉRA":"MENO NOVÉHO MANAŽÉRA",
   "Zadaj svoje meno":"Zadajce svojo meno","Začať kariéru":"Začac kariéru",
