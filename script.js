@@ -562,7 +562,7 @@ function showCareerEmail(career) {
       "<p>Rád vás vítam v klube <strong>" + safe(clubName) + "</strong>.</p>" +
       "<p>Ja, hráči a celé vedenie klubu <strong>" + safe(clubName) + "</strong> sme nesmierne radi, že s vami máme možnosť pracovať. Začiatok novej sezóny pre celý klub znamená jedno – reštart a nové ambície do nadchádzajúcich rokov. Tie naše? Dostať sa na vrchol slovenského futbalu a vyhrať Drahokam Dunaja. Veríme, že pod vaším vedením je to viac než možné.</p>" +
       "<p class=\"career-email-cheer\">DO TOHO <span>" + safe(clubName.toUpperCase()) + "</span>!</p>" +
-      "<p>S pozdravom,<br>Asistent trénera<br><strong>" + safe(assistantName) + "</strong></p>";
+      "<p>S pozdravom,<br><strong>" + safe(assistantName) + "</strong></p>";
   }
 
   emailScreen.dataset.careerStartedAt = career.startedAt || String(Date.now());
