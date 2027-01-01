@@ -558,9 +558,12 @@ function showCareerEmail(career) {
   const english = currentLanguage === "en";
   const shari = currentLanguage === "sh";
   const clubName = english && career.club.name === "Vysoké Tatry" ? "High Tatras" : shari ? shTranslate(career.club.name) : career.club.name;
-  if (shari && !career.assistantNameSh) {
-    const shFirstNames = ["Ďoďo", "Pali", "Pišta", "Feri", "Vinco", "Šaňo", "Ďuri", "Piťo"];
-    const shSurnames = ["Vojtuv", "Chrankuv", "Grejtakuv", "Valenčinuv", "Novakuv", "Dugasuv", "Gajdošuv"];
+  const shFirstNames = ["Ďoďo", "Pali", "Pišta", "Feri", "Vinco", "Šaňo", "Ďuri", "Piťo"];
+  const shSurnames = ["Vojtuv", "Chrankuv", "Grejtakuv", "Valenčinuv", "Novakuv", "Dugasuv", "Gajdošuv"];
+  const validShAssistant = typeof career.assistantNameSh === "string" &&
+    shFirstNames.includes(career.assistantNameSh.split(" ")[0]) &&
+    shSurnames.includes(career.assistantNameSh.split(" ").slice(1).join(" "));
+  if (shari && !validShAssistant) {
     career.assistantNameSh = shFirstNames[Math.floor(Math.random() * shFirstNames.length)] + " " + shSurnames[Math.floor(Math.random() * shSurnames.length)];
     try { localStorage.setItem("sfm-career-save", JSON.stringify(career)); } catch (error) {}
   }
@@ -674,7 +677,7 @@ function showCareerIntro(career) {
   document.getElementById("press-club-heading").textContent = english ? (displayedClubName + (isPlural ? " ENTER A NEW ERA" : " ENTERS A NEW ERA")).toUpperCase() : currentLanguage === "sh" ? (displayedClubName + (isPlural ? " VSTUPUJÚ DO NOVEJ ÉRY" : " VSTUPUJE DO NOVEJ ÉRY")).toUpperCase() : clubName.toUpperCase() + " " + enters + " DO NOVEJ ÉRY";
   document.getElementById("press-quote-text").textContent = english
     ? displayedClubName + (isPlural ? " enter a new era under new leadership. \"" : " enters a new era under new leadership. \"") + displayedClubName + (isPlural ? " don’t deserve anything less than the top of Slovak football.\"" : " doesn’t deserve anything less than the top of Slovak football.\"") + (career.managerName ? " says the new manager " + career.managerName + "." : " says the new manager ___.")
-    : currentLanguage === "sh" ? displayedClubName + (isPlural ? " vstupujú do novej éry pod novým vedzením. „" : " vstupuje do novej éry pod novým vedzením. „") + displayedClubName + (isPlural ? " sebe nezasluža nič menej než verchol slovenského futbalu.“ Hutorí nový manažér " : " sebe nezaslúži nič menej než verchol slovenského futbalu.“ Hutorí nový manažér ") + (career.managerName || "___") + "." : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
+    : currentLanguage === "sh" ? shTranslate(displayedClubName + (isPlural ? " vstupujú do novej éry pod novým vedzením. „" : " vstupuje do novej éry pod novým vedzením. „") + displayedClubName + (isPlural ? " sebe nezasluža nič menej než verchol slovenského futbalu.“ Hutorí nový manažér " : " sebe nezaslúži nič menej než verchol slovenského futbalu.“ Hutorí nový manažér ") + (career.managerName || "___") + ".") : clubName + (isPlural ? " vstupujú" : " vstupuje") + " do novej éry pod novým vedením. „" + clubName + " " + deserve + " nič menej ako vrchol slovenského futbalu.“ Hovorí nový manažér" + (career.managerName ? " " + career.managerName + "." : " ___.");
   managerNameInput.value = career.managerName || "";
 
   // Fade the current club-selection screen fully to black before swapping scenes.
