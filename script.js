@@ -701,7 +701,7 @@ const sixthLeagueWestSouthData = [
 const sixthLeagueWestNorthData = [
   { name: "Košeca", colors: ["#d6ad42", "#20252b"], colorNames: "Zlatá · Čierna" },
   { name: "Nemšová", colors: ["#713bb5", "#f4f4f2"], colorNames: "Fialová · Biela" },
-  { name: "Melčice-Lieskové", "Nováky", "Skačany", "Šimonovany - Partizánske", "Kovarce", "Ludanice", "Žabokreky nad Nitrou", "Jacovce", "Krušovce", "Preseľany", "Dolné Vestenice", "Chynorany", "Výčapy - Opatovce", "Kolíňany", "Rišňovce", "Zbehy", "Čeľadice", "Nitrianske Hrnčiarovce", "Nitra-Dolné Krškany", "Žitavany", colors: ["#20252b", "#f4f4f2"], colorNames: "Čierna · Biela" },
+  { name: "Melčice-Lieskové", "Zlaté Moravce C", "Nováky", "Skačany", "Šimonovany - Partizánske", "Kovarce", "Ludanice", "Žabokreky nad Nitrou", "Jacovce", "Krušovce", "Preseľany", "Dolné Vestenice", "Chynorany", "Výčapy - Opatovce", "Kolíňany", "Rišňovce", "Zbehy", "Čeľadice", "Nitrianske Hrnčiarovce", "Nitra-Dolné Krškany", "Žitavany", colors: ["#20252b", "#f4f4f2"], colorNames: "Čierna · Biela" },
   { name: "Kľúčové", colors: ["#2464c5", "#d92735"], colorNames: "Modrá · Červená" },
   { name: "Nová Dubnica", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá" },
   { name: "Podolie", colors: ["#17365d", "#f4f4f2"], colorNames: "Tmavomodrá · Biela" },
