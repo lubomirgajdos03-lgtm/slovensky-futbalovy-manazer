@@ -494,7 +494,7 @@ const fifthLeagueSouthEastData = [
   { name: "Topoľníky", colors: ["#145b3b", "#f0d52b"], colorNames: "Tmavozelená · Žltá" },
   { name: "Trstice", colors: ["#f4f4f2", "#20252b"], colorNames: "Biela · Čierna" },
   { name: "Tvrdošovce", colors: ["#279b55", "#d92735"], colorNames: "Zelená · Červená" },
-  { name: "Zlaté Moravce B", colors: ["#d92735", "#17365d"], colorNames: "Červená · Tmavomodrá" }
+  { name: "Zlaté Moravce B", colors: ["#d92735", "#17365d"], colorNames: "Červená · Tmavomodrá", emblemColor: "#f4f4f2", emblem: '<path d="M26 12 L40 21 V34 L26 45 L12 34 V21 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 19 V38 M17 28 H35" stroke="currentColor" stroke-width="3"/>' }
 ];
 
 const fifthLeagueNorthWestData = [
