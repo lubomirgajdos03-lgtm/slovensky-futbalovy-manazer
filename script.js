@@ -701,7 +701,7 @@ const sixthLeagueWestSouthData = [
 const sixthLeagueWestNorthData = [
   { name: "Košeca", colors: ["#d6ad42", "#20252b"], colorNames: "Zlatá · Čierna" },
   { name: "Nemšová", colors: ["#713bb5", "#f4f4f2"], colorNames: "Fialová · Biela" },
-  { name: "Melčice-Lieskové", "Zlaté Moravce C", "Nováky", "Skačany", "Šimonovany - Partizánske", "Kovarce", "Ludanice", "Žabokreky nad Nitrou", "Jacovce", "Krušovce", "Preseľany", "Dolné Vestenice", "Chynorany", "Výčapy - Opatovce", "Kolíňany", "Rišňovce", "Zbehy", "Čeľadice", "Nitrianske Hrnčiarovce", "Nitra-Dolné Krškany", "Žitavany", colors: ["#20252b", "#f4f4f2"], colorNames: "Čierna · Biela" },
+  { name: "Melčice-Lieskové", colors: ["#20252b", "#f4f4f2"], colorNames: "Čierna · Biela" },
   { name: "Kľúčové", colors: ["#2464c5", "#d92735"], colorNames: "Modrá · Červená" },
   { name: "Nová Dubnica", colors: ["#d92735", "#f2d52e"], colorNames: "Červená · Žltá" },
   { name: "Podolie", colors: ["#17365d", "#f4f4f2"], colorNames: "Tmavomodrá · Biela" },
@@ -1067,7 +1067,7 @@ function showCareerIntro(career) {
     "Brezovice", "Giraltovce", "Kračúnovce", "Šarišské Dravce", "Vysoké Tatry",
     "Príbelce", "Olováry", "Tomášovce", "Dudince", "Radzovce", "Látky", "Belá-Dulice", "Diviaky",
     "Jarovce", "Šenkvice", "Veľké Leváre", "Dvory nad Žitavou", "Horné Saliby", "Kostolné Kračany", "Šurany", "Topoľníky", "Trstice", "Tvrdošovce", "Zlaté Moravce B", "Tovarníky", "Veľké Uherce",
-    "Rožhanovce", "Valaliky", "Čečejovce", "Mokrance", "Harichovce", "Žabokreky", "Vrútky", "Košťany", "Selce", "Podkonice", "Čebovce", "Hrabušice", "Huncovce", "Vikartovce", "Lackovce", "Hencovce", "Sitníky", "Petrovce nad Laborcom", "Michaľany", "Trakany", "Vojčice", "Vyšné Remety", "Veľaty", "Ostrovany", "Petrovany", "Fintice", "Rožkovany", "Široké", "Selce", "Žabokreky", "Vrútky", "Košťany", "Čebovce", "Gbeľany", "Malé Leváre", "Vajnory", "Hrubá Borša-Jánovce", "Čenkovce", "Janíky", "Holice", "Ladce", "Melčice-Lieskové"
+    "Rožhanovce", "Valaliky", "Čečejovce", "Mokrance", "Harichovce", "Žabokreky", "Vrútky", "Košťany", "Selce", "Podkonice", "Čebovce", "Hrabušice", "Huncovce", "Vikartovce", "Lackovce", "Hencovce", "Sitníky", "Petrovce nad Laborcom", "Michaľany", "Trakany", "Vojčice", "Vyšné Remety", "Veľaty", "Ostrovany", "Petrovany", "Fintice", "Rožkovany", "Široké", "Selce", "Žabokreky", "Vrútky", "Košťany", "Čebovce", "Gbeľany", "Malé Leváre", "Vajnory", "Hrubá Borša-Jánovce", "Čenkovce", "Janíky", "Holice", "Ladce", "Melčice-Lieskové", "Zlaté Moravce C", "Nováky", "Skačany", "Šimonovany - Partizánske", "Kovarce", "Ludanice", "Žabokreky nad Nitrou", "Jacovce", "Krušovce", "Preseľany", "Dolné Vestenice", "Chynorany", "Výčapy - Opatovce", "Kolíňany", "Rišňovce", "Zbehy", "Čeľadice", "Nitrianske Hrnčiarovce", "Nitra-Dolné Krškany", "Žitavany"
   ]);
   const isPlural = pluralClubs.has(clubName);
   const enters = isPlural ? "VSTUPUJÚ" : "VSTUPUJE";
