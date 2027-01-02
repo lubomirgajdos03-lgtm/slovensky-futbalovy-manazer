@@ -123,7 +123,7 @@ function showRegionalLeague(leagueName) {
       button.innerHTML = '<span class="league-number">' + section.group.charAt(0) + '</span><span></span><span class="league-arrow">›</span>';
       button.querySelector("span:nth-child(2)").textContent = displayedName;
       button.addEventListener("click", () => {
-        if ((leagueName === "5. Liga" || leagueName === "6. Liga") && region === "Stred") {
+        if ((leagueName === "5. Liga" || leagueName === "6. Liga") && region === "Stred" && section.group === "Stred") {
           activeGroupSelectionLeague = leagueName;
           renderCentralGroupSelection(leagueName);
           return;
